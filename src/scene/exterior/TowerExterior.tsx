@@ -1,6 +1,9 @@
 import { Detailed } from '@react-three/drei'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { useExperienceStore } from '../../state/useExperienceStore'
 import {
   EXTERIOR_DEMO_SPEC,
   type ExteriorDetail,
@@ -39,6 +42,50 @@ const YPF_STROKES = [
 
 const YPF_STROKE_DESIGN_WIDTH_M = 14.53
 const YPF_STROKE_DESIGN_HEIGHT_M = 4.86
+
+function makeFacadeTexture() {
+  const canvas = document.createElement('canvas')
+  canvas.width = 512
+  canvas.height = 1024
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+  
+  ctx.fillStyle = '#0f1a24'
+  ctx.fillRect(0, 0, 512, 1024)
+  
+  // Interiores simplificados y variación por piso
+  for (let y = 0; y < 1024; y += 32) {
+    for (let x = 0; x < 512; x += 16) {
+      if (Math.random() > 0.7) {
+        ctx.fillStyle = `rgba(255, 220, 180, ${0.05 + Math.random() * 0.15})`
+        ctx.fillRect(x + 1, y + 4, 14, 24)
+      }
+    }
+  }
+
+  // Bandas horizontales
+  ctx.fillStyle = '#2a3540'
+  for (let y = 0; y < 1024; y += 32) {
+    ctx.fillRect(0, y, 512, 4)
+    ctx.fillStyle = '#151d24'
+    ctx.fillRect(0, y + 4, 512, 2)
+    ctx.fillStyle = '#2a3540'
+  }
+
+  // Mullions
+  ctx.fillStyle = '#1a2228'
+  for (let x = 0; x < 512; x += 16) {
+    ctx.fillRect(x, 0, 2, 1024)
+  }
+
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.wrapS = THREE.RepeatWrapping
+  texture.wrapT = THREE.RepeatWrapping
+  texture.repeat.set(12, 1)
+  texture.anisotropy = 16
+  texture.colorSpace = THREE.SRGBColorSpace
+  return texture
+}
 
 function YpfFacadeSign({ night }: { night: boolean }) {
   const signage = EXTERIOR_DEMO_SPEC.signage
@@ -365,8 +412,48 @@ export function TowerExterior({ centerX, centerZ, noche, detail = 'near' }: Towe
   const nearDistance = mmToMeters(EXTERIOR_DEMO_SPEC.lod.nearMaxDistanceMm)
   const midDistance = mmToMeters(EXTERIOR_DEMO_SPEC.lod.midMaxDistanceMm)
 
+  const groupRef = useRef<THREE.Group>(null)
+  const stage = useExperienceStore((state) => state.stage)
+  const facadeTexture = useMemo(() => makeFacadeTexture(), [])
+
+  useGSAP(() => {
+    if (!groupRef.current) return
+    const isIsolated = stage === 'floor16'
+
+    const materials: THREE.Material[] = []
+    groupRef.current.traverse((child) => {
+      if ((child as THREE.Mesh).material) {
+        const mats = Array.isArray((child as THREE.Mesh).material)
+          ? ((child as THREE.Mesh).material as THREE.Material[])
+          : [(child as THREE.Mesh).material as THREE.Material]
+        mats.forEach((mat) => {
+          if (mat.userData.originalOpacity === undefined) {
+            mat.userData.originalOpacity = mat.opacity
+            mat.transparent = true
+          }
+          materials.push(mat)
+        })
+      }
+    })
+
+    gsap.to(materials, {
+      opacity: isIsolated ? 0 : (i, mat) => mat.userData.originalOpacity,
+      duration: 1.5,
+      ease: 'power2.inOut',
+      onStart: () => {
+        if (groupRef.current) groupRef.current.visible = true
+      },
+      onComplete: () => {
+        if (isIsolated && groupRef.current) {
+          groupRef.current.visible = false
+        }
+      }
+    })
+  }, [stage])
+
   return (
     <group
+      ref={groupRef}
       position={[centerX, 0, centerZ]}
       rotation={[0, EXTERIOR_DEMO_SPEC.rotationRad, 0]}
       name={EXTERIOR_DEMO_SPEC.id}
@@ -374,31 +461,39 @@ export function TowerExterior({ centerX, centerZ, noche, detail = 'near' }: Towe
       <group position={cityPosition} rotation={[0, city.rotationRad, 0]}>
         <mesh geometry={geometry.cityMass} castShadow receiveShadow>
           <meshPhysicalMaterial
-            color={noche ? '#0f1a24' : '#e0f2fe'}
-            transmission={0.95}
+            color={noche ? '#111820' : '#4a6073'}
+            map={facadeTexture}
+            emissiveMap={facadeTexture}
+            emissive={noche ? '#ffffff' : '#000000'}
+            emissiveIntensity={noche ? 0.8 : 0}
+            transmission={0.3}
             opacity={1}
             transparent
-            ior={1.5}
-            thickness={2.5}
-            metalness={0.8}
-            roughness={0.05}
-            clearcoat={1}
-            clearcoatRoughness={0.1}
+            ior={1.4}
+            thickness={1.5}
+            metalness={0.65}
+            roughness={0.15}
+            clearcoat={0.8}
+            clearcoatRoughness={0.08}
           />
         </mesh>
       </group>
       <group position={prowPosition} rotation={[0, prow.rotationRad, 0]}>
         <mesh geometry={geometry.prowMass} castShadow receiveShadow>
           <meshPhysicalMaterial
-            color={noche ? '#081724' : '#bae6fd'}
-            transmission={0.95}
+            color={noche ? '#0f141a' : '#455b6e'}
+            map={facadeTexture}
+            emissiveMap={facadeTexture}
+            emissive={noche ? '#ffffff' : '#000000'}
+            emissiveIntensity={noche ? 0.7 : 0}
+            transmission={0.35}
             opacity={1}
             transparent
-            ior={1.5}
-            thickness={3.0}
-            metalness={0.9}
-            roughness={0.02}
-            clearcoat={1}
+            ior={1.4}
+            thickness={1.5}
+            metalness={0.7}
+            roughness={0.12}
+            clearcoat={0.85}
             clearcoatRoughness={0.05}
           />
         </mesh>

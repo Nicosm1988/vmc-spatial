@@ -19,6 +19,8 @@ import SceneLoadingOverlay from './ui/SceneLoadingOverlay'
 import TransitionStatus from './ui/TransitionStatus'
 import WebGLFallback from './ui/WebGLFallback'
 import { supportsWebGL } from './lib/webgl'
+import PresentationShell from './ui/PresentationShell'
+import ChairTestScene from './scene/presentation/ChairTestScene'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
 
@@ -134,6 +136,8 @@ export default function App() {
   const fileRef = useRef<HTMLInputElement | null>(null)
   const camApi = useRef<CamApi>({})
   const toastTimer = useRef<number | null>(null)
+  
+  const isChairTest = new URLSearchParams(window.location.search).get('test') === 'chair'
 
   const stage = useExperienceStore((state) => state.stage)
   const night = useExperienceStore((state) => state.night)
@@ -305,75 +309,83 @@ export default function App() {
     if (mode === 'editar3d') setMode('editar2d')
   }
 
+  if (isChairTest) {
+    return <ChairTestScene />
+  }
+
   return (
     <div className={`app ${showPanels ? 'app--panels' : 'app--immersive'}`}>
-      <header className="topbar">
-        <div className="brand" aria-label="VMC Spatial Studio">
-          <span className="brand-mark" aria-hidden="true">
-            <i />
-            <i />
-          </span>
-          <span className="brand-copy">
-            <strong>VMC Spatial</strong>
-            <small>Studio · Piso 16</small>
-          </span>
-        </div>
+      {mode === 'explorar' ? (
+        <PresentationShell onEnterEditor={() => setAppMode('editar3d')} />
+      ) : (
+        <header className="topbar">
+          <div className="brand" aria-label="VMC Spatial Studio">
+            <span className="brand-mark" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            <span className="brand-copy">
+              <strong>VMC Spatial</strong>
+              <small>Studio · Piso 16</small>
+            </span>
+          </div>
 
-        <div className="topbar__center">
-          <div className="seg" aria-label="Modo de aplicación">
-            {(['explorar', 'editar2d', 'editar3d'] as AppMode[]).map((item) => (
-              <button
-                key={item}
-                className={mode === item ? 'active' : ''}
-                onClick={() => setAppMode(item)}
-              >
-                {item === 'explorar'
-                  ? 'Presentación'
-                  : item === 'editar2d'
-                    ? 'Editar 2D'
-                    : 'Editar 3D'}
+          <div className="topbar__center">
+            <div className="seg" aria-label="Modo de aplicación">
+              {(['explorar', 'editar2d', 'editar3d'] as AppMode[]).map((item) => (
+                <button
+                  key={item}
+                  className={mode === item ? 'active' : ''}
+                  onClick={() => setAppMode(item)}
+                >
+                  {item === 'explorar'
+                    ? 'Presentación'
+                    : item === 'editar2d'
+                      ? 'Editar 2D'
+                      : 'Editar 3D'}
+                </button>
+              ))}
+            </div>
+            <div className="seg view-switch" aria-label="Selector de vista">
+              <button className={view === '2d' ? 'active' : ''} onClick={openPlan}>
+                Plano
               </button>
-            ))}
-          </div>
-          <div className="seg view-switch" aria-label="Selector de vista">
-            <button className={view === '2d' ? 'active' : ''} onClick={openPlan}>
-              Plano
-            </button>
-            <button className={view === '3d' ? 'active' : ''} onClick={() => setView('3d')}>
-              Espacio 3D
-            </button>
-          </div>
-        </div>
-
-        <div className="topbar__actions">
-          {view === '3d' ? <QualitySelector /> : null}
-          <button className="icon-action" onClick={toggleNight} aria-label="Alternar día y noche">
-            {night ? 'Noche' : 'Día'}
-          </button>
-          {view === '3d' ? (
-            <button className={roof ? 'active' : ''} onClick={() => setRoof((value) => !value)}>
-              Techo
-            </button>
-          ) : null}
-          <details className="more-menu">
-            <summary>Archivo</summary>
-            <div>
-              <button onClick={() => exportJson(doc)}>Exportar JSON</button>
-              <button onClick={() => fileRef.current?.click()}>Importar JSON</button>
-              <button className="danger" onClick={resetPreset}>
-                Restablecer
+              <button className={view === '3d' ? 'active' : ''} onClick={() => setView('3d')}>
+                Espacio 3D
               </button>
             </div>
-          </details>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={onImportFile}
-          />
-        </div>
-      </header>
+          </div>
+
+          <div className="topbar__actions">
+            {view === '3d' ? <QualitySelector /> : null}
+            <button className="icon-action" onClick={toggleNight} aria-label="Alternar día y noche">
+              {night ? 'Noche' : 'Día'}
+            </button>
+            {view === '3d' ? (
+              <button className={roof ? 'active' : ''} onClick={() => setRoof((value) => !value)}>
+                Techo
+              </button>
+            ) : null}
+            <details className="more-menu">
+              <summary>Archivo</summary>
+              <div>
+                <button onClick={() => exportJson(doc)}>Exportar JSON</button>
+                <button onClick={() => fileRef.current?.click()}>Importar JSON</button>
+                <button className="danger" onClick={resetPreset}>
+                  Restablecer
+                </button>
+              </div>
+            </details>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              hidden
+              onChange={onImportFile}
+            />
+          </div>
+        </header>
+      )}
 
       {showPanels ? (
         <aside className="side side--left">
@@ -383,7 +395,7 @@ export default function App() {
       ) : null}
 
       <main className="stage">
-        {view === '3d' ? (
+        {view === '3d' && mode !== 'explorar' ? (
           <ExperienceNav ensure3D={() => setView('3d')} reframe={() => camApi.current.reset?.()} />
         ) : null}
         {view === '2d' ? (

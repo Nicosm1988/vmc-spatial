@@ -11,6 +11,90 @@ import {
 } from './performanceInteriorLayout'
 import { useExperienceStore } from '../../state/useExperienceStore'
 import * as PBR from './pbrMaterials'
+import { useGLTF } from '@react-three/drei'
+
+function offsetPlacements(placements: PerformanceInstance[], offset: [number, number, number]): PerformanceInstance[] {
+  return placements.map((p) => ({
+    ...p,
+    position: [
+      p.position[0] + offset[0],
+      p.position[1] + offset[1],
+      p.position[2] + offset[2],
+    ],
+  }))
+}
+
+function GlbInstanceBatch({ url, placements, castShadow = true, receiveShadow = true }: { url: string; placements: PerformanceInstance[]; castShadow?: boolean; receiveShadow?: boolean }) {
+  const { scene } = useGLTF(url)
+  
+  const meshes = useMemo(() => {
+    const arr: { geometry: THREE.BufferGeometry; material: THREE.Material; transform: THREE.Matrix4 }[] = []
+    scene.updateMatrixWorld(true)
+    scene.traverse((child) => {
+      if ((child as THREE.Mesh).isMesh) {
+        const mesh = child as THREE.Mesh
+        arr.push({
+          geometry: mesh.geometry,
+          material: mesh.material as THREE.Material,
+          transform: mesh.matrixWorld.clone()
+        })
+      }
+    })
+    return arr
+  }, [scene])
+
+  const refs = useRef<(THREE.InstancedMesh | null)[]>([])
+  
+  useLayoutEffect(() => {
+    if (placements.length === 0) return
+    const matrix = new THREE.Matrix4()
+    const position = new THREE.Vector3()
+    const quaternion = new THREE.Quaternion()
+    const rotation = new THREE.Euler()
+    const scale = new THREE.Vector3()
+    
+    meshes.forEach((meshInfo, meshIndex) => {
+      const imesh = refs.current[meshIndex]
+      if (!imesh) return
+      
+      placements.forEach((placement, i) => {
+        position.fromArray(placement.position)
+        rotation.set(...placement.rotation)
+        quaternion.setFromEuler(rotation)
+        scale.fromArray(placement.scale)
+        matrix.compose(position, quaternion, scale)
+        
+        matrix.multiply(meshInfo.transform)
+        
+        imesh.setMatrixAt(i, matrix)
+      })
+      imesh.instanceMatrix.needsUpdate = true
+      imesh.computeBoundingSphere()
+    })
+  }, [meshes, placements])
+
+  if (placements.length === 0) return null
+
+  return (
+    <group>
+      {meshes.map((meshInfo, i) => (
+        <instancedMesh 
+          key={i} 
+          ref={(el) => { refs.current[i] = el }}
+          args={[meshInfo.geometry, meshInfo.material, placements.length]}
+          castShadow={castShadow}
+          receiveShadow={receiveShadow}
+        />
+      ))}
+    </group>
+  )
+}
+
+useGLTF.preload('/models/VMC_DESK_1600_01.glb')
+useGLTF.preload('/models/VMC_CHAIR_ERGO_01.glb')
+useGLTF.preload('/models/VMC_MONITOR_34_01.glb')
+useGLTF.preload('/models/VMC_LINEAR_LIGHT_01.glb')
+useGLTF.preload('/models/VMC_VIDEOWALL_MODULE_01.glb')
 
 export interface PerformanceInteriorProps {
   doc: VmcDocument
@@ -766,28 +850,7 @@ export default function PerformanceInterior({
         name="entry-hero-screen"
       />
 
-      <InstanceBatch
-        placements={layout.tableTops}
-        geometry={tableTopGeometry}
-        map={laminateTexture}
-        bumpMap={laminateTexture}
-        bumpScale={0.006}
-        metalness={PBR.DESK_METALNESS}
-        roughness={PBR.DESK_ROUGHNESS}
-        clearcoat={PBR.DESK_CLEARCOAT}
-        clearcoatRoughness={PBR.DESK_CLEARCOAT_ROUGHNESS}
-        castShadow
-        name="desk-and-table-tops"
-      />
-      <InstanceBatch
-        placements={layout.tableBases}
-        metalness={PBR.PEDESTAL_METALNESS}
-        roughness={PBR.PEDESTAL_ROUGHNESS}
-        clearcoat={PBR.PEDESTAL_CLEARCOAT}
-        clearcoatRoughness={PBR.PEDESTAL_CLEARCOAT_ROUGHNESS}
-        castShadow
-        name="desk-bases"
-      />
+      <GlbInstanceBatch url="/models/VMC_DESK_1600_01.glb" placements={offsetPlacements(layout.individualDesks, [0, -0.74, 0])} />
       <InstanceBatch
         placements={layout.tableLegs}
         primitive="cylinder"
@@ -810,88 +873,9 @@ export default function PerformanceInterior({
         name="round-table-pedestals"
       />
 
-      <InstanceBatch
-        placements={layout.chairSeats}
-        geometry={chairSeatGeometry}
-        metalness={PBR.CHAIR_SEAT_METALNESS}
-        roughness={PBR.CHAIR_SEAT_ROUGHNESS}
-        name="ergonomic-chair-seats"
-      />
-      <InstanceBatch
-        placements={layout.chairBackFrames}
-        metalness={PBR.CHAIR_MESH_METALNESS}
-        roughness={PBR.CHAIR_MESH_ROUGHNESS}
-        name="ergonomic-chair-back-frames"
-      />
-      <InstanceBatch
-        placements={layout.chairBackMesh}
-        primitive="plane"
-        alphaMap={chairMeshAlpha}
-        alphaTest={0.3}
-        side={THREE.DoubleSide}
-        roughness={0.95}
-        name="perforated-chair-mesh"
-      />
-      <InstanceBatch
-        placements={layout.chairArmrests}
-        metalness={PBR.CHAIR_ARMREST_METALNESS}
-        roughness={PBR.CHAIR_ARMREST_ROUGHNESS}
-        name="ergonomic-chair-armrests"
-      />
-      <InstanceBatch
-        placements={layout.chairStems}
-        primitive="cylinder"
-        metalness={PBR.CHAIR_BASE_METALNESS}
-        roughness={PBR.CHAIR_BASE_ROUGHNESS}
-        name="chair-stems"
-      />
-      <InstanceBatch
-        placements={layout.chairSpokes}
-        metalness={0.6}
-        roughness={0.38}
-        name="five-spoke-chair-bases"
-      />
-      <InstanceBatch
-        placements={layout.chairCasters}
-        primitive="sphere"
-        metalness={0.45}
-        roughness={0.42}
-        name="chair-casters"
-      />
+      <GlbInstanceBatch url="/models/VMC_CHAIR_ERGO_01.glb" placements={offsetPlacements(layout.chairSeats, [0, -0.49, 0])} />
 
-      <InstanceBatch
-        placements={layout.monitorFrames}
-        geometry={monitorFrameGeometry}
-        side={THREE.BackSide}
-        metalness={PBR.MONITOR_FRAME_METALNESS}
-        roughness={PBR.MONITOR_FRAME_ROUGHNESS}
-        name="curved-monitor-frames"
-      />
-      <InstanceBatch
-        placements={layout.monitorScreens}
-        geometry={monitorScreenGeometry}
-        side={THREE.FrontSide}
-        map={desktopTexture}
-        emissiveMap={desktopTexture}
-        emissive={night ? '#76a9c7' : '#31566c'}
-        emissiveIntensity={night ? 0.38 : 0.12}
-        metalness={0}
-        roughness={0.22}
-        envMapIntensity={0.6}
-        name="curved-ultrawide-screens"
-      />
-      <InstanceBatch
-        placements={layout.monitorStems}
-        metalness={PBR.MONITOR_STAND_METALNESS}
-        roughness={PBR.MONITOR_STAND_ROUGHNESS}
-        name="monitor-support-stems"
-      />
-      <InstanceBatch
-        placements={layout.monitorBases}
-        metalness={PBR.MONITOR_STAND_METALNESS}
-        roughness={PBR.MONITOR_STAND_ROUGHNESS}
-        name="monitor-support-bases"
-      />
+      <GlbInstanceBatch url="/models/VMC_MONITOR_34_01.glb" placements={offsetPlacements(layout.monitorFrames, [0, -0.28, 0])} />
 
       {roof ? (
         <group name="technical-ceiling">

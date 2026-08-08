@@ -98,7 +98,7 @@ const POSES = {
   floor16: {
     positionMm: { x: 4_950, y: -4_950, elevation: 1_700 },
     lookAtMm: { x: 12_728, y: -12_728, elevation: 1_550 },
-    fovDeg: 52,
+    fovDeg: 34,
   },
   doorApproach: {
     positionMm: { x: 5_657, y: -5_657, elevation: 1_700 },

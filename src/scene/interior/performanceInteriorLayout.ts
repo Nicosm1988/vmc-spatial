@@ -31,6 +31,7 @@ export interface PerformanceInteriorLayout {
   heroScreenFrames: PerformanceInstance[]
   heroScreens: PerformanceInstance[]
   tableTops: PerformanceInstance[]
+  individualDesks: PerformanceInstance[]
   tableBases: PerformanceInstance[]
   tableLegs: PerformanceInstance[]
   roundTableTops: PerformanceInstance[]
@@ -110,6 +111,7 @@ function emptyLayout(): PerformanceInteriorLayout {
     heroScreenFrames: [],
     heroScreens: [],
     tableTops: [],
+    individualDesks: [],
     tableBases: [],
     tableLegs: [],
     roundTableTops: [],
@@ -952,6 +954,30 @@ function addBench(
       deskRowZ + deskDepth / 2 + 0.45,
       Math.PI,
     )
+    
+    // Add individual desks
+    addAtZoneLocal(
+      layout.individualDesks,
+      zone,
+      'individual-desk',
+      negativeIndex,
+      zoneRotationY,
+      [x, 0.74, -deskRowZ],
+      [deskWidth, 0.74, deskDepth],
+      COLORS.table,
+      0
+    )
+    addAtZoneLocal(
+      layout.individualDesks,
+      zone,
+      'individual-desk',
+      positiveIndex,
+      zoneRotationY,
+      [x, 0.74, deskRowZ],
+      [deskWidth, 0.74, deskDepth],
+      COLORS.table,
+      Math.PI
+    )
   }
 }
 
@@ -1138,6 +1164,17 @@ function addOffice(layout: PerformanceInteriorLayout, zone: Zone, insight: Insig
       [0, 0.74, 0.1],
       [1.6, 0.05, 0.85],
       COLORS.table,
+    )
+    addAtZoneLocal(
+      layout.individualDesks,
+      zone,
+      'individual-desk',
+      0,
+      zoneRotationY,
+      [0, 0.74, 0.1],
+      [1.6, 0.74, 0.85],
+      COLORS.table,
+      Math.PI
     )
     addMonitor(layout, zone, 0, zoneRotationY, 0, 0.1, 1, screenColor)
     addChair(layout, zone, 0, zoneRotationY, 0, 0.85, Math.PI)

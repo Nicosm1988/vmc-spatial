@@ -17,6 +17,11 @@ import { resolveVideoWallArchitecture } from '../scene/interior/performanceInter
 import ProceduralEnvironment from '../scene/ProceduralEnvironment'
 import { FLOOR16_WORLD_FRAME, worldToFloorLocal } from '../scene/spatialFrame'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
+import FloorSpecimenLighting from '../scene/presentation/FloorSpecimenLighting'
+import PresentationDirector from '../scene/presentation/PresentationDirector'
+import FloorHotspots from '../scene/presentation/FloorHotspots'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
 
 const CinematicEffects = lazy(() => import('../scene/CinematicEffects'))
 
@@ -170,6 +175,30 @@ export default function Scene3D({
   )
   const videoWallArchitecture = useMemo(() => resolveVideoWallArchitecture(doc), [doc])
 
+  const exteriorLightsRef = useRef<THREE.Group>(null)
+
+  useGSAP(() => {
+    if (!exteriorLightsRef.current) return
+    const isExterior = stage === 'exterior'
+
+    const lights: THREE.Light[] = []
+    exteriorLightsRef.current.traverse((child) => {
+      if ((child as THREE.Light).isLight) {
+        const light = child as THREE.Light
+        if (light.userData.originalIntensity === undefined) {
+          light.userData.originalIntensity = light.intensity
+        }
+        lights.push(light)
+      }
+    })
+
+    gsap.to(lights, {
+      intensity: isExterior ? (_i: number, light: any) => light.userData.originalIntensity : 0,
+      duration: 1.5,
+      ease: 'power2.inOut',
+    })
+  }, [stage])
+
   useEffect(
     () => () => {
       document.body.style.cursor = 'auto'
@@ -318,45 +347,49 @@ export default function Scene3D({
       {!night ? (
         <Sky
           distance={1500}
-          sunPosition={[130, 45, 90]}
-          turbidity={2.2}
-          rayleigh={0.7}
-          mieCoefficient={0.003}
-          mieDirectionalG={0.9}
+          sunPosition={[-200, 10, 300]}
+          turbidity={1.5}
+          rayleigh={2}
+          mieCoefficient={0.005}
+          mieDirectionalG={0.8}
         />
       ) : (
         <color attach="background" args={['#020810']} />
       )}
       <fog attach="fog" args={[night ? '#06101e' : '#c5d8ea', 260, 1200]} />
-      <hemisphereLight args={[night ? '#355579' : '#e8f0ff', '#2a3830', night ? 0.65 : 1.1]} />
-      <ambientLight intensity={night ? 0.3 : 0.22} />
-      <primitive object={daylightTarget} />
-      <directionalLight
-        position={[centerX + 100, 150, centerZ - 50]}
-        target={daylightTarget}
-        intensity={night ? 0.85 : 2.2}
-        color={night ? '#9fb4e0' : '#fff0d8'}
-        castShadow={profile.shadows}
-        shadow-mapSize-width={profile.shadowMapSize}
-        shadow-mapSize-height={profile.shadowMapSize}
-        shadow-bias={-0.0003}
-        shadow-normalBias={0.02}
-      >
-        <orthographicCamera attach="shadow-camera" args={[-100, 100, 100, -100, 0.1, 520]} />
-      </directionalLight>
-      <directionalLight
-        position={[centerX - 130, 96, centerZ + 190]}
-        target={daylightTarget}
-        intensity={night ? 0.45 : 0.85}
-        color={night ? '#496582' : '#d5e8ff'}
-      />
-      {/* Fill light from below to soften shadows under desks/chairs */}
-      <directionalLight
-        position={[centerX, FLOOR16_WORLD_FRAME.elevationM - 5, centerZ]}
-        target={daylightTarget}
-        intensity={night ? 0.15 : 0.18}
-        color={night ? '#334455' : '#e0e8f0'}
-      />
+      
+      <group ref={exteriorLightsRef}>
+        <hemisphereLight args={[night ? '#355579' : '#ffbba0', night ? '#2a3830' : '#445588', night ? 0.65 : 0.8]} />
+        <ambientLight intensity={night ? 0.3 : 0.15} />
+        <primitive object={daylightTarget} />
+        <directionalLight
+          position={[-200, 20, 300]}
+          target={daylightTarget}
+          intensity={night ? 0.85 : 3.5}
+          color={night ? '#9fb4e0' : '#ff8844'}
+          castShadow={profile.shadows}
+          shadow-mapSize-width={4096}
+          shadow-mapSize-height={4096}
+          shadow-bias={-0.0003}
+          shadow-normalBias={0.02}
+        >
+          <orthographicCamera attach="shadow-camera" args={[-150, 150, 150, -150, 0.1, 800]} />
+        </directionalLight>
+        <directionalLight
+          position={[centerX - 130, 96, centerZ + 190]}
+          target={daylightTarget}
+          intensity={night ? 0.45 : 0.85}
+          color={night ? '#496582' : '#d5e8ff'}
+        />
+        <directionalLight
+          position={[centerX, FLOOR16_WORLD_FRAME.elevationM - 5, centerZ]}
+          target={daylightTarget}
+          intensity={night ? 0.15 : 0.18}
+          color={night ? '#334455' : '#e0e8f0'}
+        />
+      </group>
+
+      <FloorSpecimenLighting centerX={centerX} centerZ={centerZ} elevation={FLOOR16_WORLD_FRAME.elevationM} />
 
       <ProceduralEnvironment />
       <Entorno centerX={centerX} centerZ={centerZ} noche={night} detail={profile.exteriorDetail} />
@@ -370,6 +403,8 @@ export default function Scene3D({
         <group position={[-floorCenterX, 0, -floorCenterZ]}>
           <DistanceAwareFloor center={cameraCenter}>
             <PerformanceInterior doc={doc} night={night} insight={insight} roof={techo} />
+            
+            <FloorHotspots />
 
             {editing ? (
               <group name="editor-selection-layer">
@@ -423,6 +458,7 @@ export default function Scene3D({
         }}
         touches={{ ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }}
       />
+      <PresentationDirector controlsRef={controls as React.MutableRefObject<any>} />
       <CameraDirector
         camApiRef={camApi}
         center={cameraCenter}
