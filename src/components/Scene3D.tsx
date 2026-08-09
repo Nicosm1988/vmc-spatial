@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { Edges, MapControls, Sky } from '@react-three/drei'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { ContactShadows, Edges, MapControls } from '@react-three/drei'
 import * as THREE from 'three'
 import type { InsightKey, VmcDocument, Zone } from '../types'
 import { toM } from '../lib/geometry'
@@ -13,15 +13,19 @@ import SceneMetrics from '../scene/SceneMetrics'
 import { EXTERIOR_DEMO_SPEC } from '../domain/exteriorSpec'
 import { mmToMeters } from '../domain/units'
 import PerformanceInterior from '../scene/interior/PerformanceInterior'
+import InteriorLighting from '../scene/interior/InteriorLighting'
 import { resolveVideoWallArchitecture } from '../scene/interior/performanceInteriorLayout'
-import ProceduralEnvironment from '../scene/ProceduralEnvironment'
 import { FLOOR16_WORLD_FRAME, worldToFloorLocal } from '../scene/spatialFrame'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
-import FloorSpecimenLighting from '../scene/presentation/FloorSpecimenLighting'
-import PresentationDirector from '../scene/presentation/PresentationDirector'
 import FloorHotspots from '../scene/presentation/FloorHotspots'
+import { resolveRenderPipeline, type RenderPipelinePolicy } from '../scene/renderPipeline'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { createGlobalSectionPlanes, type SectionMode } from '../scene/sceneSection'
+import { resolveSceneVisibility, type SceneVisibilityState } from '../scene/sceneVisibility'
+import AtmosphericHorizon from '../scene/exterior/AtmosphericHorizon'
+import { resolveCameraConstraintStage } from '../scene/cameraOwnership'
+import { resolveExteriorDetailPolicy } from '../scene/exterior/exteriorDetailPolicy'
 
 const CinematicEffects = lazy(() => import('../scene/CinematicEffects'))
 
@@ -37,6 +41,8 @@ interface Props {
   techo: boolean
   editing: boolean
   snap: boolean
+  sectionMode: SectionMode
+  sceneVisibility: SceneVisibilityState
   camApi: React.MutableRefObject<CamApi>
   onSelect: (id: string | null) => void
   onMove: (id: string, cxmm: number, cymm: number) => void
@@ -50,9 +56,11 @@ interface EditorProxyProps {
 function DistanceAwareFloor({
   children,
   center,
+  forceVisible,
 }: {
   children: ReactNode
   center: readonly [number, number, number]
+  forceVisible: boolean
 }) {
   const group = useRef<THREE.Group>(null)
   const revealDistanceSquared = 112 * 112
@@ -60,6 +68,10 @@ function DistanceAwareFloor({
 
   useFrame(({ camera }) => {
     if (!group.current) return
+    if (forceVisible) {
+      group.current.visible = true
+      return
+    }
     const distanceSquared =
       (camera.position.x - center[0]) ** 2 +
       (camera.position.y - center[1]) ** 2 +
@@ -80,6 +92,109 @@ function DistanceAwareFloor({
   })
 
   return <group ref={group}>{children}</group>
+}
+
+function RendererPipelineController({
+  policy,
+  sectionMode,
+  centerX,
+  elevation,
+}: {
+  policy: RenderPipelinePolicy
+  sectionMode: SectionMode
+  centerX: number
+  elevation: number
+}) {
+  const { gl, invalidate } = useThree()
+
+  useEffect(() => {
+    // Three.js is an imperative external renderer; this component exclusively
+    // owns these runtime settings when quality or presentation mode changes.
+    // eslint-disable-next-line react-hooks/immutability
+    gl.toneMapping = policy.rendererToneMapping
+    gl.toneMappingExposure = policy.toneMappingExposure
+    const previousClippingPlanes = gl.clippingPlanes
+    const previousLocalClipping = gl.localClippingEnabled
+    gl.clippingPlanes = createGlobalSectionPlanes(sectionMode, { x: centerX, elevation })
+    gl.localClippingEnabled = gl.clippingPlanes.length > 0
+    // eslint-disable-next-line react-hooks/immutability
+    gl.domElement.dataset.toneMappingOwner = policy.toneMappingOwner
+    gl.domElement.dataset.sectionMode = sectionMode
+    invalidate()
+    return () => {
+      gl.clippingPlanes = previousClippingPlanes
+      gl.localClippingEnabled = previousLocalClipping
+      delete gl.domElement.dataset.sectionMode
+      invalidate()
+    }
+  }, [centerX, elevation, gl, invalidate, policy, sectionMode])
+
+  return null
+}
+
+interface FloorSpecimenRigProps {
+  centerX: number
+  centerZ: number
+  elevation: number
+  castShadow: boolean
+  shadowMapSize: 512 | 1024 | 2048
+  contactShadows: boolean
+  contactShadowFrames: 1
+  contactShadowResolution: 256 | 512
+  contactShadowKey: string
+}
+
+function FloorSpecimenRig({
+  centerX,
+  centerZ,
+  elevation,
+  castShadow,
+  shadowMapSize,
+  contactShadows,
+  contactShadowFrames,
+  contactShadowResolution,
+  contactShadowKey,
+}: FloorSpecimenRigProps) {
+  return (
+    <group name="floor-specimen-lighting">
+      <ambientLight intensity={0.15} color="#ffffff" />
+      <directionalLight
+        position={[centerX - 80, elevation + 20, centerZ + 80]}
+        intensity={2.8}
+        color="#ffe8c4"
+        castShadow={castShadow}
+        shadow-mapSize-width={shadowMapSize}
+        shadow-mapSize-height={shadowMapSize}
+        shadow-bias={-0.0005}
+        shadow-normalBias={0.02}
+      >
+        <orthographicCamera attach="shadow-camera" args={[-40, 40, 40, -40, 0.1, 250]} />
+      </directionalLight>
+      <directionalLight
+        position={[centerX + 40, elevation + 30, centerZ - 40]}
+        intensity={0.6}
+        color="#aaccff"
+      />
+      <directionalLight
+        position={[centerX, elevation + 10, centerZ - 100]}
+        intensity={1.2}
+        color="#ffffff"
+      />
+      {contactShadows ? (
+        <ContactShadows
+          key={contactShadowKey}
+          position={[centerX, elevation - 0.1, centerZ]}
+          opacity={0.8}
+          scale={100}
+          blur={2}
+          far={10}
+          frames={contactShadowFrames}
+          resolution={contactShadowResolution}
+          color="#000000"
+        />
+      ) : null}
+    </group>
+  )
 }
 
 function EditorZoneProxy({ zone, selected }: EditorProxyProps) {
@@ -146,6 +261,8 @@ export default function Scene3D({
   techo,
   editing,
   snap,
+  sectionMode,
+  sceneVisibility,
   camApi,
   onSelect,
   onMove,
@@ -153,9 +270,30 @@ export default function Scene3D({
   const controls = useRef<OrbitControlsHandle | null>(null)
   const drag = useRef<{ id: string; obj: THREE.Object3D } | null>(null)
   const stage = useExperienceStore((state) => state.stage)
+  const activeScene = useExperienceStore((state) => state.activeScene)
+  const transitionFrom = useExperienceStore((state) => state.transition?.from ?? null)
+  const transitionTo = useExperienceStore((state) => state.transition?.to ?? null)
+  const transitionHandedOff = useExperienceStore((state) => state.transition?.handedOff ?? false)
+  const controlsStage = useExperienceStore((state) =>
+    resolveCameraConstraintStage(state.stage, state.transition),
+  )
   const night = useExperienceStore((state) => state.night)
   const quality = useExperienceStore((state) => state.resolvedQuality)
   const profile = QUALITY_PROFILES[quality]
+  const exteriorDetail = resolveExteriorDetailPolicy({
+    stage,
+    activeScene,
+    transition:
+      transitionFrom && transitionTo
+        ? { from: transitionFrom, to: transitionTo, handedOff: transitionHandedOff }
+        : null,
+    profileDetail: profile.exteriorDetail,
+  })
+  const resolvedVisibility = resolveSceneVisibility(sceneVisibility)
+  const pipeline = useMemo(
+    () => resolveRenderPipeline({ quality, stage, night }),
+    [night, quality, stage],
+  )
   const floorCenterX = toM(doc.ancho) / 2
   const floorCenterZ = toM(doc.alto) / 2
   const centerX = FLOOR16_WORLD_FRAME.centerXM
@@ -166,7 +304,7 @@ export default function Scene3D({
   )
   const daylightTarget = useMemo(() => {
     const target = new THREE.Object3D()
-    target.position.set(centerX, FLOOR16_WORLD_FRAME.elevationM, centerZ)
+    target.position.set(centerX, FLOOR16_WORLD_FRAME.elevationM + 18, centerZ)
     return target
   }, [centerX, centerZ])
   const diagnosticsEnabled = useMemo(
@@ -174,6 +312,7 @@ export default function Scene3D({
     [],
   )
   const videoWallArchitecture = useMemo(() => resolveVideoWallArchitecture(doc), [doc])
+  const contactShadowKey = `${quality}:${night ? 'night' : 'day'}:${techo ? 'roof' : 'open'}:${doc.actualizado}`
 
   const exteriorLightsRef = useRef<THREE.Group>(null)
 
@@ -185,19 +324,19 @@ export default function Scene3D({
     exteriorLightsRef.current.traverse((child) => {
       if ((child as THREE.Light).isLight) {
         const light = child as THREE.Light
-        if (light.userData.originalIntensity === undefined) {
-          light.userData.originalIntensity = light.intensity
-        }
         lights.push(light)
       }
     })
 
     gsap.to(lights, {
-      intensity: isExterior ? (_i: number, light: any) => light.userData.originalIntensity : 0,
+      intensity: isExterior
+        ? (_index: number, light: THREE.Light) =>
+            Number(light.userData.exteriorIntensity ?? light.intensity)
+        : 0,
       duration: 1.5,
       ease: 'power2.inOut',
     })
-  }, [stage])
+  }, [night, stage])
 
   useEffect(
     () => () => {
@@ -318,7 +457,7 @@ export default function Scene3D({
   return (
     <Canvas
       className="scene-canvas"
-      shadows={profile.shadows}
+      shadows={pipeline.shadowMapEnabled}
       dpr={Math.min(profile.dpr, window.devicePixelRatio || 1)}
       camera={{
         position: [
@@ -331,69 +470,118 @@ export default function Scene3D({
         far: 4000,
       }}
       gl={{
-        antialias: !profile.postprocessing,
+        alpha: true,
+        antialias: !pipeline.postprocessing,
         powerPreference: 'high-performance',
-        toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: night ? 1.05 : 0.95,
-        preserveDrawingBuffer: true,
+        toneMapping: pipeline.rendererToneMapping,
+        toneMappingExposure: pipeline.toneMappingExposure,
+        preserveDrawingBuffer: pipeline.preserveDrawingBuffer,
         outputColorSpace: THREE.SRGBColorSpace,
       }}
       onCreated={({ gl }) => {
+        // Keep furniture and facade contact edges soft without adding another
+        // shadow pass; the quality profile still owns whether shadows exist.
+        gl.shadowMap.type = THREE.PCFSoftShadowMap
         gl.domElement.dataset.sceneComposition = 'unified-world'
         gl.domElement.dataset.interiorRenderer = 'shared'
       }}
       onPointerMissed={() => onSelect(null)}
     >
-      {!night ? (
-        <Sky
-          distance={1500}
-          sunPosition={[-200, 10, 300]}
-          turbidity={1.5}
-          rayleigh={2}
-          mieCoefficient={0.005}
-          mieDirectionalG={0.8}
-        />
-      ) : (
-        <color attach="background" args={['#020810']} />
-      )}
-      <fog attach="fog" args={[night ? '#06101e' : '#c5d8ea', 260, 1200]} />
-      
+      <color attach="background" args={[night ? '#050d18' : '#5f8197']} />
+      <fog
+        attach="fog"
+        args={[night ? '#0b1b29' : '#7894a3', night ? 620 : 650, night ? 1900 : 2200]}
+      />
+
       <group ref={exteriorLightsRef}>
-        <hemisphereLight args={[night ? '#355579' : '#ffbba0', night ? '#2a3830' : '#445588', night ? 0.65 : 0.8]} />
-        <ambientLight intensity={night ? 0.3 : 0.15} />
+        <hemisphereLight
+          args={[night ? '#7898b4' : '#d6e5ec', night ? '#1d3038' : '#4b5558', night ? 0.92 : 0.58]}
+          userData={{ exteriorIntensity: night ? 0.92 : 0.58 }}
+        />
+        <ambientLight
+          intensity={night ? 0.25 : 0.1}
+          color={night ? '#6c88a0' : '#edf2f2'}
+          userData={{ exteriorIntensity: night ? 0.25 : 0.1 }}
+        />
         <primitive object={daylightTarget} />
         <directionalLight
-          position={[-200, 20, 300]}
+          position={[centerX - 220, 134, centerZ - 135]}
           target={daylightTarget}
-          intensity={night ? 0.85 : 3.5}
-          color={night ? '#9fb4e0' : '#ff8844'}
-          castShadow={profile.shadows}
-          shadow-mapSize-width={4096}
-          shadow-mapSize-height={4096}
+          intensity={night ? 1.42 : 2.15}
+          color={night ? '#aec8dd' : '#ffeed7'}
+          userData={{ exteriorIntensity: night ? 1.42 : 2.15 }}
+          castShadow={pipeline.exteriorShadows}
+          shadow-mapSize-width={pipeline.shadowMapSize}
+          shadow-mapSize-height={pipeline.shadowMapSize}
           shadow-bias={-0.0003}
           shadow-normalBias={0.02}
         >
           <orthographicCamera attach="shadow-camera" args={[-150, 150, 150, -150, 0.1, 800]} />
         </directionalLight>
         <directionalLight
-          position={[centerX - 130, 96, centerZ + 190]}
+          position={[centerX + 175, 86, centerZ + 175]}
           target={daylightTarget}
-          intensity={night ? 0.45 : 0.85}
-          color={night ? '#496582' : '#d5e8ff'}
+          intensity={night ? 0.62 : 0.56}
+          color={night ? '#4f7898' : '#b8d8e9'}
+          userData={{ exteriorIntensity: night ? 0.62 : 0.56 }}
         />
         <directionalLight
-          position={[centerX, FLOOR16_WORLD_FRAME.elevationM - 5, centerZ]}
+          position={[centerX + 35, 148, centerZ - 235]}
           target={daylightTarget}
-          intensity={night ? 0.15 : 0.18}
-          color={night ? '#334455' : '#e0e8f0'}
+          intensity={night ? 0.94 : 0.7}
+          color={night ? '#376a92' : '#9bb8c6'}
+          userData={{ exteriorIntensity: night ? 0.94 : 0.7 }}
         />
       </group>
 
-      <FloorSpecimenLighting centerX={centerX} centerZ={centerZ} elevation={FLOOR16_WORLD_FRAME.elevationM} />
+      {stage === 'floor16' ? (
+        <FloorSpecimenRig
+          centerX={centerX}
+          centerZ={centerZ}
+          elevation={FLOOR16_WORLD_FRAME.elevationM}
+          castShadow={pipeline.floorShadows && quality === 'cinematic'}
+          shadowMapSize={pipeline.shadowMapSize}
+          contactShadows={pipeline.contactShadows && quality === 'cinematic'}
+          contactShadowFrames={pipeline.contactShadowFrames}
+          contactShadowResolution={pipeline.contactShadowResolution}
+          contactShadowKey={contactShadowKey}
+        />
+      ) : null}
 
-      <ProceduralEnvironment />
-      <Entorno centerX={centerX} centerZ={centerZ} noche={night} detail={profile.exteriorDetail} />
-      <TorreYPF centerX={centerX} centerZ={centerZ} noche={night} detail={profile.exteriorDetail} />
+      <RendererPipelineController
+        policy={pipeline}
+        sectionMode={sectionMode}
+        centerX={centerX}
+        elevation={FLOOR16_WORLD_FRAME.elevationM}
+      />
+      <AtmosphericHorizon
+        centerX={centerX}
+        centerZ={centerZ}
+        night={night}
+        environmentMode={activeScene === 'interior' ? 'interior' : 'exterior'}
+      />
+      <group
+        name="layer-site-context"
+        visible={resolvedVisibility.exteriorArchitecture}
+      >
+        <Entorno
+          centerX={centerX}
+          centerZ={centerZ}
+          noche={night}
+          detail={exteriorDetail.contextDetail}
+        />
+      </group>
+      <group
+        name="layer-envelope-architecture"
+        visible={resolvedVisibility.exteriorArchitecture && activeScene === 'exterior'}
+      >
+        <TorreYPF
+          centerX={centerX}
+          centerZ={centerZ}
+          noche={night}
+          detail={exteriorDetail.towerDetail}
+        />
+      </group>
 
       <group
         name="floor16-shared-world-frame"
@@ -401,35 +589,72 @@ export default function Scene3D({
         rotation={[0, FLOOR16_WORLD_FRAME.rotationRad, 0]}
       >
         <group position={[-floorCenterX, 0, -floorCenterZ]}>
-          <DistanceAwareFloor center={cameraCenter}>
-            <PerformanceInterior doc={doc} night={night} insight={insight} roof={techo} />
-            
-            <FloorHotspots />
+          <DistanceAwareFloor
+            center={cameraCenter}
+            forceVisible={resolvedVisibility.forceFloorVisible}
+          >
+            {stage === 'interior' ? (
+              <InteriorLighting
+                width={toM(doc.ancho)}
+                depth={toM(doc.alto)}
+                ceilingHeight={mmToMeters(doc.alturaLibre)}
+                night={night}
+                castShadow={pipeline.interiorShadows}
+                shadowMapSize={pipeline.shadowMapSize}
+                contactShadows={false}
+                contactShadowResolution={pipeline.contactShadowResolution}
+                contactShadowKey={`${contactShadowKey}:interior`}
+              />
+            ) : null}
+            <PerformanceInterior
+              doc={doc}
+              night={night}
+              insight={insight}
+              roof={techo}
+              furnitureDetail={activeScene === 'interior' ? 'full' : 'mid'}
+              // The 176 chairs and 130 monitors already have one-pass
+              // instanced contact shadows. Re-rendering every repeated mesh
+              // into the cinematic shadow map nearly doubles the floor's
+              // triangle work without improving the readable contact edge.
+              castFurnitureShadows={false}
+              architectureVisible={resolvedVisibility.floorArchitecture}
+              equipmentVisible={resolvedVisibility.floorEquipment}
+              annotationsVisible={resolvedVisibility.annotations}
+            />
 
-            {editing ? (
-              <group name="editor-selection-layer">
-                {doc.zonas
-                  .filter((zone) => zone.kind !== 'nucleo')
-                  .map((zone) =>
-                    wrapProxy(
-                      zone.id,
-                      <EditorZoneProxy zone={zone} selected={zone.id === selectedId} />,
-                      [toM(zone.cx), 0, toM(zone.cy)],
-                      -(zone.rot ?? 0),
-                    ),
-                  )}
-                {doc.videoWalls.map((wall) => {
-                  const geometry = videoWallArchitecture.walls.find(
-                    (structure) => structure.ownerId === wall.id,
-                  )
-                  if (!geometry) return null
-                  return wrapFixedProxy(
-                    wall.id,
-                    <EditorWallProxy length={geometry.length} selected={wall.id === selectedId} />,
-                    [geometry.centerX, 0, geometry.centerZ],
-                    geometry.rotationY,
-                  )
-                })}
+            {resolvedVisibility.annotations ? (
+              <group name="layer-annotations">
+                <FloorHotspots doc={doc} />
+
+                {editing ? (
+                  <group name="editor-selection-layer">
+                    {doc.zonas
+                      .filter((zone) => zone.kind !== 'nucleo')
+                      .map((zone) =>
+                        wrapProxy(
+                          zone.id,
+                          <EditorZoneProxy zone={zone} selected={zone.id === selectedId} />,
+                          [toM(zone.cx), 0, toM(zone.cy)],
+                          -(zone.rot ?? 0),
+                        ),
+                      )}
+                    {doc.videoWalls.map((wall) => {
+                      const geometry = videoWallArchitecture.walls.find(
+                        (structure) => structure.ownerId === wall.id,
+                      )
+                      if (!geometry) return null
+                      return wrapFixedProxy(
+                        wall.id,
+                        <EditorWallProxy
+                          length={geometry.length}
+                          selected={wall.id === selectedId}
+                        />,
+                        [geometry.centerX, 0, geometry.centerZ],
+                        geometry.rotationY,
+                      )
+                    })}
+                  </group>
+                ) : null}
               </group>
             ) : null}
           </DistanceAwareFloor>
@@ -448,7 +673,7 @@ export default function Scene3D({
         zoomSpeed={1.25}
         rotateSpeed={0.8}
         screenSpacePanning
-        maxPolarAngle={Math.PI / 2 - 0.02}
+        maxPolarAngle={controlsStage === 'exterior' ? Math.PI * 0.62 : Math.PI / 2 - 0.02}
         minDistance={0.45}
         maxDistance={1400}
         mouseButtons={{
@@ -458,7 +683,6 @@ export default function Scene3D({
         }}
         touches={{ ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }}
       />
-      <PresentationDirector controlsRef={controls as React.MutableRefObject<any>} />
       <CameraDirector
         camApiRef={camApi}
         center={cameraCenter}
@@ -467,7 +691,7 @@ export default function Scene3D({
       />
       {diagnosticsEnabled ? <SceneMetrics stage={stage} quality={quality} /> : null}
 
-      {profile.postprocessing ? (
+      {pipeline.postprocessing ? (
         <Suspense fallback={null}>
           <CinematicEffects night={night} />
         </Suspense>

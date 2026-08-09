@@ -1,0 +1,674 @@
+{
+  "artifacts": {
+    "diagnostic_overlays": [
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_CITY_DIAGNOSTIC_OVERLAY.jpg",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_DIAGNOSTIC_OVERLAY.jpg",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_DIAGNOSTIC_OVERLAY.jpg",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_RIVER_DIAGNOSTIC_OVERLAY.jpg"
+    ],
+    "glb_exported": false,
+    "logo_used": false,
+    "previews_clean": [
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_CITY_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_RIVER_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_CLEAN.png"
+    ],
+    "published": false,
+    "registration": "blender/exports/VMC_TOWER_CONTROL6_BREP_03_registration.json",
+    "river_low_roof_semantic_masks": [
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_CITY_RIVER_LOW_ROOF_MASK.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_RIVER_RIVER_LOW_ROOF_MASK.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_RIVER_LOW_ROOF_MASK.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_RIVER_LOW_ROOF_MASK.png"
+    ],
+    "runtime_touched": false,
+    "silhouette_masks": [
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_CITY_SILHOUETTE_MASK.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_RIVER_SILHOUETTE_MASK.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_SILHOUETTE_MASK.png",
+      "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_SILHOUETTE_MASK.png"
+    ],
+    "source_blend": "blender/source/VMC_TOWER_CONTROL6_BREP_03.blend"
+  },
+  "asset_id": "VMC_TOWER_CONTROL6_BREP_03",
+  "camera_contract": {
+    "C4_CITY": {
+      "blender_position_z_up_m": [
+        -574.200012207,
+        16.0,
+        28.700000763
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        79.8
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 72.19405365,
+      "matrix_world_blender_z_up": [
+        [
+          -0.027854102,
+          -0.088574626,
+          -0.995680034,
+          -574.200012207
+        ],
+        [
+          -0.999611974,
+          0.002468162,
+          0.027744533,
+          16.0
+        ],
+        [
+          3.7e-08,
+          0.996066511,
+          -0.08860901,
+          28.700000763
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 28.0,
+      "world_position_y_up_m": [
+        -543.2,
+        -31.3,
+        36.0
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        19.8,
+        20.0
+      ]
+    },
+    "C4_ELEVATED": {
+      "blender_position_z_up_m": [
+        -398.799987793,
+        319.0,
+        199.399993896
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        84.5
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 67.17691803,
+      "matrix_world_blender_z_up": [
+        [
+          -0.6246472,
+          0.171411932,
+          -0.761862099,
+          -398.799987793
+        ],
+        [
+          -0.780907094,
+          -0.137112185,
+          0.609413147,
+          319.0
+        ],
+        [
+          1.1e-07,
+          0.975611687,
+          0.219503537,
+          199.399993896
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 30.0,
+      "world_position_y_up_m": [
+        -367.8,
+        139.4,
+        339.0
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        24.5,
+        20.0
+      ]
+    },
+    "C4_OBLIQUE": {
+      "blender_position_z_up_m": [
+        -342.899993896,
+        -342.899993896,
+        9.600000381
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        76.6
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 62.773460388,
+      "matrix_world_blender_z_up": [
+        [
+          0.707106829,
+          -0.096776649,
+          -0.700452864,
+          -342.899993896
+        ],
+        [
+          -0.707106709,
+          -0.096776776,
+          -0.700452983,
+          -342.899993896
+        ],
+        [
+          -7.8e-08,
+          0.990589976,
+          -0.136862949,
+          9.600000381
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 32.0,
+      "world_position_y_up_m": [
+        -311.9,
+        -50.4,
+        -322.9
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        16.6,
+        20.0
+      ]
+    },
+    "C4_RIVER": {
+      "blender_position_z_up_m": [
+        510.399993896,
+        -15.899999619,
+        28.700000763
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        79.8
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 72.19405365,
+      "matrix_world_blender_z_up": [
+        [
+          0.03113668,
+          0.099523537,
+          0.994547904,
+          510.399993896
+        ],
+        [
+          0.999515116,
+          -0.003100329,
+          -0.030981945,
+          -15.899999619
+        ],
+        [
+          -7e-09,
+          0.995030403,
+          -0.099571817,
+          28.700000763
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 28.0,
+      "world_position_y_up_m": [
+        541.4,
+        -31.3,
+        4.1
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        19.8,
+        20.0
+      ]
+    }
+  },
+  "classification": "CONTROL 6 BREP 03 / FROZEN BREP02 CITY + CALIBRATED RIVER SHOULDERS / DEMO / NO VERIFICADO",
+  "gates": {
+    "bilateral_fin_read": "PASS_GEOMETRY_PENDING_VISUAL",
+    "control4_registration": "FAIL_FINAL_SCOREABLE_ENVELOPE_CONTROL6_CLOSED",
+    "distribution": "BLOCKED_NOT_APPROVED",
+    "exact_gcba_base_and_interface": "PASS",
+    "glb_export": "BLOCKED",
+    "height_datum": "PASS",
+    "independent_visual_gate": "BLOCKED_BY_FINAL_QUANTITATIVE_FAIL",
+    "no_canopy_underside_cusp_floating_mass": "PASS_GEOMETRY_PENDING_VISUAL",
+    "pbr_gate": "BLOCKED",
+    "river_bow_3_over_37_6": "PASS_DEMO_UNVERIFIED",
+    "runtime_promotion": "BLOCKED",
+    "stage2": "BLOCKED_CONTROL6_CLOSED",
+    "two_closed_supported_breps": "PASS",
+    "visual_gate": "FAIL_FINAL_QUANTITATIVE_ENVELOPE_GATE"
+  },
+  "generated_utc": "2026-08-09",
+  "geometry": {
+    "bilateral_city_fins_demo": {
+      "band_ratio": 0.1,
+      "c_or_u_plan": false,
+      "depth_m": 1.8,
+      "dimensions_are_survey": false,
+      "two_bands": true
+    },
+    "bounded_i3_change_audit": {
+      "authorized_river_shoulder_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "authorized_river_shoulder_offsets_m": {
+        "1": [
+          0.0,
+          -2.5
+        ],
+        "2": [
+          0.0,
+          -5.5
+        ],
+        "26": [
+          0.0,
+          5.0
+        ],
+        "27": [
+          0.0,
+          8.0
+        ],
+        "28": [
+          0.0,
+          9.0
+        ],
+        "29": [
+          0.0,
+          8.0
+        ],
+        "3": [
+          0.0,
+          -8.0
+        ],
+        "30": [
+          0.0,
+          5.5
+        ],
+        "31": [
+          0.0,
+          2.5
+        ],
+        "4": [
+          0.0,
+          -9.0
+        ],
+        "5": [
+          0.0,
+          -8.0
+        ],
+        "6": [
+          0.0,
+          -5.0
+        ]
+      },
+      "city_all_loops_max_delta_m": 0.0,
+      "city_crown_i2_max_delta_m": 0.0,
+      "city_first_280_vertices_max_delta_m": 0.0,
+      "river_controlled_loop_vertex_changes": 72,
+      "river_derived_low_roof_centroid_vertex_changes": 1,
+      "river_exact_base_max_delta_m": 0.0,
+      "river_interface_bow_tangent_max_delta_m": 0.0,
+      "river_loop_self_intersections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "river_low_roof_face_set_face_count": 40,
+      "river_total_changed_mesh_vertices": 73,
+      "river_unchanged_mesh_vertices": 209,
+      "semantic_pass_runtime_geometry": false,
+      "semantic_pass_source": "existing RIVER_LOW_ROOF top-cap face set"
+    },
+    "bounds": {
+      "dimensions_m": [
+        58.693516,
+        59.334742,
+        159.15
+      ],
+      "max_m": [
+        29.346758,
+        30.889288,
+        159.5
+      ],
+      "min_m": [
+        -29.346758,
+        -28.445454,
+        0.35
+      ]
+    },
+    "calibration_landmarks": {
+      "C4_CITY": {
+        "reference_high_crown_left_x": 0.414,
+        "reference_high_crown_right_x": 0.69,
+        "reference_high_crown_to_outer_width_ratio": 0.816568,
+        "reference_outer_left_x": 0.386,
+        "reference_outer_right_x": 0.724
+      },
+      "C4_ELEVATED": {
+        "reference_high_crown_left_x": 0.55,
+        "reference_high_crown_right_x": 0.62,
+        "reference_high_crown_to_outer_width_ratio": 0.472973,
+        "reference_outer_left_x": 0.502,
+        "reference_outer_right_x": 0.65
+      },
+      "C4_OBLIQUE": {
+        "reference_high_crown_left_x": 0.42,
+        "reference_high_crown_right_x": 0.61,
+        "reference_high_crown_to_outer_width_ratio": 0.287009,
+        "reference_outer_left_x": 0.154,
+        "reference_outer_right_x": 0.816
+      },
+      "C4_RIVER": {
+        "reference_high_crown_left_x": 0.614,
+        "reference_high_crown_right_x": 0.76,
+        "reference_high_crown_to_outer_width_ratio": 0.453416,
+        "reference_outer_left_x": 0.498,
+        "reference_outer_right_x": 0.82
+      }
+    },
+    "city_crown_demo": {
+      "construction": "six explicit corners resampled only along straight edges",
+      "contained_by_spring_loop": true,
+      "control_polygon_m": [
+        [
+          -27.0,
+          -18.0
+        ],
+        [
+          -16.0,
+          -18.5
+        ],
+        [
+          -5.0,
+          -8.0
+        ],
+        [
+          -8.0,
+          13.0
+        ],
+        [
+          -18.0,
+          19.0
+        ],
+        [
+          -27.0,
+          18.0
+        ]
+      ],
+      "dimensions_are_survey": false,
+      "floating_masses": 0,
+      "full_depth_directional_read": true,
+      "overhang_faces": 0,
+      "resampled_vertex_count": 40,
+      "spring_height_m": 142.6,
+      "top_cap": "flat coplanar triangles bounded by explicit polygon loop",
+      "top_height_m": 159.5,
+      "underside_faces": 0,
+      "vertical_start_m": 143.2
+    },
+    "city_solid": {
+      "closed_volume_m3": 179671.746742,
+      "connected_components": 1,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "polygons": 400,
+      "triangles": 720,
+      "uv_layers": 1,
+      "vertices": 362
+    },
+    "exact_gcba_base": {
+      "all_source_corners_retained_by_densification": true,
+      "city_source_outer_vertex_count": 11,
+      "river_source_outer_vertex_count": 19,
+      "shared_canonical_vertex_count": 9,
+      "source_pair_maximum_disagreement_m": 0.050626,
+      "source_pair_rms_disagreement_m": 0.023108
+    },
+    "facade_system_built": false,
+    "forbidden_methods_used": {
+      "harmonic_parameterization": false,
+      "patches": false,
+      "quadratic_fit": false,
+      "splines": false
+    },
+    "garden_built": false,
+    "heights_m": {
+      "city_maximum": 159.5,
+      "difference": 16.9,
+      "river_maximum": 142.6
+    },
+    "mesh_object_count": 2,
+    "mesh_object_count_saved": 3,
+    "method": "two closed supported polygon B-reps; exact GCBA base/interface, explicit discrete section loops and straight loft faces",
+    "projected_width_calibration": {
+      "C4_CITY": {
+        "body_width_m": 59.254708,
+        "high_crown_width_m": 37.429741,
+        "model_high_crown_to_body_width_ratio": 0.631675,
+        "reference_landmark_ratio": 0.816568
+      },
+      "C4_ELEVATED": {
+        "body_width_m": 67.356477,
+        "high_crown_width_m": 36.076418,
+        "model_high_crown_to_body_width_ratio": 0.535604,
+        "reference_landmark_ratio": 0.472973
+      },
+      "C4_OBLIQUE": {
+        "body_width_m": 66.165608,
+        "high_crown_width_m": 33.941124,
+        "model_high_crown_to_body_width_ratio": 0.512972,
+        "reference_landmark_ratio": 0.287009
+      },
+      "C4_RIVER": {
+        "body_width_m": 59.242246,
+        "high_crown_width_m": 37.419545,
+        "model_high_crown_to_body_width_ratio": 0.631636,
+        "reference_landmark_ratio": 0.453416
+      }
+    },
+    "river_bow_demo": {
+      "c1_design_guide": true,
+      "chord_m": 37.6,
+      "construction": "17 explicit samples of one circle; no spline/quadratic fit",
+      "lower_polygon_tangent_join_angle_deg": 0.0,
+      "polygonal_brep_not_analytic_curve": true,
+      "sagitta_m": 3.0,
+      "upper_polygon_tangent_join_angle_deg": 0.0
+    },
+    "river_solid": {
+      "closed_volume_m3": 204103.439315,
+      "connected_components": 1,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "polygons": 320,
+      "triangles": 560,
+      "uv_layers": 1,
+      "vertices": 282
+    },
+    "shared_material_datablock_count": 1,
+    "shared_vertical_interface": {
+      "duplicate_coplanar_faces_are_brep_interface_only": true,
+      "maximum_plan_gap_m": 0.0,
+      "rms_plan_gap_m": 0.0,
+      "section_count": 7,
+      "segment_count_per_section": 8,
+      "vertical_through_low_roof": true
+    },
+    "total_triangles": 1280,
+    "total_vertices": 644,
+    "units": "1 Blender unit = 1 meter",
+    "up_axis": "Z"
+  },
+  "known_risks": [
+    "All non-GCBA shoulder dimensions remain camera-calibrated DEMO / NO VERIFICADO hypotheses.",
+    "BREP_03 is the final Control6 iteration; a quantitative failure closes Control6 without PBR, GLB or runtime promotion.",
+    "The RIVER_LOW_ROOF pass is a validation-only projection of the existing face set, not extra geometry in the saved asset.",
+    "No Stage 2, PBR, GLB, runtime integration, logo or deployment is authorized by this build."
+  ],
+  "registration": {
+    "envelope_metric_summary": {
+      "maximum_composite_maximum_percent_height": 10.773767,
+      "maximum_composite_p95_percent_height": 6.402357,
+      "mean_composite_p95_percent_height": 5.467995,
+      "scope": "final Control6 outer/crown envelope only; not full Control4 semantics",
+      "view_count": 4
+    },
+    "envelope_metrics_scoreable": true,
+    "full_control4_gate_scoreable": false,
+    "gate_result": "FAIL_FINAL_QUANTITATIVE_ENVELOPE_GATE_CONTROL6_CLOSED",
+    "iteration_policy": {
+      "current_iteration": 3,
+      "decision": "FINAL_ITERATION_FAIL_CLOSE_CONTROL6_NO_STAGE2_PBR_GLB_RUNTIME",
+      "further_control6_geometry_iterations_authorized": false,
+      "maximum_iterations": 3,
+      "method": "Control6 polygon B-rep"
+    },
+    "metric_policy": {
+      "crown_low_direction": "visible public trace to model face-set outline",
+      "crown_low_direction_reason": "sparse visible trace; hidden roof perimeter is not extrapolated",
+      "crown_low_source": "existing RIVER_LOW_ROOF top-cap face-set semantic render",
+      "normalization": "registered public tower axis height",
+      "outer_and_high_crown_direction": "symmetric model/reference",
+      "outer_left_outer_right_crown_high_source": "registered exterior alpha-mask outline",
+      "view_aggregation": "equal-weighted alpha symmetric samples and crown_low trace samples"
+    },
+    "path": "blender/exports/VMC_TOWER_CONTROL6_BREP_03_registration.json",
+    "schema": "vmc.control4.registration.v1",
+    "scoreable": false,
+    "status": "CONTROL6_BREP03_FINAL_ENVELOPE_GATE_FAIL_CONTROL6_CLOSED",
+    "threshold_policy": {
+      "every_view_maximum_percent_height_le": 6.0,
+      "every_view_p95_percent_height_le": 3.0,
+      "failed_views": [
+        "C4_CITY",
+        "C4_ELEVATED",
+        "C4_OBLIQUE",
+        "C4_RIVER"
+      ],
+      "quantitative_gate_pass": false
+    },
+    "visual_gate_policy": {
+      "minimum_average": 4.2,
+      "minimum_each_view": 4.0,
+      "status": "BLOCKED_BY_FINAL_QUANTITATIVE_FAIL"
+    }
+  },
+  "source": {
+    "attribution": "Geometr\u00eda base de posici\u00f3n, envelope y alturas derivada de Tejido Urbano, GCBA, CC BY 2.5 AR. Control5 es una adaptaci\u00f3n DEMO no verificada.",
+    "blocked_geometry_used": false,
+    "dataset_url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "datum_file": "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+    "datum_sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a",
+    "license": "CC-BY-2.5-AR",
+    "private_reference_used": false,
+    "public_multiview_notice": "references/public/torre-ypf/control4/ATTRIBUTION.md"
+  }
+}

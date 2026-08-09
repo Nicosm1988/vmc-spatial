@@ -1,0 +1,558 @@
+{
+  "artifacts": {
+    "asset_registry_touched": false,
+    "brand_or_logo_used": false,
+    "clean_previews": [
+      "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_CLEAN.png"
+    ],
+    "glb_exported": false,
+    "metric_score": "blender/exports/VMC_TOWER_CONTROL8_OPTIMIZED_02_metric_score.json",
+    "optimizer": {
+      "path": "blender/scripts/optimize_tower_control8_multiview.py",
+      "sha256": "e9c7aaed7e92dc3cd37c3fb7bbd7ef685e481468338e82876fa65981b6002ace"
+    },
+    "prefit": {
+      "path": "blender/exports/VMC_TOWER_CONTROL8_NUMERICAL_PREFIT.json",
+      "sha256": "5052340693a7d1de45c46d1477410193122119cccb82f44180828b559821119a"
+    },
+    "public_touched": false,
+    "reproducibility": {
+      "builder": {
+        "path": "blender/scripts/build_tower_control8_optimized.py",
+        "sha256": "8149dbdc510645407111d20929f349a413ee364ba0948445492a33b60fb1837f"
+      },
+      "commands": [
+        "blender --background --factory-startup --python blender/scripts/build_tower_control8_optimized.py -- --iteration 2",
+        "python3 blender/scripts/score_tower_control8_candidate.py --iteration 2"
+      ],
+      "frozen_metric": {
+        "path": "blender/scripts/control7_metric_preflight.py",
+        "sha256": "495419ca46c56b0512481afbe39c58386bf2933f971977f56fc9268b75c587a2"
+      },
+      "optimizer": {
+        "path": "blender/scripts/optimize_tower_control8_multiview.py",
+        "sha256": "e9c7aaed7e92dc3cd37c3fb7bbd7ef685e481468338e82876fa65981b6002ace"
+      },
+      "prefit": {
+        "path": "blender/exports/VMC_TOWER_CONTROL8_NUMERICAL_PREFIT.json",
+        "sha256": "5052340693a7d1de45c46d1477410193122119cccb82f44180828b559821119a"
+      },
+      "scorer": {
+        "path": "blender/scripts/score_tower_control8_candidate.py",
+        "sha256": "8c0fd1e60d411535dbd28cb7dbc8bb9fc16441bf51426c4fd16f5713ac9388c7"
+      }
+    },
+    "runtime_touched": false,
+    "semantic_masks": {
+      "EXTERIOR_ALPHA": [
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_SILHOUETTE_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_SILHOUETTE_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_SILHOUETTE_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_SILHOUETTE_MASK.png"
+      ],
+      "GARDEN": [
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_GARDEN_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_GARDEN_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_GARDEN_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_GARDEN_MASK.png"
+      ],
+      "MASS_JOINT": [
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_MASS_JOINT_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_MASS_JOINT_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_MASS_JOINT_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_MASS_JOINT_MASK.png"
+      ],
+      "RIVER_ROOF": [
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_RIVER_ROOF_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_RIVER_ROOF_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_RIVER_ROOF_MASK.png",
+        "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_RIVER_ROOF_MASK.png"
+      ]
+    },
+    "source_blend": {
+      "path": "blender/source/VMC_TOWER_CONTROL8_OPTIMIZED_02.blend",
+      "sha256": "e87036359845deca9a0863987806daf4f444762de4ddaaebd30363e72164274f"
+    }
+  },
+  "asset_id": "VMC_TOWER_CONTROL8_OPTIMIZED_02",
+  "camera_contract": {
+    "C4_CITY": {
+      "blender_position_z_up_m": [
+        -574.200012207,
+        16.0,
+        28.700000763
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        79.8
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 72.19405365,
+      "matrix_world_blender_z_up": [
+        [
+          -0.027854102,
+          -0.088574626,
+          -0.995680034,
+          -574.200012207
+        ],
+        [
+          -0.999611974,
+          0.002468162,
+          0.027744533,
+          16.0
+        ],
+        [
+          3.7e-08,
+          0.996066511,
+          -0.08860901,
+          28.700000763
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 28.0,
+      "world_position_y_up_m": [
+        -543.2,
+        -31.3,
+        36.0
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        19.8,
+        20.0
+      ]
+    },
+    "C4_ELEVATED": {
+      "blender_position_z_up_m": [
+        -398.799987793,
+        319.0,
+        199.399993896
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        84.5
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 67.17691803,
+      "matrix_world_blender_z_up": [
+        [
+          -0.6246472,
+          0.171411932,
+          -0.761862099,
+          -398.799987793
+        ],
+        [
+          -0.780907094,
+          -0.137112185,
+          0.609413147,
+          319.0
+        ],
+        [
+          1.1e-07,
+          0.975611687,
+          0.219503537,
+          199.399993896
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 30.0,
+      "world_position_y_up_m": [
+        -367.8,
+        139.4,
+        339.0
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        24.5,
+        20.0
+      ]
+    },
+    "C4_OBLIQUE": {
+      "blender_position_z_up_m": [
+        -342.899993896,
+        -342.899993896,
+        9.600000381
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        76.6
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 62.773460388,
+      "matrix_world_blender_z_up": [
+        [
+          0.707106829,
+          -0.096776649,
+          -0.700452864,
+          -342.899993896
+        ],
+        [
+          -0.707106709,
+          -0.096776776,
+          -0.700452983,
+          -342.899993896
+        ],
+        [
+          -7.8e-08,
+          0.990589976,
+          -0.136862949,
+          9.600000381
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 32.0,
+      "world_position_y_up_m": [
+        -311.9,
+        -50.4,
+        -322.9
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        16.6,
+        20.0
+      ]
+    },
+    "C4_RIVER": {
+      "blender_position_z_up_m": [
+        510.399993896,
+        -15.899999619,
+        28.700000763
+      ],
+      "blender_target_z_up_m": [
+        0.0,
+        0.0,
+        79.8
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "far_m": 2000.0,
+      "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+      "lens_mm": 72.19405365,
+      "matrix_world_blender_z_up": [
+        [
+          0.03113668,
+          0.099523537,
+          0.994547904,
+          510.399993896
+        ],
+        [
+          0.999515116,
+          -0.003100329,
+          -0.030981945,
+          -15.899999619
+        ],
+        [
+          -7e-09,
+          0.995030403,
+          -0.099571817,
+          28.700000763
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "near_m": 0.10000000149011612,
+      "resolution_px": [
+        1600,
+        1600
+      ],
+      "roll_deg": 0.0,
+      "runtime_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36.0,
+      "vertical_fov_deg": 28.0,
+      "world_position_y_up_m": [
+        541.4,
+        -31.3,
+        4.1
+      ],
+      "world_target_y_up_m": [
+        31.0,
+        19.8,
+        20.0
+      ]
+    }
+  },
+  "classification": "CONTROL8 NUMERICALLY PREFIT ITERATION 02 / GCBA-DERIVED ANALYTIC DEMO / NO VERIFICADO",
+  "contract": {
+    "camera_contract_frozen": true,
+    "candidate_derived_fit": false,
+    "datum_axis_frozen_m": {
+      "bottom_z": 0.35,
+      "top_z": 159.5,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "prefit_is_not_acceptance_evidence": true,
+    "registration_sha256": "0e52efd8595a85bce47e40ae963981ca50037f2e6bef9caa42077d7aeeb550d3",
+    "registration_source": "blender/exports/VMC_TOWER_CONTROL6_BREP_03_registration.json",
+    "semantic_passes": [
+      "EXTERIOR_ALPHA",
+      "RIVER_ROOF",
+      "MASS_JOINT",
+      "GARDEN"
+    ]
+  },
+  "gates": {
+    "datum_and_camera_contract": "PASS_FROZEN",
+    "dedicated_semantic_passes": "PASS_RENDERED_AND_SCORED",
+    "distribution": "BLOCKED_NOT_APPROVED",
+    "glb_lods": "BLOCKED",
+    "independent_visual_review": "BLOCKED_BY_QUANTITATIVE_FAIL",
+    "one_continuous_skin": "PASS_GEOMETRY",
+    "physical_garden_26_31": "PASS_GEOMETRY_FAIL_METRIC",
+    "quantitative_multiview": "FAIL",
+    "runtime": "BLOCKED",
+    "stage2_pbr": "BLOCKED"
+  },
+  "generated_utc": "2026-08-09",
+  "geometry": {
+    "all_gcba_outer_corners_retained": true,
+    "analytic_contour_vertex_count": 128,
+    "base_contour_vertex_count": 128,
+    "bounds": {
+      "dimensions_m": [
+        58.693516,
+        58.146639,
+        159.15
+      ],
+      "max_m": [
+        29.346758,
+        35.44915,
+        159.5
+      ],
+      "min_m": [
+        -29.346758,
+        -22.697489,
+        0.35
+      ]
+    },
+    "envelope": {
+      "closed_volume_m3": 346750.126557,
+      "connected_components": 1,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "polygons": 1321,
+      "triangles": 2510,
+      "vertices": 1257
+    },
+    "facade_or_pbr_built": false,
+    "garden_recess": {
+      "levels": 6,
+      "opening_edge_count": 18,
+      "opening_width_m": 18.810496,
+      "part_of_continuous_envelope_mesh": true,
+      "physical_void": true
+    },
+    "mass_joint": {
+      "closed_volume_m3": 7.161862,
+      "connected_components": 2,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "physical_facade_reveal": true,
+      "polygons": 12,
+      "reveals": [
+        {
+          "contour_index": 82,
+          "plan_angle_deg_demo": 123.4,
+          "plan_point_m": [
+            -17.30645751953125,
+            25.083261489868164
+          ]
+        },
+        {
+          "contour_index": 8,
+          "plan_angle_deg_demo": 275.0,
+          "plan_point_m": [
+            2.11043119430542,
+            -20.7511043548584
+          ]
+        }
+      ],
+      "triangles": 24,
+      "vertices": 16
+    },
+    "method": "one continuous superellipse/triangular-prow multi-level loft over exact GCBA base",
+    "official_height_anchors_m": {
+      "city": 159.5,
+      "river": 142.6
+    },
+    "raw_gcba_boundary_source_vertex_count": 28,
+    "river_roof_datum_deck": {
+      "closed_volume_m3": 179.451667,
+      "connected_components": 1,
+      "degenerate_faces": 0,
+      "maximum_elevation_m": 142.6,
+      "non_manifold_edges": 0,
+      "physical_structural_deck": true,
+      "polygons": 130,
+      "triangles": 508,
+      "vertices": 256
+    },
+    "units": "1 Blender unit = 1 meter",
+    "up_axis": "Z"
+  },
+  "iteration": 2,
+  "known_limits": [
+    "Only GCBA base coordinates and 142.6/159.5 m anchors are source-grounded; optimized upper parameters remain DEMO hypotheses.",
+    "The low/high resolution prefit proposes parameters but cannot approve the real Blender raster gate.",
+    "No physical-fidelity, official-brand or digital-twin claim is made."
+  ],
+  "metric_decision": "ITERATION_02_FAIL_METRIC_RECALIBRATE",
+  "metric_summary_percent_height": {
+    "C4_CITY": {
+      "maximum": 8.213563,
+      "p95": 5.442989,
+      "pass": false
+    },
+    "C4_ELEVATED": {
+      "maximum": 8.60404,
+      "p95": 4.60195,
+      "pass": false
+    },
+    "C4_OBLIQUE": {
+      "maximum": 8.975922,
+      "p95": 6.409326,
+      "pass": false
+    },
+    "C4_RIVER": {
+      "maximum": 10.293439,
+      "p95": 3.664418,
+      "pass": false
+    }
+  },
+  "parameters_demo_not_survey": {
+    "body_pressure_x": 0.9767754716981133,
+    "body_pressure_y": 0.9459389830508474,
+    "city_center_x_m": -3.5500000000000007,
+    "city_center_y_m": 4.7333333333333325,
+    "city_exponent": 3.6572892561983465,
+    "city_radius_x_m": 16.0,
+    "city_radius_y_m": 15.648571428571426,
+    "garden_center_angle_deg": 207.274,
+    "garden_center_y_m": -6.2,
+    "garden_depth_m": 9.809421487603306,
+    "garden_edge_count": 18,
+    "garden_front_x_fraction": 0.82,
+    "garden_half_span_y_m": 10.8,
+    "high_low_split_x_m": 0.0,
+    "high_roof_edge_drop_m": 6.11601265822785,
+    "joint_angle_deg": 123.4,
+    "joint_outset_m": -0.08,
+    "joint_secondary_angle_deg": 275.0,
+    "lower_body_axis_deg": -59.314029850746266,
+    "lower_body_axis_scale": 1.0882049180327866,
+    "river_center_x_m": 2.738846153846155,
+    "river_center_y_m": 6.607058823529411,
+    "river_exponent": 2.3888965517241383,
+    "river_prow_taper": 0.11566451612903225,
+    "river_radius_x_m": 25.818421052631578,
+    "river_radius_y_m": 28.629565217391303,
+    "roof_axis_deg": -63.66082191780822,
+    "roof_transition_half_width_m": 0.0,
+    "triangle_base_x_m": -4.189268292682927,
+    "triangle_half_span_y_m": 14.242790697674419,
+    "triangle_strength": 0.5697872340425532,
+    "triangle_tip_x_m": 32.274594594594596
+  },
+  "schema": "vmc.tower.control8.optimized-candidate.v1",
+  "source": {
+    "attribution": "Geometr\u00eda base de huella y altura derivada de Tejido Urbano, GCBA, CC BY 2.5 AR. Control4 es una adaptaci\u00f3n DEMO no verificada.",
+    "blocked_geometry_used": false,
+    "copied_image_cad_or_model_used": false,
+    "dataset_url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "datum_path": "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+    "datum_sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a",
+    "license": "CC-BY-2.5-AR",
+    "private_reference_used": false,
+    "public_multiview_notice": "references/public/torre-ypf/control4/ATTRIBUTION.md"
+  },
+  "status": "QUANTITATIVE_FAIL_ITERATION_RECALIBRATE"
+}

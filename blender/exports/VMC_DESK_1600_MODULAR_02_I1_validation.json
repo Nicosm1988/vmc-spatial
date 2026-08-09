@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_DESK_1600_MODULAR_02",
+  "iteration": 1,
+  "maxIterations": 3,
+  "status": "DEMO / NO VERIFICADO",
+  "workflowState": "OFFLINE_VISUAL_GATE_PENDING_INDEPENDENT_REVIEW",
+  "assetGate": false,
+  "visualGate": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "minimumCriticalScore": 4.0,
+    "minimumAverageScore": 4.2,
+    "builderScore": null
+  },
+  "generator": {
+    "script": "blender/scripts/build_desk_1600_modular_02.py",
+    "blender": "5.2.0 LTS"
+  },
+  "source": {
+    "blend": "blender/source/VMC_DESK_1600_MODULAR_02_I1.blend",
+    "sha256": "aa3f52d2919dcacb7601ad6d496dcbc423f707ef476fcb02b45391128c74b307"
+  },
+  "referenceIntent": [
+    "1600x800 white open U-frame office desk visible in supplied photographs",
+    "low-saturation pale olive textile divider fixed to the rear rail",
+    "flat three-drawer mobile pedestal with reveals, lock and recessed pulls",
+    "physical under-desk cable tray and top grommet"
+  ],
+  "dimensionsMetres": {
+    "nominalWidth": 1.6,
+    "nominalDepth": 0.8,
+    "surfaceHeight": 0.75,
+    "topThickness": 0.03,
+    "divider": [
+      1.5,
+      0.032,
+      0.3
+    ],
+    "frameTube": 0.044,
+    "pedestalEnvelope": [
+      0.41,
+      0.57,
+      0.59
+    ],
+    "cableTrayEnvelope": [
+      0.76,
+      0.17,
+      0.09
+    ]
+  },
+  "technical": {
+    "triangles": 4408,
+    "vertices": 2288,
+    "meshObjects": 7,
+    "meshNames": [
+      "VMC_DESK_1600_MODULAR_02_DESK02_DIVIDER_PALE_OLIVE_FABRIC",
+      "VMC_DESK_1600_MODULAR_02_DESK02_FRAME_POWDER_WHITE",
+      "VMC_DESK_1600_MODULAR_02_DESK02_GLIDE_RUBBER",
+      "VMC_DESK_1600_MODULAR_02_DESK02_HARDWARE_BRUSHED_METAL",
+      "VMC_DESK_1600_MODULAR_02_DESK02_LAMINATE_WARM_WHITE",
+      "VMC_DESK_1600_MODULAR_02_DESK02_PEDESTAL_LIGHT_GREY",
+      "VMC_DESK_1600_MODULAR_02_DESK02_REVEAL_GRAPHITE"
+    ],
+    "materials": [
+      "MAT_DESK02_DIVIDER_PALE_OLIVE_FABRIC",
+      "MAT_DESK02_FRAME_POWDER_WHITE",
+      "MAT_DESK02_GLIDE_RUBBER",
+      "MAT_DESK02_HARDWARE_BRUSHED_METAL",
+      "MAT_DESK02_LAMINATE_WARM_WHITE",
+      "MAT_DESK02_PEDESTAL_LIGHT_GREY",
+      "MAT_DESK02_REVEAL_GRAPHITE"
+    ],
+    "transformsApplied": true,
+    "boundsBlender": {
+      "min": [
+        -0.8,
+        -0.4,
+        0.0
+      ],
+      "max": [
+        0.8,
+        0.4,
+        1.06
+      ],
+      "dimensions": [
+        1.6,
+        0.8,
+        1.06
+      ]
+    }
+  },
+  "previews": {
+    "FRONT": {
+      "file": "blender/previews/VMC_DESK_1600_MODULAR_02_REVIEW/VMC_DESK_1600_MODULAR_02_PBR_FRONT.png",
+      "sha256": "50c8a3f532fc62ab3931b2dd421e44489c73095a0472e93b707b5a51e26b3446"
+    },
+    "FRONT_3Q": {
+      "file": "blender/previews/VMC_DESK_1600_MODULAR_02_REVIEW/VMC_DESK_1600_MODULAR_02_PBR_FRONT_3Q.png",
+      "sha256": "7944d56be1ef5747caa1f24f3e5c467a180c346d384adb5d5518a8e519ae7871"
+    },
+    "SIDE": {
+      "file": "blender/previews/VMC_DESK_1600_MODULAR_02_REVIEW/VMC_DESK_1600_MODULAR_02_PBR_SIDE.png",
+      "sha256": "2ddd8c8ef83dbb459a24a6e8e308852b82cfd6399aca4dd3872b437f70f3d9e5"
+    },
+    "REAR_3Q": {
+      "file": "blender/previews/VMC_DESK_1600_MODULAR_02_REVIEW/VMC_DESK_1600_MODULAR_02_PBR_REAR_3Q.png",
+      "sha256": "d91d0a73357d060cdb71cfa571b9b3976a7b41ca2c226b0034d4fb6640e2baa8"
+    }
+  },
+  "packageChecks": {
+    "triangleBudgetBelow10000": true,
+    "drawCallsAtMostSeven": true,
+    "exactSemanticMaterialRoles": true,
+    "meshTransformsApplied": true,
+    "nominalWidthPreserved": true,
+    "nominalDepthPreserved": true,
+    "floorPivotPreserved": true,
+    "allFourRealRendersWritten": true,
+    "offlineOnlyNoGlbOrManifest": true
+  },
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "outputsDeliberatelyAbsent": [
+    "GLB",
+    "LOD chain",
+    "asset manifest",
+    "public asset",
+    "runtime registration",
+    "placement changes"
+  ],
+  "limitations": [
+    "Dimensions are reference-led and remain DEMO / NO VERIFICADO pending survey data.",
+    "Procedural micro-surface nodes are review-only until a passed gate authorizes runtime texture work.",
+    "Monitor and chair are intentionally excluded so this gate evaluates the desk itself."
+  ]
+}

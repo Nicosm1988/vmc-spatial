@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { addAfterEffect, addEffect, useThree } from '@react-three/fiber'
+import { summarizeFrameTimes } from './sceneMetricsTiming'
 
 interface SceneMetricsProps {
   stage: string
@@ -23,6 +24,10 @@ export interface SceneMetricsSnapshot {
   }
   frame: number
   timestamp: number
+  frameTimeMs: number | null
+  frameTimeP95Ms: number | null
+  fps: number | null
+  frameSamples: number
 }
 
 interface MetricsWindow extends Window {
@@ -35,6 +40,10 @@ export default function SceneMetrics({ stage, quality }: SceneMetricsProps) {
   const stageRef = useRef(stage)
   const qualityRef = useRef(quality)
   const lastPublishedRef = useRef<SceneMetricsSnapshot | null>(null)
+  const previousTimestampRef = useRef<number | null>(null)
+  const frameTimesRef = useRef<number[]>([])
+  const timingFrameCounterRef = useRef(0)
+  const timingSummaryRef = useRef({ mean: null as number | null, p95: null as number | null })
 
   useEffect(() => {
     stageRef.current = stage
@@ -54,6 +63,22 @@ export default function SceneMetrics({ stage, quality }: SceneMetricsProps) {
 
     const removeAfterEffect = addAfterEffect((timestamp) => {
       const canvas = renderer.domElement
+      const previousTimestamp = previousTimestampRef.current
+      previousTimestampRef.current = timestamp
+      if (previousTimestamp !== null) {
+        const frameTime = timestamp - previousTimestamp
+        if (frameTime > 0 && frameTime < 1_000) {
+          const samples = frameTimesRef.current
+          samples.push(frameTime)
+          if (samples.length > 120) samples.shift()
+          timingFrameCounterRef.current += 1
+
+          if (samples.length === 1 || timingFrameCounterRef.current % 15 === 0) {
+            timingSummaryRef.current = summarizeFrameTimes(samples)
+          }
+        }
+      }
+      const timing = timingSummaryRef.current
       const snapshot: SceneMetricsSnapshot = {
         calls: renderer.info.render.calls,
         triangles: renderer.info.render.triangles,
@@ -71,6 +96,10 @@ export default function SceneMetrics({ stage, quality }: SceneMetricsProps) {
         },
         frame: renderer.info.render.frame,
         timestamp,
+        frameTimeMs: timing.mean,
+        frameTimeP95Ms: timing.p95,
+        fps: timing.mean ? 1_000 / timing.mean : null,
+        frameSamples: frameTimesRef.current.length,
       }
 
       lastPublishedRef.current = snapshot
@@ -86,6 +115,10 @@ export default function SceneMetrics({ stage, quality }: SceneMetricsProps) {
         delete metricsWindow.__VMC_SCENE_METRICS__
       }
       lastPublishedRef.current = null
+      previousTimestampRef.current = null
+      frameTimesRef.current = []
+      timingFrameCounterRef.current = 0
+      timingSummaryRef.current = { mean: null, p95: null }
     }
   }, [gl])
 

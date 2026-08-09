@@ -1,0 +1,930 @@
+{
+  "artifact_id": "VMC_TOWER_CONTROL7_METRIC_PREFLIGHT",
+  "classification": "METRIC PREFLIGHT ONLY / DEMO / NO VERIFICADO",
+  "comparability_contract": {
+    "control7_rescores_are_comparable_to": "future candidates using the same datum hash, cameras, reference hashes, semantic passes, directions, exclusions and equal-source weighting",
+    "control7_rescores_are_not_comparable_to": "historical Control6 P95/maximum values produced with a candidate-bbox axis, the descending-edge bug and incomplete semantic sources",
+    "historical_control6_terminal_decision_unchanged": true,
+    "threshold_units_are_comparable": true
+  },
+  "frozen_registration_policy": {
+    "axis_anchor_evidence": "all serialized Blender camera targets have local x/y=(0,0); top is GCBA city height 159.5 m; bottom is frozen Control6 datum 0.35 m",
+    "axis_datum": {
+      "bottom_z_m": 0.35,
+      "top_z_m": 159.5,
+      "x_m": 0.0,
+      "y_m": 0.0
+    },
+    "camera_contract_cross_checked_between": [
+      "blender/exports/VMC_TOWER_CONTROL6_BREP_03_registration.json",
+      "blender/exports/VMC_TOWER_CONTROL6_BREP_03_validation.json"
+    ],
+    "candidate_bbox_used": false,
+    "candidate_fit_used": false,
+    "candidate_silhouette_axis_used": false,
+    "datum_sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a",
+    "degrees_of_freedom": [
+      "translation_x",
+      "translation_y",
+      "uniform_scale",
+      "roll"
+    ],
+    "fail_closed_if_datum_or_camera_proof_changes": true
+  },
+  "full_gate": {
+    "decision": "CONTROL6_I3_FULL_RESCORE_FAIL_CLOSED_MISSING_DEDICATED_MASS_JOINT_AND_GARDEN_EVIDENCE",
+    "exact_blockers": [
+      "MASS_JOINT: public traces exist in all four views, but Control6 has no dedicated MASS_JOINT raster pass. Its validated shared-interface topology is not projection evidence and exterior alpha cannot substitute it.",
+      "GARDEN: public traces exist in CITY, ELEVATED and OBLIQUE, while Control6 validation states garden_built=false and provides no GARDEN semantic pass. No garden metric can be scored."
+    ],
+    "pass": false,
+    "scoreable": false,
+    "subject": "Control6 I3 retrospective rescore under the new contract",
+    "views_with_missing_required_sources": [
+      "C4_CITY",
+      "C4_ELEVATED",
+      "C4_OBLIQUE",
+      "C4_RIVER"
+    ]
+  },
+  "generated_utc": "2026-08-09",
+  "geometry_or_render_generated": false,
+  "historical_control6_records_modified": false,
+  "inputs": {
+    "control6_registration": {
+      "path": "blender/exports/VMC_TOWER_CONTROL6_BREP_03_registration.json",
+      "sha256": "0e52efd8595a85bce47e40ae963981ca50037f2e6bef9caa42077d7aeeb550d3"
+    },
+    "control6_validation": {
+      "path": "blender/exports/VMC_TOWER_CONTROL6_BREP_03_validation.json",
+      "sha256": "60ddc9ff850fdbe980d1b0254c0d81e271adad678c758930a1df9170ad608da8"
+    },
+    "datum": {
+      "path": "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+      "sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a"
+    }
+  },
+  "metric_comparability": {
+    "crown_low_scores": {
+      "comparable_to_future_exact_control7_contract": true,
+      "comparable_to_historical_control6_values": false,
+      "rescored_where_public_trace_exists": true
+    },
+    "exterior_alpha_scores": {
+      "comparable_to_future_exact_control7_contract": true,
+      "comparable_to_historical_control6_values": false,
+      "rescored": true
+    },
+    "full_semantic_composite": {
+      "reason": "required MASS_JOINT/GARDEN sources are incomplete",
+      "rescored": false
+    },
+    "garden_scores": {
+      "reason": "garden geometry and dedicated GARDEN projection pass are absent",
+      "rescored": false
+    },
+    "mass_joint_scores": {
+      "reason": "dedicated MASS_JOINT projection pass is absent",
+      "rescored": false
+    },
+    "threshold_units": {
+      "comparable": true,
+      "reason": "both contracts use percent of registered public axis height"
+    }
+  },
+  "polygon_policy": {
+    "algorithm": "ray crossing with signed denominator y1-y0",
+    "boundary_points_are_inside": true,
+    "descending_edges_supported": true
+  },
+  "preflight": {
+    "datum_and_camera_contract_frozen": true,
+    "decision": "PASS_CONTROL7_METRIC_PREFLIGHT_NO_GEOMETRY_EVALUATED",
+    "future_candidate_requirements": [
+      "dedicated EXTERIOR_ALPHA pass",
+      "dedicated RIVER_ROOF pass when crown_low is visible",
+      "dedicated MASS_JOINT pass when mass_joint is visible",
+      "dedicated GARDEN pass when garden is visible"
+    ],
+    "metric_ready_for_future_control7_candidates": true,
+    "pass": true
+  },
+  "schema": "vmc.tower.control7.metric-preflight.v1",
+  "semantic_policy": {
+    "crown_low": {
+      "canonical_source": "RIVER_ROOF",
+      "direction": "visible reference trace to dedicated semantic pass",
+      "existing_evidence_alias": "RIVER_LOW_ROOF",
+      "required_when_reference_visible": true,
+      "semantic_ids": [
+        "crown_low"
+      ]
+    },
+    "exterior_alpha": {
+      "canonical_source": "EXTERIOR_ALPHA",
+      "direction": "symmetric model/reference visible traces",
+      "required_when_reference_visible": true,
+      "semantic_ids": [
+        "outer_left",
+        "outer_right",
+        "crown_high"
+      ]
+    },
+    "garden": {
+      "canonical_source": "GARDEN",
+      "direction": "visible reference trace to dedicated semantic pass",
+      "required_when_reference_visible": true,
+      "semantic_ids": [
+        "garden"
+      ]
+    },
+    "mass_joint": {
+      "canonical_source": "MASS_JOINT",
+      "direction": "visible reference trace to dedicated semantic pass",
+      "required_when_reference_visible": true,
+      "semantic_ids": [
+        "mass_joint"
+      ]
+    }
+  },
+  "status": "PASS_METRIC_CONTRACT_FROZEN_CONTROL6_RESCORE_PARTIAL",
+  "subject_asset_id": "VMC_TOWER_CONTROL6_BREP_03",
+  "threshold_policy": {
+    "every_view_maximum_percent_height_le": 6.0,
+    "every_view_p95_percent_height_le": 3.0,
+    "inclusive_thresholds": true,
+    "units": "percent_of_registered_public_axis_height"
+  },
+  "views": {
+    "C4_CITY": {
+      "comparability": {
+        "comparable_with_future_candidates_under_this_exact_control7_contract": true,
+        "numerically_comparable_to_reported_control6_metrics": false,
+        "reason": "Control7 replaces candidate-bbox registration, fixes descending-edge exclusions and gives every semantic source equal sample weight."
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.373956956,
+            -0.002902101,
+            -394.109997471
+          ],
+          [
+            0.002902101,
+            1.373956956,
+            -361.985883428
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            799.999801882,
+            1245.750964034
+          ],
+          "top": [
+            799.999839035,
+            363.649094355
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            701.44,
+            1351.944
+          ],
+          "top": [
+            704.0,
+            139.974
+          ]
+        },
+        "roll_deg": 0.121021191,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          -394.109997471,
+          -361.985883428
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 1.373960021
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [
+          "mass_joint",
+          "garden"
+        ],
+        "pass": false,
+        "scoreable": false
+      },
+      "historical_control6_reported_for_context_only": {
+        "maximum_percent_height": 5.828258,
+        "p95_percent_height": 5.156945,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0,
+          "pass": false
+        }
+      },
+      "ignored_control6_candidate_fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.31011464,
+            0.011395834,
+            -350.449774519
+          ],
+          [
+            -0.011395834,
+            1.31011464,
+            -280.604142978
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": -0.498366099,
+        "shear": false,
+        "translation_px": [
+          -350.449774519,
+          -280.604142978
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 1.310164201
+      },
+      "partial_available_source_composite": {
+        "equal_sample_count_per_source": 1200,
+        "gate": {
+          "maximum_percent_height": 4.993151,
+          "p95_percent_height": 4.040233,
+          "pass": false,
+          "thresholds": {
+            "maximum_percent_height_le": 6.0,
+            "p95_percent_height_le": 3.0
+          },
+          "units": "percent_of_registered_public_axis_height"
+        },
+        "included_sources": [
+          "exterior_alpha"
+        ],
+        "status": "DIAGNOSTIC_ONLY_NOT_A_FULL_GATE"
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "semantic_ids": [],
+          "status": "NOT_APPLICABLE_NO_VISIBLE_PUBLIC_TRACE"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 4.993151,
+            "p95_percent_height": 4.035781,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 1743,
+          "normalization_height_px": 1211.972704,
+          "reference_visible_sample_count": 1103,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_CITY_SILHOUETTE_MASK.png",
+          "source_sha256": "0efc8746d44c5322db3bfcc27c1d00cc5ea1f8fc33af63ef7623c6af437b4f22",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "alpha_substitution_allowed": false,
+          "canonical_source": "GARDEN",
+          "expected_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_CITY_GARDEN_MASK.png",
+          "reason": "Control6 contains no garden geometry or GARDEN semantic pass",
+          "semantic_ids": [
+            "garden"
+          ],
+          "status": "FAIL_CLOSED_MISSING_DEDICATED_PASS"
+        },
+        "mass_joint": {
+          "alpha_substitution_allowed": false,
+          "canonical_source": "MASS_JOINT",
+          "expected_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_CITY_MASS_JOINT_MASK.png",
+          "reason": "Control6 serializes SHARED_INTERFACE_SIDE topology but provides no dedicated MASS_JOINT projection evidence",
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "status": "FAIL_CLOSED_MISSING_DEDICATED_PASS"
+        }
+      },
+      "status": "FAIL_CLOSED_MISSING_REQUIRED_SEMANTIC_EVIDENCE"
+    },
+    "C4_ELEVATED": {
+      "comparability": {
+        "comparable_with_future_candidates_under_this_exact_control7_contract": true,
+        "numerically_comparable_to_reported_control6_metrics": false,
+        "reason": "Control7 replaces candidate-bbox registration, fixes descending-edge exclusions and gives every semantic source equal sample weight."
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            0.706181174,
+            -0.008695545,
+            196.024333355
+          ],
+          [
+            0.008695545,
+            0.706181174,
+            -133.628565348
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            800.000249878,
+            1252.302043941
+          ],
+          "top": [
+            800.000370191,
+            369.100927436
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            750.08,
+            757.68
+          ],
+          "top": [
+            757.76,
+            133.98
+          ]
+        },
+        "roll_deg": 0.705474556,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          196.024333355,
+          -133.628565348
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 0.706234708
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [
+          "mass_joint",
+          "garden"
+        ],
+        "pass": false,
+        "scoreable": false
+      },
+      "historical_control6_reported_for_context_only": {
+        "maximum_percent_height": 8.974019,
+        "p95_percent_height": 4.424248,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0,
+          "pass": false
+        }
+      },
+      "ignored_control6_candidate_fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            0.666018395,
+            0.042139803,
+            149.454041244
+          ],
+          [
+            -0.042139803,
+            0.666018395,
+            -74.276362562
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": -3.620348575,
+        "shear": false,
+        "translation_px": [
+          149.454041244,
+          -74.276362562
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 0.667350182
+      },
+      "partial_available_source_composite": {
+        "equal_sample_count_per_source": 1200,
+        "gate": {
+          "maximum_percent_height": 15.171953,
+          "p95_percent_height": 10.388293,
+          "pass": false,
+          "thresholds": {
+            "maximum_percent_height_le": 6.0,
+            "p95_percent_height_le": 3.0
+          },
+          "units": "percent_of_registered_public_axis_height"
+        },
+        "included_sources": [
+          "exterior_alpha",
+          "crown_low"
+        ],
+        "status": "DIAGNOSTIC_ONLY_NOT_A_FULL_GATE"
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "direction": "visible reference trace to dedicated semantic pass",
+          "existing_evidence_alias": "RIVER_LOW_ROOF",
+          "gate": {
+            "maximum_percent_height": 1.087833,
+            "p95_percent_height": 0.918043,
+            "pass": true,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 684,
+          "normalization_height_px": 623.747282,
+          "reference_visible_sample_count": 84,
+          "semantic_ids": [
+            "crown_low"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_RIVER_LOW_ROOF_MASK.png",
+          "source_sha256": "eb2ae195cb95b7ee3f0f1df8470a86a148f594dcfee9ccdae8c65e614bf7dd25",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 15.171953,
+            "p95_percent_height": 11.575813,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 1252,
+          "normalization_height_px": 623.747282,
+          "reference_visible_sample_count": 367,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_SILHOUETTE_MASK.png",
+          "source_sha256": "41405da1cbb880d26355c3bef89fdea8519b30d903dba234f1477f2806edd08c",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "alpha_substitution_allowed": false,
+          "canonical_source": "GARDEN",
+          "expected_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_GARDEN_MASK.png",
+          "reason": "Control6 contains no garden geometry or GARDEN semantic pass",
+          "semantic_ids": [
+            "garden"
+          ],
+          "status": "FAIL_CLOSED_MISSING_DEDICATED_PASS"
+        },
+        "mass_joint": {
+          "alpha_substitution_allowed": false,
+          "canonical_source": "MASS_JOINT",
+          "expected_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_ELEVATED_MASS_JOINT_MASK.png",
+          "reason": "Control6 serializes SHARED_INTERFACE_SIDE topology but provides no dedicated MASS_JOINT projection evidence",
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "status": "FAIL_CLOSED_MISSING_DEDICATED_PASS"
+        }
+      },
+      "status": "FAIL_CLOSED_MISSING_REQUIRED_SEMANTIC_EVIDENCE"
+    },
+    "C4_OBLIQUE": {
+      "comparability": {
+        "comparable_with_future_candidates_under_this_exact_control7_contract": true,
+        "numerically_comparable_to_reported_control6_metrics": false,
+        "reason": "Control7 replaces candidate-bbox registration, fixes descending-edge exclusions and gives every semantic source equal sample weight."
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.797604176,
+            -0.042797632,
+            -770.621480835
+          ],
+          [
+            0.042797632,
+            1.797604176,
+            -403.428132469
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            800.000243815,
+            1239.84192155
+          ],
+          "top": [
+            800.000164068,
+            342.592672934
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            614.4,
+            1859.555
+          ],
+          "top": [
+            652.8,
+            246.656
+          ]
+        },
+        "roll_deg": 1.363848938,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          -770.621480835,
+          -403.428132469
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 1.79811357
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [
+          "mass_joint",
+          "garden"
+        ],
+        "pass": false,
+        "scoreable": false
+      },
+      "historical_control6_reported_for_context_only": {
+        "maximum_percent_height": 7.480728,
+        "p95_percent_height": 5.888431,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0,
+          "pass": false
+        }
+      },
+      "ignored_control6_candidate_fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.686952602,
+            -0.080837602,
+            -610.381805066
+          ],
+          [
+            0.080837602,
+            1.686952602,
+            -297.451115724
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": 2.743475499,
+        "shear": false,
+        "translation_px": [
+          -610.381805066,
+          -297.451115724
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 1.688888333
+      },
+      "partial_available_source_composite": {
+        "equal_sample_count_per_source": 1200,
+        "gate": {
+          "maximum_percent_height": 11.701223,
+          "p95_percent_height": 7.560089,
+          "pass": false,
+          "thresholds": {
+            "maximum_percent_height_le": 6.0,
+            "p95_percent_height_le": 3.0
+          },
+          "units": "percent_of_registered_public_axis_height"
+        },
+        "included_sources": [
+          "exterior_alpha",
+          "crown_low"
+        ],
+        "status": "DIAGNOSTIC_ONLY_NOT_A_FULL_GATE"
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "direction": "visible reference trace to dedicated semantic pass",
+          "existing_evidence_alias": "RIVER_LOW_ROOF",
+          "gate": {
+            "maximum_percent_height": 2.764,
+            "p95_percent_height": 2.144186,
+            "pass": true,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 748,
+          "normalization_height_px": 1613.35605,
+          "reference_visible_sample_count": 250,
+          "semantic_ids": [
+            "crown_low"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_RIVER_LOW_ROOF_MASK.png",
+          "source_sha256": "25ddb0580791e854adbd34ef3779f2cf161067c68730f7b9434be3019d50a1d3",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 11.730457,
+            "p95_percent_height": 8.462448,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 2077,
+          "normalization_height_px": 1613.35605,
+          "reference_visible_sample_count": 1703,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_SILHOUETTE_MASK.png",
+          "source_sha256": "d3d8751041dfd8ef41e299eac59060a98c7c3e7e7ac97116ad5b4694708eb62b",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "alpha_substitution_allowed": false,
+          "canonical_source": "GARDEN",
+          "expected_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_GARDEN_MASK.png",
+          "reason": "Control6 contains no garden geometry or GARDEN semantic pass",
+          "semantic_ids": [
+            "garden"
+          ],
+          "status": "FAIL_CLOSED_MISSING_DEDICATED_PASS"
+        },
+        "mass_joint": {
+          "alpha_substitution_allowed": false,
+          "canonical_source": "MASS_JOINT",
+          "expected_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_OBLIQUE_MASS_JOINT_MASK.png",
+          "reason": "Control6 serializes SHARED_INTERFACE_SIDE topology but provides no dedicated MASS_JOINT projection evidence",
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "status": "FAIL_CLOSED_MISSING_DEDICATED_PASS"
+        }
+      },
+      "status": "FAIL_CLOSED_MISSING_REQUIRED_SEMANTIC_EVIDENCE"
+    },
+    "C4_RIVER": {
+      "comparability": {
+        "comparable_with_future_candidates_under_this_exact_control7_contract": true,
+        "numerically_comparable_to_reported_control6_metrics": false,
+        "reason": "Control7 replaces candidate-bbox registration, fixes descending-edge exclusions and gives every semantic source equal sample weight."
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            0.995848355,
+            -3.2e-08,
+            3.320542501
+          ],
+          [
+            3.2e-08,
+            0.995848355,
+            -122.451384089
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            800.000818402,
+            1302.00883693
+          ],
+          "top": [
+            800.000786656,
+            311.725532274
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            800.0,
+            1174.152
+          ],
+          "top": [
+            800.0,
+            187.98
+          ]
+        },
+        "roll_deg": 1.837e-06,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          3.320542501,
+          -122.451384089
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 0.995848355
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [
+          "mass_joint"
+        ],
+        "pass": false,
+        "scoreable": false
+      },
+      "historical_control6_reported_for_context_only": {
+        "maximum_percent_height": 10.773767,
+        "p95_percent_height": 6.402357,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0,
+          "pass": false
+        }
+      },
+      "ignored_control6_candidate_fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            0.992390179,
+            -0.026983419,
+            24.619469218
+          ],
+          [
+            0.026983419,
+            0.992390179,
+            -149.909367906
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": 1.557507532,
+        "shear": false,
+        "translation_px": [
+          24.619469218,
+          -149.909367906
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 0.992756955
+      },
+      "partial_available_source_composite": {
+        "equal_sample_count_per_source": 1200,
+        "gate": {
+          "maximum_percent_height": 11.114248,
+          "p95_percent_height": 5.292501,
+          "pass": false,
+          "thresholds": {
+            "maximum_percent_height_le": 6.0,
+            "p95_percent_height_le": 3.0
+          },
+          "units": "percent_of_registered_public_axis_height"
+        },
+        "included_sources": [
+          "exterior_alpha",
+          "crown_low"
+        ],
+        "status": "DIAGNOSTIC_ONLY_NOT_A_FULL_GATE"
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "direction": "visible reference trace to dedicated semantic pass",
+          "existing_evidence_alias": "RIVER_LOW_ROOF",
+          "gate": {
+            "maximum_percent_height": 4.737158,
+            "p95_percent_height": 3.854503,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 900,
+          "normalization_height_px": 986.172,
+          "reference_visible_sample_count": 170,
+          "semantic_ids": [
+            "crown_low"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_RIVER_RIVER_LOW_ROOF_MASK.png",
+          "source_sha256": "d897e90adc76fbf8a8129831f2f805451afcb636a887cac92cfeaff05622acdf",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 11.114248,
+            "p95_percent_height": 6.090532,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 1874,
+          "normalization_height_px": 986.172,
+          "reference_visible_sample_count": 750,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_RIVER_SILHOUETTE_MASK.png",
+          "source_sha256": "f434fb3c5163100c3664858d29199da7daacfc9c2b5240bf7ffcaeea5006c1e0",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "canonical_source": "GARDEN",
+          "semantic_ids": [],
+          "status": "NOT_APPLICABLE_NO_VISIBLE_PUBLIC_TRACE"
+        },
+        "mass_joint": {
+          "alpha_substitution_allowed": false,
+          "canonical_source": "MASS_JOINT",
+          "expected_path": "blender/previews/VMC_TOWER_CONTROL6_BREP_03_C4_RIVER_MASS_JOINT_MASK.png",
+          "reason": "Control6 serializes SHARED_INTERFACE_SIDE topology but provides no dedicated MASS_JOINT projection evidence",
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "status": "FAIL_CLOSED_MISSING_DEDICATED_PASS"
+        }
+      },
+      "status": "FAIL_CLOSED_MISSING_REQUIRED_SEMANTIC_EVIDENCE"
+    }
+  }
+}

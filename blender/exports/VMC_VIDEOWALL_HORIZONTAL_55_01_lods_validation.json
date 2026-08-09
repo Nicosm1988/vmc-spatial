@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_VIDEOWALL_HORIZONTAL_55_01",
+  "status": "VISUAL_PASS_GOLDEN_READY",
+  "orientation": {
+    "blenderFront": "-Y",
+    "gltfFront": "+Z",
+    "pivot": "wall-contact centre"
+  },
+  "atlas": {
+    "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_atlas_2048x1024.png",
+    "sha256": "c7834772eca4855d669cd747796dc31f15419004f48a694ab1e2814a4294d026",
+    "dimensionsPx": [
+      2048,
+      1024
+    ],
+    "tileGrid": [
+      4,
+      2
+    ],
+    "tileCellPx": [
+      512,
+      512
+    ],
+    "dashboardContentPx": [
+      512,
+      288
+    ],
+    "variants": 8,
+    "shared": true
+  },
+  "lods": {
+    "LOD0": {
+      "triangles": 7428,
+      "meshObjects": 5,
+      "estimatedDrawCalls": 5,
+      "casingScreenAndFormatPreservedFromI2": true,
+      "previousI2Triangles": 5104,
+      "i3BracketRevision": "four-fixation plate; two rails; top hooks; bottom locks; interface pads",
+      "boundsBlender": {
+        "min": [
+          -0.6075,
+          -0.071,
+          -0.346
+        ],
+        "max": [
+          0.6075,
+          0.05,
+          0.346
+        ],
+        "dimensions": [
+          1.215,
+          0.121,
+          0.692
+        ]
+      },
+      "workingGlb": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD0.working.glb",
+      "workingGlbSha256": "14aff6d3cbc9324b97b2b3fa7647b00911c0ad277428109a28bb2d75b09d5d13",
+      "detailPolicy": {
+        "retained": [
+          "full independently approved I3 geometry and materials"
+        ],
+        "removed": []
+      }
+    },
+    "LOD1": {
+      "triangles": 920,
+      "meshObjects": 5,
+      "estimatedDrawCalls": 5,
+      "boundsBlender": {
+        "min": [
+          -0.6075,
+          -0.071,
+          -0.346
+        ],
+        "max": [
+          0.6075,
+          0.05,
+          0.346
+        ],
+        "dimensions": [
+          1.215,
+          0.121,
+          0.692
+        ]
+      },
+      "blend": "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD1.blend",
+      "blendSha256": "4cb5f49535c21808be255ef46db0b125cb7d65d09611420d1ad5dc5019a7eff3",
+      "workingGlb": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD1.working.glb",
+      "workingGlbSha256": "9895af1f2eed0ae1a6ccc8e041b8b5430ea955762903a0bc1d25e34dcf40e605",
+      "detailPolicy": {
+        "retained": [
+          "rounded casing and inset bezel",
+          "rear service silhouette with two vent banks and IO recess",
+          "four-fixation wall plate with two rails, hooks and locks",
+          "status indicator"
+        ],
+        "removed": [
+          "individual rear vent slots",
+          "rail interface pads",
+          "secondary hook lips and manufactured micro-bevel segments"
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles": 84,
+      "meshObjects": 5,
+      "estimatedDrawCalls": 5,
+      "boundsBlender": {
+        "min": [
+          -0.6075,
+          -0.071,
+          -0.346
+        ],
+        "max": [
+          0.6075,
+          0.05,
+          0.346
+        ],
+        "dimensions": [
+          1.215,
+          0.121,
+          0.692
+        ]
+      },
+      "blend": "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2.blend",
+      "blendSha256": "d6fd04c53a41a3cb6989c672471040120fd0d5dca50fdad3b4952652e855bbaf",
+      "workingGlb": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2.working.glb",
+      "workingGlbSha256": "73ce5905cfe43f9850cc0b3cbf4dd16a745640ee2818503214192f00b177f51c",
+      "detailPolicy": {
+        "retained": [
+          "physical casing and inset screen/bezel",
+          "rear service volume",
+          "wall plate and two-rail mount silhouette",
+          "status indicator"
+        ],
+        "removed": [
+          "all manufactured edge bevels",
+          "rear vents and IO detail",
+          "wall fastener heads, hooks and locks"
+        ]
+      }
+    }
+  },
+  "golden": {
+    "triangles": 7360,
+    "meshObjects": 5,
+    "estimatedDrawCalls": 5,
+    "boundsBlender": {
+      "min": [
+        -2.436,
+        -0.071,
+        -0.694
+      ],
+      "max": [
+        2.436,
+        0.05,
+        0.694
+      ],
+      "dimensions": [
+        4.872,
+        0.121,
+        1.388
+      ]
+    },
+    "blend": "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01_GOLDEN_4X2.blend",
+    "blendSha256": "444bc6e4367e4197019e90058588451cc45038e1be5562729aa41157a8f7e014",
+    "workingGlb": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_GOLDEN_4X2.working.glb",
+    "workingGlbSha256": "3c5d774a96e4144c6bdbfe1536f8fb3c3e8626b58b3ee1aca96e3f63151fbe68",
+    "columns": 4,
+    "rows": 2,
+    "displayCount": 8,
+    "seamMetres": 0.004,
+    "dashboardVariants": 8,
+    "sharedAtlas": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_atlas_2048x1024.png",
+    "sharedAtlasSha256": "c7834772eca4855d669cd747796dc31f15419004f48a694ab1e2814a4294d026",
+    "screenSelection": "eight UV groups joined into one screen mesh and one material batch"
+  },
+  "recommendationFor98Displays": {
+    "closeHero": "LOD0 for isolated inspection only",
+    "nearVisibleGroups": "LOD1 only for nearby subsets controlled by spatial partitioning, frustum culling and distance switching",
+    "global98Default": "LOD2 when all 98 displays may be visible together in the current room",
+    "distance": "LOD2 for distant walls, floor/building overview and the global 98-display fallback",
+    "batching": "Use one shared atlas and grouped/instanced meshes; avoid 98 material or texture clones.",
+    "projectionAt98": {
+      "LOD0Triangles": 727944,
+      "LOD1Triangles": 90160,
+      "LOD2Triangles": 8232,
+      "naiveIndependentDrawCalls": 490,
+      "groupedAtlasAssetDrawCallsTarget": 5,
+      "visibleTriangleBudget": 250000,
+      "drawCallBudget": 200,
+      "currentSceneContext": "The room already carries 176 chairs and 130 workstation monitors, so the videowall cannot consume the 250k visible-triangle budget in isolation.",
+      "conclusion": "LOD1 at 98 copies is 90,160 triangles and fits the triangle budget only by itself; it leaves insufficient global headroom beside the current chair and monitor populations. Use LOD2 at 8,232 triangles when all 98 may be visible, promote only nearby partitioned/frustum-visible groups to LOD1, and require grouped or instanced material batches to avoid the naive 490-call case."
+    }
+  },
+  "webglGoldenAB": {
+    "status": "PASS",
+    "method": "Two real Three.js WebGLRenderer canvases in an isolated Vite sandbox, measured from renderer.info after a rendered frame.",
+    "environment": {
+      "viewportPx": [
+        1600,
+        900
+      ],
+      "devicePixelRatio": 1,
+      "renderer": "Three.js WebGLRenderer",
+      "timingRepresentative": false,
+      "timingCaveat": "SwiftShader browser timing is not used for a performance claim."
+    },
+    "placeholderIncludingStage": {
+      "drawCalls": 3,
+      "triangles": 124,
+      "geometries": 3,
+      "rendererTextures": 2,
+      "contentTextureBytesApprox": 786432,
+      "contentTextureMiBApprox": 0.75,
+      "programs": 3
+    },
+    "goldenIncludingStage": {
+      "drawCalls": 6,
+      "triangles": 7372,
+      "geometries": 6,
+      "rendererTextures": 2,
+      "contentTextureBytesApprox": 11184811,
+      "contentTextureMiBApprox": 10.67,
+      "programs": 4
+    },
+    "goldenAssetOnly": {
+      "drawCalls": 5,
+      "triangles": 7360,
+      "displayCount": 8,
+      "uniqueDashboardVariants": 8,
+      "sharedAtlasCount": 1,
+      "seamMetres": 0.004
+    },
+    "screenshot": {
+      "path": "output/playwright/integrated-audit/videowall-horizontal-55-01-golden-webgl-ab.png",
+      "sha256": "81c361f6fb2fcf198a7ca2612f407060dd8da25a79c8b7ea9c6893fa4d57a479",
+      "dimensionsPx": [
+        1600,
+        900
+      ],
+      "shows": [
+        "physical casing and inset dielectric display surface",
+        "screen reflection response",
+        "4 mm casing-to-casing seams",
+        "eight distinct coordinated dashboard contents",
+        "side-by-side procedural placeholder comparison"
+      ]
+    },
+    "console": {
+      "errors": 0,
+      "warnings": "SwiftShader ReadPixels stall notices only; no application warning."
+    },
+    "comparison": "The golden deliberately spends more geometry and one additional asset material batch than the placeholder to preserve physical casing, bezel, screen, rear and mount reads; it still renders all eight LOD1 displays in five asset draw calls with one shared atlas."
+  },
+  "gltfAudit": {
+    "tool": "@gltf-transform/cli 4.4.2 validate and inspect",
+    "status": "PASS",
+    "errorsPerFile": 0,
+    "warningsPerFile": 0,
+    "informationalFinding": "Four non-screen material meshes retain an unused TEXCOORD_0 attribute from Blender export; this is validator severity INFO, not a warning or runtime defect.",
+    "files": {
+      "LOD0": {
+        "triangles": 7428,
+        "meshPrimitives": 5,
+        "textures": 1,
+        "textureResolutionPx": [
+          2048,
+          1024
+        ],
+        "gltfBoundsMin": [
+          -0.6075,
+          -0.346,
+          -0.05
+        ],
+        "gltfBoundsMax": [
+          0.6075,
+          0.346,
+          0.071
+        ]
+      },
+      "LOD1": {
+        "triangles": 920,
+        "meshPrimitives": 5,
+        "textures": 1,
+        "textureResolutionPx": [
+          2048,
+          1024
+        ],
+        "gltfBoundsMin": [
+          -0.6075,
+          -0.346,
+          -0.05
+        ],
+        "gltfBoundsMax": [
+          0.6075,
+          0.346,
+          0.071
+        ]
+      },
+      "LOD2": {
+        "triangles": 84,
+        "meshPrimitives": 5,
+        "textures": 1,
+        "textureResolutionPx": [
+          2048,
+          1024
+        ],
+        "gltfBoundsMin": [
+          -0.6075,
+          -0.346,
+          -0.05
+        ],
+        "gltfBoundsMax": [
+          0.6075,
+          0.346,
+          0.071
+        ]
+      },
+      "GOLDEN_4X2": {
+        "triangles": 7360,
+        "meshPrimitives": 5,
+        "textures": 1,
+        "textureResolutionPx": [
+          2048,
+          1024
+        ],
+        "gltfBoundsMin": [
+          -2.436,
+          -0.694,
+          -0.05
+        ],
+        "gltfBoundsMax": [
+          2.436,
+          0.694,
+          0.071
+        ]
+      }
+    }
+  },
+  "gate": "VISUAL_PASS_GOLDEN_READY. Offline evidence complete; no public/runtime/AssetRegistry/room integration and distribution remains approved:false."
+}

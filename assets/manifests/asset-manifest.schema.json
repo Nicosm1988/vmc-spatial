@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vmc-spatial.local/schemas/asset-manifest.schema.json",
+  "title": "VMC Spatial asset manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "source",
+    "license",
+    "sensitivity",
+    "distribution",
+    "technical"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^VMC_[A-Z0-9_]+$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "url", "acquiredAt", "files", "modifications"],
+      "properties": {
+        "author": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "acquiredAt": { "type": ["string", "null"], "format": "date-time" },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "modifications": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "spdx", "url", "attribution"],
+      "properties": {
+        "status": { "enum": ["pending", "verified"] },
+        "spdx": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "attribution": { "type": ["string", "null"] }
+      }
+    },
+    "sensitivity": { "enum": ["public", "restricted", "unclassified"] },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approved", "approvedBy", "approvedAt"],
+      "properties": {
+        "approved": { "type": "boolean" },
+        "approvedBy": { "type": ["string", "null"] },
+        "approvedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "triangles", "drawCalls", "maxTextureEdgePx"],
+      "properties": {
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "triangles": { "type": "integer", "minimum": 0 },
+        "drawCalls": { "type": "integer", "minimum": 0 },
+        "maxTextureEdgePx": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

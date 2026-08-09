@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_MONITOR_CURVED_34_03_LOD2",
+  "status": "TECHNICAL_PASS_PENDING_INDEPENDENT_SCREENSHOT_REVIEW",
+  "mode": "EXPERIMENTAL_OPT_IN",
+  "query": "?monitorAsset=curved-34-03-lod2",
+  "defaultRoute": "procedural-demo",
+  "binary": {
+    "source": "blender/exports/VMC_MONITOR_CURVED_34_03_LOD2.working.glb",
+    "runtimeCandidate": "public/assets/experimental/models/vmc-monitor-curved-34-03-lod2.experimental.glb",
+    "sourceSha256": "8ea7fa9481ac782bef8e9fd5d66fab5120d9cc101ec95df6fc6c7fa67a3db045",
+    "runtimeCandidateSha256": "8ea7fa9481ac782bef8e9fd5d66fab5120d9cc101ec95df6fc6c7fa67a3db045",
+    "hashMatches": true,
+    "bytes": 13404,
+    "networkStatus": 200
+  },
+  "runtimeContract": {
+    "placements": 130,
+    "semanticBatches": 4,
+    "instancing": "one global InstancedMesh per semantic material batch",
+    "sceneClones": 0,
+    "rootPivot": "desk-contact centre of stand base",
+    "gltfFront": "+Z",
+    "authoredLayoutChanged": false,
+    "cameraChanged": false,
+    "chairsChanged": false,
+    "videoWallChanged": false
+  },
+  "browser": {
+    "runner": "Playwright CLI Chromium",
+    "renderer": "Three.js WebGLRenderer",
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "stage": "interior",
+    "quality": "performance",
+    "reducedMotion": true,
+    "timingRepresentative": false,
+    "timingReason": "Software WebGL and two concurrent browser sessions; frame timing is excluded from acceptance."
+  },
+  "fallback": {
+    "activeVariant": "procedural-demo",
+    "calls": 61,
+    "triangles": 251904,
+    "geometries": 132,
+    "textures": 31,
+    "programs": 79,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "screenshot": "output/playwright/integrated-audit/monitor-curved-34-03-fallback-full-floor.png",
+    "screenshotSha256": "ab881ac4a14e125099eff739678876b6e77abbbdd767dfe696c11602f68bf4a2"
+  },
+  "candidate": {
+    "requestedVariant": "curved-34-03-lod2-experimental",
+    "activeVariant": "curved-34-03-lod2-experimental",
+    "loadState": "loaded",
+    "calls": 62,
+    "triangles": 248784,
+    "geometries": 133,
+    "textures": 30,
+    "programs": 77,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "screenshot": "output/playwright/integrated-audit/monitor-curved-34-03-lod2-full-floor.png",
+    "screenshotSha256": "c5c092c7efa41a04a64968de8744a4f59b61a3527fa030d8de86dcc6fb234c0e"
+  },
+  "delta": {
+    "calls": 1,
+    "triangles": -3120,
+    "trianglesPercentOfFallback": -1.2386,
+    "geometries": 1,
+    "textures": -1,
+    "programs": -2,
+    "candidateTriangleHeadroomBelow250000": 1216,
+    "candidateCallsHeadroomBelow200": 138
+  },
+  "evidence": {
+    "sideBySide": "output/playwright/integrated-audit/monitor-curved-34-03-full-floor-ab.jpg",
+    "sideBySideSha256": "e23e2a9afc13136b974c8aa01ca649f020d4d63a583d230780dd1076161a1735",
+    "sideBySideOrder": [
+      "fallback-left",
+      "monitor03-right"
+    ]
+  },
+  "checks": {
+    "exactOptInQuery": true,
+    "defaultFallbackPreserved": true,
+    "candidateLoadedFromExperimentalPath": true,
+    "exactly130Placements": true,
+    "exactlyFourGlobalSemanticBatches": true,
+    "candidateBelowTriangleBudget": true,
+    "candidateBelowDrawCallBudget": true,
+    "consoleClean": true,
+    "publicApprovedUnchanged": true,
+    "deploymentPerformed": false
+  },
+  "repositoryValidation": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "unitTests": "PASS: 34 files / 176 tests",
+    "build": "PASS_WITH_NON_BLOCKING_EXISTING_DYNAMIC_IMPORT_WARNINGS",
+    "assetAudit": "PASS: 256 triangles / 4 semantic primitives / 0 images",
+    "manifestSchema": "PASS",
+    "e2e": "8_PASS_1_FAIL",
+    "e2eFailure": {
+      "scenario": "measures every stable scene under budget and persists the night preference",
+      "stage": "interior",
+      "route": "default procedural fallback",
+      "night": true,
+      "measuredTriangles": 252309,
+      "exclusiveBudget": 250000,
+      "overBudgetBy": 2309,
+      "scopeDecision": "Not changed: the exact-query monitor candidate remains opt-in and cannot be promoted before independent visual review."
+    }
+  },
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "requiredNextGate": "Independent visual critique of the real full-floor WebGL screenshot before any default or production promotion."
+}

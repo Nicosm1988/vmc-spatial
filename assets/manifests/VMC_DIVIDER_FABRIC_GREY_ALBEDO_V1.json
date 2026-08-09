@@ -1,0 +1,33 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_DIVIDER_FABRIC_GREY_ALBEDO_V1",
+  "source": {
+    "author": "ambientCG",
+    "url": "https://ambientcg.com/view?id=Fabric036",
+    "acquiredAt": "2026-08-09T06:06:23Z",
+    "files": ["Fabric036_1K-JPG_Color.jpg"],
+    "modifications": [
+      "Downloaded from the official ambientCG 1K-JPG package.",
+      "Contrast compressed in linear RGB so the weave resolves only at close range; metadata stripped and encoded as WebP quality 86."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Fabric036",
+    "attribution": "Fabric 036 by ambientCG, CC0 1.0"
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "CC0-1.0 license and repository owner rebuild request",
+    "approvedAt": "2026-08-09T06:06:23Z"
+  },
+  "technical": {
+    "sha256": "063b0fa57956ce6a0310323544237ab525fafbf850ff206f7c94952b5caa3f22",
+    "triangles": 0,
+    "drawCalls": 0,
+    "maxTextureEdgePx": 1024
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_VIDEOWALL_HORIZONTAL_55_01_LOD1",
+  "source": {
+    "author": "VMC Spatial Studio; original asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD1.blend",
+      "blender/scripts/build_videowall_horizontal_55_01_lods.py",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_atlas_2048x1024.png",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD1.working.glb",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_lods_validation.json"
+    ],
+    "modifications": [
+      "Derived physically from the independently approved I3 LOD0 while preserving its exact bounds, wall-contact pivot, orientation, active display area and dielectric material response.",
+      "Retained the rounded casing, inset bezel, rear service silhouette, two vent banks, IO recess, four-fixation plate, two rails, hooks, locks and status indicator.",
+      "Removed individual vent slots, rail interface pads, secondary hook lips and manufactured micro-bevel segments.",
+      "Uses the single shared 2048x1024 atlas; no private photograph, logo or third-party geometry is embedded."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original redistributable asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "9895af1f2eed0ae1a6ccc8e041b8b5430ea955762903a0bc1d25e34dcf40e605",
+    "triangles": 920,
+    "drawCalls": 5,
+    "maxTextureEdgePx": 2048
+  }
+}

@@ -3,6 +3,13 @@ import bmesh
 import math
 import os
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+EXPORT_DIR = os.environ.get(
+    "VMC_ASSET_EXPORT_DIR",
+    os.path.join(REPO_ROOT, "blender", "exports"),
+)
+
 def clear_scene():
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
@@ -10,7 +17,9 @@ def clear_scene():
         bpy.data.collections.remove(collection)
 
 def export_glb(name):
-    export_path = os.path.abspath(f"../../public/models/{name}.glb")
+    # Working exports are never promoted straight into the public runtime.
+    # Promotion requires a completed manifest, audit and explicit approval.
+    export_path = os.path.join(EXPORT_DIR, f"{name}.working.glb")
     os.makedirs(os.path.dirname(export_path), exist_ok=True)
     bpy.ops.export_scene.gltf(
         filepath=export_path,
@@ -19,7 +28,7 @@ def export_glb(name):
         export_normals=True,
         use_selection=False,
     )
-    print(f"Exported: {export_path}")
+    print(f"Working export (not runtime-approved): {export_path}")
     
 def add_material(obj, mat_name):
     if mat_name not in bpy.data.materials:

@@ -2,6 +2,14 @@ import type { ActiveScene, StableSceneStage } from './experience'
 
 export type CinematicTransitionPhase = 'flight' | 'cover' | 'handoff' | 'reveal'
 
+export type CinematicShotKind = 'exterior-presentation' | 'floor-specimen' | 'interior-cinematic'
+
+export const CINEMATIC_FOV_RANGES = Object.freeze({
+  'exterior-presentation': Object.freeze({ min: 35, max: 42 }),
+  'floor-specimen': Object.freeze({ min: 28, max: 36 }),
+  'interior-cinematic': Object.freeze({ min: 32, max: 42 }),
+}) satisfies Readonly<Record<CinematicShotKind, Readonly<{ min: number; max: number }>>>
+
 /** Camera geometry lives in the same world as both the tower and floor 16. */
 export type CinematicCoordinateFrame = 'shared-world'
 
@@ -28,6 +36,7 @@ export interface CinematicWaypointSpec {
   readonly phase: CinematicTransitionPhase
   readonly positionMm: CinematicPoint3Mm
   readonly lookAtMm: CinematicPoint3Mm
+  readonly shotKind: CinematicShotKind
   readonly fovDeg: number
 }
 
@@ -39,7 +48,6 @@ export interface CinematicRouteSpec {
   readonly fromActiveScene: ActiveScene
   readonly toActiveScene: ActiveScene
   readonly durationMs: number
-  readonly reducedMotionDurationMs: number
   /** Timeline point at which the destination experience state takes ownership. */
   readonly handoffProgress: number
   readonly waypoints: readonly CinematicWaypointSpec[]
@@ -62,7 +70,7 @@ function deepFreeze<T>(value: T): Readonly<T> {
   return value
 }
 
-type SharedPose = Pick<CinematicWaypointSpec, 'positionMm' | 'lookAtMm' | 'fovDeg'>
+type SharedPose = Pick<CinematicWaypointSpec, 'positionMm' | 'lookAtMm' | 'shotKind' | 'fovDeg'>
 
 /**
  * Offsets are integer millimeters from the shared tower/floor center. The last
@@ -71,54 +79,66 @@ type SharedPose = Pick<CinematicWaypointSpec, 'positionMm' | 'lookAtMm' | 'fovDe
  */
 const POSES = {
   exterior: {
-    positionMm: { x: -150_400, y: 220_000, elevation: 78_400 },
-    lookAtMm: { x: 0, y: 0, elevation: 17_000 },
-    fovDeg: 45,
+    positionMm: { x: -330_000, y: 0, elevation: -42_000 },
+    lookAtMm: { x: 0, y: 0, elevation: 10_000 },
+    shotKind: 'exterior-presentation',
+    fovDeg: 39,
   },
   orbit: {
-    positionMm: { x: -132_000, y: 190_000, elevation: 67_000 },
+    positionMm: { x: -240_000, y: 90_000, elevation: 45_000 },
     lookAtMm: { x: -5_000, y: 10_000, elevation: 26_000 },
-    fovDeg: 47,
+    shotKind: 'exterior-presentation',
+    fovDeg: 40,
   },
   descent: {
-    positionMm: { x: -105_000, y: 155_000, elevation: 42_000 },
+    positionMm: { x: -140_000, y: 90_000, elevation: 35_000 },
     lookAtMm: { x: -16_000, y: 20_000, elevation: 14_000 },
-    fovDeg: 48,
+    shotKind: 'exterior-presentation',
+    fovDeg: 39,
   },
   westFacade: {
     positionMm: { x: -21_920, y: 21_920, elevation: 12_500 },
     lookAtMm: { x: -4_243, y: 4_243, elevation: 2_000 },
-    fovDeg: 44,
+    shotKind: 'exterior-presentation',
+    fovDeg: 38,
   },
   coreAlignment: {
     positionMm: { x: -707, y: 707, elevation: 2_250 },
     lookAtMm: { x: 9_899, y: -9_899, elevation: 1_650 },
-    fovDeg: 49,
+    shotKind: 'floor-specimen',
+    fovDeg: 36,
   },
   floor16: {
     positionMm: { x: 4_950, y: -4_950, elevation: 1_700 },
     lookAtMm: { x: 12_728, y: -12_728, elevation: 1_550 },
+    shotKind: 'floor-specimen',
     fovDeg: 34,
   },
   doorApproach: {
     positionMm: { x: 5_657, y: -5_657, elevation: 1_700 },
     lookAtMm: { x: 12_728, y: -12_728, elevation: 1_550 },
-    fovDeg: 52,
+    shotKind: 'interior-cinematic',
+    fovDeg: 40,
   },
   doorThreshold: {
     positionMm: { x: 7_920, y: -7_920, elevation: 1_700 },
     lookAtMm: { x: 12_728, y: -12_728, elevation: 1_550 },
-    fovDeg: 53,
+    shotKind: 'interior-cinematic',
+    fovDeg: 39,
   },
   room: {
-    positionMm: { x: 9_546, y: -9_546, elevation: 1_680 },
+    positionMm: { x: 8_839, y: -8_839, elevation: 1_680 },
     lookAtMm: { x: 13_789, y: -13_789, elevation: 1_550 },
-    fovDeg: 54,
+    shotKind: 'interior-cinematic',
+    fovDeg: 39,
   },
   interior: {
-    positionMm: { x: 10_253, y: -10_253, elevation: 1_650 },
-    lookAtMm: { x: 13_789, y: -13_789, elevation: 1_550 },
-    fovDeg: 55,
+    // Finish just inside the east circulation aisle. This keeps the entrance
+    // screen readable head-on without landing behind the cl4 workstation.
+    positionMm: { x: 12_021, y: -7_778, elevation: 1_650 },
+    lookAtMm: { x: 13_789, y: -13_789, elevation: 1_450 },
+    shotKind: 'interior-cinematic',
+    fovDeg: 38,
   },
 } as const satisfies Record<string, SharedPose>
 
@@ -140,15 +160,14 @@ const ROUTES: readonly CinematicRouteSpec[] = [
     to: 'floor16',
     fromActiveScene: 'exterior',
     toActiveScene: 'exterior',
-    durationMs: 6_800,
-    reducedMotionDurationMs: 120,
-    handoffProgress: 0.84,
+    durationMs: 15_000,
+    handoffProgress: 0.982,
     waypoints: [
       waypoint('v3-exterior-floor16-departure', 'exterior', 0, 'flight', POSES.exterior),
-      waypoint('v3-exterior-floor16-orbit', 'exterior', 0.23, 'flight', POSES.orbit),
-      waypoint('v3-exterior-floor16-descent', 'exterior', 0.44, 'flight', POSES.descent),
-      waypoint('v3-exterior-floor16-facade', 'exterior', 0.66, 'cover', POSES.westFacade),
-      waypoint('v3-exterior-floor16-alignment', 'exterior', 0.84, 'handoff', POSES.coreAlignment),
+      waypoint('v3-exterior-floor16-orbit', 'exterior', 0.356, 'flight', POSES.orbit),
+      waypoint('v3-exterior-floor16-descent', 'exterior', 0.588, 'flight', POSES.descent),
+      waypoint('v3-exterior-floor16-facade', 'exterior', 0.907, 'cover', POSES.westFacade),
+      waypoint('v3-exterior-floor16-alignment', 'exterior', 0.982, 'handoff', POSES.coreAlignment),
       waypoint('v3-exterior-floor16-reveal', 'exterior', 1, 'reveal', POSES.floor16),
     ],
   },
@@ -159,15 +178,14 @@ const ROUTES: readonly CinematicRouteSpec[] = [
     to: 'exterior',
     fromActiveScene: 'exterior',
     toActiveScene: 'exterior',
-    durationMs: 4_200,
-    reducedMotionDurationMs: 120,
-    handoffProgress: 0.42,
+    durationMs: 15_000,
+    handoffProgress: 0.093,
     waypoints: [
       waypoint('v3-floor16-exterior-departure', 'exterior', 0, 'flight', POSES.floor16),
-      waypoint('v3-floor16-exterior-alignment', 'exterior', 0.2, 'cover', POSES.coreAlignment),
-      waypoint('v3-floor16-exterior-facade', 'exterior', 0.42, 'handoff', POSES.westFacade),
-      waypoint('v3-floor16-exterior-descent', 'exterior', 0.62, 'reveal', POSES.descent),
-      waypoint('v3-floor16-exterior-orbit', 'exterior', 0.81, 'reveal', POSES.orbit),
+      waypoint('v3-floor16-exterior-alignment', 'exterior', 0.018, 'cover', POSES.coreAlignment),
+      waypoint('v3-floor16-exterior-facade', 'exterior', 0.093, 'handoff', POSES.westFacade),
+      waypoint('v3-floor16-exterior-descent', 'exterior', 0.412, 'reveal', POSES.descent),
+      waypoint('v3-floor16-exterior-orbit', 'exterior', 0.644, 'reveal', POSES.orbit),
       waypoint('v3-floor16-exterior-reveal', 'exterior', 1, 'reveal', POSES.exterior),
     ],
   },
@@ -178,14 +196,13 @@ const ROUTES: readonly CinematicRouteSpec[] = [
     to: 'interior',
     fromActiveScene: 'exterior',
     toActiveScene: 'interior',
-    durationMs: 2_800,
-    reducedMotionDurationMs: 120,
-    handoffProgress: 0.5,
+    durationMs: 5_000,
+    handoffProgress: 0.474,
     waypoints: [
       waypoint('v3-floor16-interior-departure', 'exterior', 0, 'flight', POSES.floor16),
-      waypoint('v3-floor16-interior-approach', 'exterior', 0.26, 'cover', POSES.doorApproach),
-      waypoint('v3-floor16-interior-threshold', 'interior', 0.5, 'handoff', POSES.doorThreshold),
-      waypoint('v3-floor16-interior-room', 'interior', 0.76, 'reveal', POSES.room),
+      waypoint('v3-floor16-interior-approach', 'exterior', 0.113, 'cover', POSES.doorApproach),
+      waypoint('v3-floor16-interior-threshold', 'interior', 0.474, 'handoff', POSES.doorThreshold),
+      waypoint('v3-floor16-interior-room', 'interior', 0.621, 'reveal', POSES.room),
       waypoint('v3-floor16-interior-reveal', 'interior', 1, 'reveal', POSES.interior),
     ],
   },
@@ -196,14 +213,13 @@ const ROUTES: readonly CinematicRouteSpec[] = [
     to: 'floor16',
     fromActiveScene: 'interior',
     toActiveScene: 'exterior',
-    durationMs: 3_200,
-    reducedMotionDurationMs: 120,
-    handoffProgress: 0.5,
+    durationMs: 5_000,
+    handoffProgress: 0.526,
     waypoints: [
       waypoint('v3-interior-floor16-departure', 'interior', 0, 'flight', POSES.interior),
-      waypoint('v3-interior-floor16-room', 'interior', 0.24, 'cover', POSES.room),
-      waypoint('v3-interior-floor16-threshold', 'exterior', 0.5, 'handoff', POSES.doorThreshold),
-      waypoint('v3-interior-floor16-approach', 'exterior', 0.74, 'reveal', POSES.doorApproach),
+      waypoint('v3-interior-floor16-room', 'interior', 0.379, 'cover', POSES.room),
+      waypoint('v3-interior-floor16-threshold', 'exterior', 0.526, 'handoff', POSES.doorThreshold),
+      waypoint('v3-interior-floor16-approach', 'exterior', 0.887, 'reveal', POSES.doorApproach),
       waypoint('v3-interior-floor16-reveal', 'exterior', 1, 'reveal', POSES.floor16),
     ],
   },
@@ -214,18 +230,17 @@ const ROUTES: readonly CinematicRouteSpec[] = [
     to: 'exterior',
     fromActiveScene: 'interior',
     toActiveScene: 'exterior',
-    durationMs: 7_200,
-    reducedMotionDurationMs: 120,
-    handoffProgress: 0.18,
+    durationMs: 16_200,
+    handoffProgress: 0.105,
     waypoints: [
       waypoint('v3-interior-exterior-departure', 'interior', 0, 'flight', POSES.interior),
-      waypoint('v3-interior-exterior-room', 'interior', 0.09, 'cover', POSES.room),
-      waypoint('v3-interior-exterior-threshold', 'exterior', 0.18, 'handoff', POSES.doorThreshold),
-      waypoint('v3-interior-exterior-floor16', 'exterior', 0.28, 'reveal', POSES.floor16),
-      waypoint('v3-interior-exterior-alignment', 'exterior', 0.42, 'reveal', POSES.coreAlignment),
-      waypoint('v3-interior-exterior-facade', 'exterior', 0.56, 'reveal', POSES.westFacade),
-      waypoint('v3-interior-exterior-descent', 'exterior', 0.7, 'reveal', POSES.descent),
-      waypoint('v3-interior-exterior-orbit', 'exterior', 0.85, 'reveal', POSES.orbit),
+      waypoint('v3-interior-exterior-room', 'interior', 0.076, 'cover', POSES.room),
+      waypoint('v3-interior-exterior-threshold', 'exterior', 0.105, 'handoff', POSES.doorThreshold),
+      waypoint('v3-interior-exterior-floor16', 'exterior', 0.2, 'reveal', POSES.floor16),
+      waypoint('v3-interior-exterior-alignment', 'exterior', 0.215, 'reveal', POSES.coreAlignment),
+      waypoint('v3-interior-exterior-facade', 'exterior', 0.274, 'reveal', POSES.westFacade),
+      waypoint('v3-interior-exterior-descent', 'exterior', 0.53, 'reveal', POSES.descent),
+      waypoint('v3-interior-exterior-orbit', 'exterior', 0.715, 'reveal', POSES.orbit),
       waypoint('v3-interior-exterior-reveal', 'exterior', 1, 'reveal', POSES.exterior),
     ],
   },
@@ -236,19 +251,18 @@ const ROUTES: readonly CinematicRouteSpec[] = [
     to: 'interior',
     fromActiveScene: 'exterior',
     toActiveScene: 'interior',
-    durationMs: 9_200,
-    reducedMotionDurationMs: 120,
-    handoffProgress: 0.82,
+    durationMs: 16_000,
+    handoffProgress: 0.895,
     waypoints: [
       waypoint('v3-exterior-interior-departure', 'exterior', 0, 'flight', POSES.exterior),
-      waypoint('v3-exterior-interior-orbit', 'exterior', 0.15, 'flight', POSES.orbit),
-      waypoint('v3-exterior-interior-descent', 'exterior', 0.3, 'flight', POSES.descent),
-      waypoint('v3-exterior-interior-facade', 'exterior', 0.48, 'flight', POSES.westFacade),
-      waypoint('v3-exterior-interior-alignment', 'exterior', 0.63, 'flight', POSES.coreAlignment),
-      waypoint('v3-exterior-interior-floor16', 'exterior', 0.7, 'cover', POSES.floor16),
-      waypoint('v3-exterior-interior-approach', 'exterior', 0.76, 'cover', POSES.doorApproach),
-      waypoint('v3-exterior-interior-threshold', 'interior', 0.82, 'handoff', POSES.doorThreshold),
-      waypoint('v3-exterior-interior-room', 'interior', 0.91, 'reveal', POSES.room),
+      waypoint('v3-exterior-interior-orbit', 'exterior', 0.288, 'flight', POSES.orbit),
+      waypoint('v3-exterior-interior-descent', 'exterior', 0.472, 'flight', POSES.descent),
+      waypoint('v3-exterior-interior-facade', 'exterior', 0.728, 'flight', POSES.westFacade),
+      waypoint('v3-exterior-interior-alignment', 'exterior', 0.786, 'flight', POSES.coreAlignment),
+      waypoint('v3-exterior-interior-floor16', 'exterior', 0.8, 'cover', POSES.floor16),
+      waypoint('v3-exterior-interior-approach', 'exterior', 0.823, 'cover', POSES.doorApproach),
+      waypoint('v3-exterior-interior-threshold', 'interior', 0.895, 'handoff', POSES.doorThreshold),
+      waypoint('v3-exterior-interior-room', 'interior', 0.924, 'reveal', POSES.room),
       waypoint('v3-exterior-interior-reveal', 'interior', 1, 'reveal', POSES.interior),
     ],
   },
@@ -285,9 +299,6 @@ export function validateCinematicRoute(route: CinematicRouteSpec): string[] {
   if (route.from === route.to) errors.push('from and to must be different stable stages')
   if (!Number.isInteger(route.durationMs) || route.durationMs <= 0) {
     errors.push('durationMs must be a positive integer')
-  }
-  if (!Number.isInteger(route.reducedMotionDurationMs) || route.reducedMotionDurationMs < 0) {
-    errors.push('reducedMotionDurationMs must be a non-negative integer')
   }
   if (
     !Number.isFinite(route.handoffProgress) ||
@@ -330,8 +341,17 @@ export function validateCinematicRoute(route: CinematicRouteSpec): string[] {
     }
     addPointErrors(errors, waypoint.positionMm, `${path}.positionMm`)
     addPointErrors(errors, waypoint.lookAtMm, `${path}.lookAtMm`)
-    if (!Number.isFinite(waypoint.fovDeg) || waypoint.fovDeg <= 0 || waypoint.fovDeg >= 180) {
-      errors.push(`${path}.fovDeg must be between 0 and 180 degrees`)
+    const fovRange = CINEMATIC_FOV_RANGES[waypoint.shotKind]
+    if (!fovRange) {
+      errors.push(`${path}.shotKind must identify a supported camera standard`)
+    } else if (
+      !Number.isFinite(waypoint.fovDeg) ||
+      waypoint.fovDeg < fovRange.min ||
+      waypoint.fovDeg > fovRange.max
+    ) {
+      errors.push(
+        `${path}.fovDeg must be between ${fovRange.min} and ${fovRange.max} degrees for ${waypoint.shotKind}`,
+      )
     }
   })
 

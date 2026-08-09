@@ -1,0 +1,45 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_TOWER_EXTERIOR_GOLDEN_01_LOD0",
+  "source": {
+    "author": "VMC Spatial project; reproducible Blender generation",
+    "url": "https://github.com/Nicosm1988/vmc-spatial",
+    "acquiredAt": "2026-08-09T00:11:35Z",
+    "files": [
+      "blender/scripts/build_tower_exterior_golden.py",
+      "blender/source/VMC_TOWER_EXTERIOR_GOLDEN_01.blend",
+      "blender/exports/VMC_TOWER_EXTERIOR_GOLDEN_01_LOD0.working.glb",
+      "public/assets/experimental/models/vmc-tower-exterior-golden-01-lod0.experimental.glb",
+      "blender/previews/VMC_TOWER_EXTERIOR_GOLDEN_01_LOD0_PBR_DAY_RIVER.png",
+      "blender/previews/VMC_TOWER_EXTERIOR_GOLDEN_01_LOD0_PBR_DAY_CITY.png",
+      "blender/previews/VMC_TOWER_EXTERIOR_GOLDEN_01_LOD0_PBR_NIGHT_RIVER.png",
+      "blender/previews/VMC_TOWER_EXTERIOR_GOLDEN_01_LOD0_CLAY_CITY.png"
+    ],
+    "modifications": [
+      "Authored in Blender at one unit per meter from public textual facts already documented in docs/EXTERIOR_REFERENCE.md and docs/PHASE_2_EXTERIOR.md; no public image, official logo, CAD/BIM or restricted evidence was copied.",
+      "Models the curved east prow, fuller west steel grid, opposing crowns, six-level garden void, generic access and pergola as DEMO / NO VERIFICADO interpretations.",
+      "Keeps the technical floor-16 datum at local elevation zero and the 160 m demo envelope from -60 m to +100 m for the existing shared world frame.",
+      "Optimized with glTF Transform 4.4.2 using dedup, weld, prune and EXT_meshopt_compression without flattening or joining named semantic nodes.",
+      "Visual state remains EXPERIMENTAL pending runtime A/B acceptance; this manifest does not approve production promotion."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Spatial-Project-Authored",
+    "url": "https://github.com/Nicosm1988/vmc-spatial/blob/main/ASSET_POLICY.md",
+    "attribution": null
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Repository owner request for an experimental runtime A/B candidate",
+    "approvedAt": "2026-08-09T00:11:35Z"
+  },
+  "technical": {
+    "sha256": "06f2872b0959cb7adbfe69da149758d4a0d8ac66647db457362205e7e27aafb4",
+    "triangles": 35524,
+    "drawCalls": 23,
+    "maxTextureEdgePx": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CURTAIN_WALL_PANEL_V1",
+  "source": {
+    "author": "OpenAI image generation; directed and selected for VMC Spatial",
+    "url": null,
+    "acquiredAt": "2026-08-08T21:24:00Z",
+    "files": [
+      "public/assets/approved/materials/vmc-curtain-wall-panel-v1.webp"
+    ],
+    "modifications": [
+      "Generated from a text-only curtain-wall material specification; no restricted reference image was uploaded. The selected variant removes low-frequency sky shapes so repetition remains credible.",
+      "Resized to 1024 px, metadata stripped, and encoded as WebP quality 92."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-OpenAI-Generated-Output",
+    "url": "https://openai.com/policies/terms-of-use/",
+    "attribution": null
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Repository owner request for this VMC Spatial rebuild",
+    "approvedAt": "2026-08-08T21:24:00Z"
+  },
+  "technical": {
+    "sha256": "103375d3d228a64e490dd1c01d85deeeeb1f80fc2d86682694861780e062c836",
+    "triangles": 0,
+    "drawCalls": 0,
+    "maxTextureEdgePx": 1024
+  }
+}

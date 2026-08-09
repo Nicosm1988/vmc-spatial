@@ -1,0 +1,271 @@
+{
+  "attribution": "Geometría base de huella y altura derivada de ‘Tejido Urbano’, DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura, Gobierno de la Ciudad Autónoma de Buenos Aires, CC BY 2.5 AR. Recortada y reproyectada por VMC Spatial. Sin respaldo ni aprobación de GCBA.",
+  "bbox": [
+    375066.596468,
+    6169842.076392,
+    375125.289983,
+    6169887.471368
+  ],
+  "crs": {
+    "properties": {
+      "name": "EPSG:32721"
+    },
+    "type": "name"
+  },
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              375088.450069,
+              6169845.331333
+            ],
+            [
+              375093.564542,
+              6169850.120236
+            ],
+            [
+              375098.222825,
+              6169855.354063
+            ],
+            [
+              375102.386255,
+              6169860.98936
+            ],
+            [
+              375106.020511,
+              6169866.979733
+            ],
+            [
+              375101.301333,
+              6169872.229101
+            ],
+            [
+              375096.078398,
+              6169876.977422
+            ],
+            [
+              375090.404494,
+              6169881.17677
+            ],
+            [
+              375084.337333,
+              6169884.784387
+            ],
+            [
+              375084.257362,
+              6169884.714236
+            ],
+            [
+              375084.056088,
+              6169887.471368
+            ],
+            [
+              375090.646257,
+              6169886.945651
+            ],
+            [
+              375097.135644,
+              6169885.682264
+            ],
+            [
+              375103.441728,
+              6169883.697209
+            ],
+            [
+              375109.484658,
+              6169881.015524
+            ],
+            [
+              375115.187649,
+              6169877.67139
+            ],
+            [
+              375120.478497,
+              6169873.707155
+            ],
+            [
+              375125.289983,
+              6169869.173037
+            ],
+            [
+              375121.49157,
+              6169863.732813
+            ],
+            [
+              375117.133089,
+              6169858.730107
+            ],
+            [
+              375112.264504,
+              6169854.222237
+            ],
+            [
+              375106.941754,
+              6169850.260909
+            ],
+            [
+              375101.225872,
+              6169846.891602
+            ],
+            [
+              375095.182387,
+              6169844.152962
+            ],
+            [
+              375088.880733,
+              6169842.076392
+            ],
+            [
+              375088.835625,
+              6169842.732155
+            ],
+            [
+              375088.450069,
+              6169845.331333
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": 1841514,
+      "properties": {
+        "classification": "GCBA SOURCE + DEMO / NO VERIFICADO ADAPTATION",
+        "height_m": 142.6,
+        "id": 1841514,
+        "smp": "98-005L-001",
+        "source_department": "Sec Planeamiento",
+        "source_origin": "Fotogrametría",
+        "source_type": "Edificio"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              375093.53804,
+              6169850.093055
+            ],
+            [
+              375088.411551,
+              6169845.298479
+            ],
+            [
+              375084.285002,
+              6169847.762396
+            ],
+            [
+              375080.310474,
+              6169850.464488
+            ],
+            [
+              375075.426281,
+              6169854.289841
+            ],
+            [
+              375070.84613,
+              6169858.47456
+            ],
+            [
+              375066.596468,
+              6169862.994432
+            ],
+            [
+              375069.820395,
+              6169868.232748
+            ],
+            [
+              375073.4196,
+              6169873.22074
+            ],
+            [
+              375077.374575,
+              6169877.931529
+            ],
+            [
+              375080.756096,
+              6169881.459446
+            ],
+            [
+              375084.337333,
+              6169884.784387
+            ],
+            [
+              375090.404494,
+              6169881.17677
+            ],
+            [
+              375096.078398,
+              6169876.977422
+            ],
+            [
+              375101.301333,
+              6169872.229101
+            ],
+            [
+              375106.020511,
+              6169866.979733
+            ],
+            [
+              375102.379208,
+              6169860.978859
+            ],
+            [
+              375098.206812,
+              6169855.334433
+            ],
+            [
+              375093.53804,
+              6169850.093055
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "id": 1841515,
+      "properties": {
+        "classification": "GCBA SOURCE + DEMO / NO VERIFICADO ADAPTATION",
+        "height_m": 159.5,
+        "id": 1841515,
+        "smp": "98-005L-002",
+        "source_department": "Sec Planeamiento",
+        "source_origin": "Fotogrametría",
+        "source_type": "Edificio"
+      },
+      "type": "Feature"
+    }
+  ],
+  "name": "GCBA_Tejido_Urbano_Torre_Extract_EPSG32721",
+  "source": {
+    "changes": [
+      "Selected source feature IDs 1841514 and 1841515 only.",
+      "Reprojected WGS 84 coordinates to WGS 84 / UTM zone 21S.",
+      "Rounded projected coordinates to six decimal places."
+    ],
+    "dataset_title": "Tejido Urbano",
+    "dataset_url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "license": "CC-BY-2.5-AR",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "resource_sha256": "236b942949f38be196af2d48c8e8c2666504238e8135b74a8f4f0a89d92acbd2",
+    "resource_url": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-de-desarrollo-urbano/tejido-urbano/tejido.zip",
+    "responsible_party": "DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura · GCBA",
+    "source_crs": "EPSG:4326",
+    "target_crs": "EPSG:32721"
+  },
+  "source_bbox_epsg4326": [
+    -58.362555,
+    -34.605667,
+    -58.361914,
+    -34.605257
+  ],
+  "type": "FeatureCollection",
+  "vmc_local_origin": {
+    "easting_m": 375095.943225,
+    "northing_m": 6169864.77388,
+    "unit": "meter",
+    "up_axis": "Z"
+  }
+}

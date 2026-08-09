@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3",
+  "status": "PASS",
+  "passed": true,
+  "recordedAt": "2026-08-09T06:04:46-03:00",
+  "classification": "DEMO / NO VERIFICADO",
+  "distributionApproved": false,
+  "scope": "Offline golden only; no public asset, AssetRegistry, runtime, placement or integration write",
+  "harness": {
+    "file": "output/playwright/integrated-audit/chair-hybrid-i3-golden.html",
+    "runner": "Playwright CLI skill wrapper",
+    "viewportCssPx": [
+      1440,
+      1000
+    ],
+    "captureScale": "device",
+    "webglVersion": 2,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "meshoptDecoded": true,
+    "consoleErrors": 0,
+    "consoleWarningsCountedAsFailures": false,
+    "consoleNote": "Only Chromium/SwiftShader readPixels performance diagnostics were observed; final error-level console query returned zero messages."
+  },
+  "glbIdentity": {
+    "LOD0": {
+      "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.working.glb",
+      "sha256": "14c5a135880b0cd7d30900593cf6a84aac228e18e390414ca928e8921cb15669",
+      "triangles": 12716,
+      "semanticBatches": 4
+    },
+    "LOD1": {
+      "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1.working.glb",
+      "sha256": "67c21ba451232d74974998ebd6761bd6dfdb8a1470ea166abc3b6a7d0252647c",
+      "triangles": 2366,
+      "semanticBatches": 4
+    },
+    "LOD2": {
+      "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+      "sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+      "triangles": 894,
+      "semanticBatches": 4
+    }
+  },
+  "validation": {
+    "gltfValidatorExitCodes": {
+      "LOD0": 0,
+      "LOD1": 0,
+      "LOD2": 0
+    },
+    "lod0Warnings": [
+      "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE on frame/polymer/Y-spine, exposed metal and rubber primitives: frozen LOD0 geometry has normal maps but no exported TANGENT accessor."
+    ],
+    "runtimeGeneratedTangentSpaceObserved": true,
+    "note": "Three.js generated derivative tangent space successfully in the real WebGL2 golden. LOD0 was not triangulated or otherwise changed to silence the warning because its approved geometry and silhouette are frozen."
+  },
+  "captures": {
+    "closeupLod0": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-closeup-lod0.png",
+      "sha256": "e50e3d962483b127c6c5800bae600d1b338bb8cff149bf064e99a6ebb2a608ff",
+      "sizePx": [
+        1440,
+        1000
+      ],
+      "drawCalls": 5,
+      "renderedTriangles": 12718,
+      "chairTriangles": 12716,
+      "checks": {
+        "frontSeatEdgeHasContinuousRoundedHighlight": true,
+        "carrierHasNoVisibleZFighting": true,
+        "frameSuspensionYSpineMetalAndRubberArePerceptuallyDistinct": true
+      }
+    },
+    "fieldLod2": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-field-lod2.png",
+      "sha256": "9a6f72910d66027f8280ca790bdd252ec5f6f034c11176f6ee88ac16dbcd8ce5",
+      "sizePx": [
+        1440,
+        1000
+      ],
+      "actualChairAnchors": 176,
+      "semanticInstancedDrawCalls": 4,
+      "totalDrawCallsWithDeskContextAndGround": 6,
+      "chairTriangles": 157344,
+      "renderedTrianglesWith26DeskTopsAndGround": 157658,
+      "checks": {
+        "allCurrentLayoutAnchorsUsed": true,
+        "fourSemanticInstancedBatches": true,
+        "fieldSilhouetteReadable": true
+      }
+    },
+    "castersLod2": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-casters-lod2.png",
+      "sha256": "e4be5397382fd63b8465beda3a3ed14aefa2863c777a2076c36590553063803c",
+      "sizePx": [
+        1440,
+        1000
+      ],
+      "drawCalls": 5,
+      "renderedTriangles": 896,
+      "checks": {
+        "fiveCasterStationsSurvive": true,
+        "pairedTwinWheelSilhouetteSurvives": true,
+        "fieldOnlyAngularSimplificationAccepted": true
+      }
+    },
+    "abProceduralVsI3": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-ab-procedural-vs-i3.png",
+      "sha256": "3761674df28fb89d6675dd7301602b2445dd5bae64ea6fb96c521ef7811a8fec",
+      "sizePx": [
+        1440,
+        1000
+      ],
+      "actualProceduralSource": "src/scene/interior/proceduralFurniture.ts#createGoldenChairGeometries",
+      "proceduralTriangles": 996,
+      "i3Triangles": 12716,
+      "drawCallsWithGround": 13,
+      "checks": {
+        "sameCameraLightingAndGround": true,
+        "bothCandidatesVisible": true,
+        "i3PreservesApprovedHybridSilhouette": true
+      }
+    }
+  },
+  "materials": {
+    "dielectricMetalnessZero": [
+      "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+      "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+      "MAT_VMC_CHAIR_I3_RUBBER"
+    ],
+    "mechanicalMetal": {
+      "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+      "metalness": 0.82,
+      "roughness": 0.31
+    },
+    "suspension": {
+      "alphaMode": "MASK",
+      "alphaTest": 0.5,
+      "normalTexture": true,
+      "closedShellBackfaceCulling": true
+    }
+  },
+  "recommendation": {
+    "LOD0": "Hero/close-up only; never use for the complete 176-chair field.",
+    "LOD1": "Near/mid subset with hysteresis and a measured simultaneous-visibility cap.",
+    "LOD2": "Recommended default for the complete 176-chair field: 894 tris, four instanced semantic batches, twin casters preserved.",
+    "projection": {
+      "estimatedIntegratedTriangles": 235067,
+      "globalBudgetTriangles": 250000,
+      "estimatedHeadroomTriangles": 14933,
+      "estimateOnlyUntilApprovedRuntimeIntegration": true
+    }
+  },
+  "limitations": [
+    "SwiftShader validates deterministic WebGL2 loading and render structure, not target-device GPU frame time.",
+    "glTF Validator exits 0 for all LODs; LOD0 reports generated tangent-space warnings for three normal-mapped primitives. The real WebGL2 golden confirms runtime-generated tangent space, and frozen LOD0 geometry was not altered merely to silence the warning.",
+    "LOD2 caster facets are intentionally visible only in the diagnostic macro; LOD2 is approved for field distance, not close-up.",
+    "No runtime integration or public distribution is approved by this gate."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_PLANT_MODERN_POT_CC0_01",
+  "source": {
+    "author": "Rico Cilliers / Poly Haven; transformed by VMC Spatial Studio",
+    "url": "https://polyhaven.com/a/potted_plant_02",
+    "acquiredAt": "2026-08-09T06:47:57Z",
+    "files": [
+      "blender/source_assets/external/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+      "blender/source_assets/external/polyhaven/potted_plant_02/potted_plant_02.bin",
+      "blender/source_assets/external/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.jpg",
+      "blender/source_assets/external/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.jpg",
+      "blender/source_assets/external/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_rough_1k.jpg",
+      "blender/source_assets/external/polyhaven/potted_plant_02/textures/potted_plant_02_pot_diff_1k.jpg",
+      "blender/source_assets/external/polyhaven/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.jpg",
+      "blender/source_assets/external/polyhaven/potted_plant_02/textures/potted_plant_02_pot_rough_1k.jpg",
+      "blender/source/VMC_PLANT_MODERN_POT_CC0_01.blend",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD0.working.glb",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD0.optimized.glb",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_validation.json",
+      "blender/scripts/build_plant_modern_pot_cc0_01.py",
+      "output/playwright/integrated-audit/plant-modern-pot-cc0-01-contact-sheet.jpg",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD1.optimized.glb",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD2.optimized.glb",
+      "public/assets/approved/models/vmc-plant-modern-pot-cc0-01-lod2.glb",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD3.room-candidate.glb",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD3_room_candidate_validation.json",
+      "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD3_room_webgl_gate.json",
+      "public/assets/approved/models/vmc-plant-modern-pot-cc0-01-lod3.glb",
+      "output/playwright/integrated-audit/plant-modern-pot-cc0-01-lod0-contact-sheet.jpg",
+      "output/playwright/integrated-audit/plant-modern-pot-cc0-01-lod2-contact-sheet.jpg",
+      "output/playwright/integrated-audit/plant-lod2-webgl-benchmark.png",
+      "output/playwright/integrated-audit/plant-approved-runtime.png",
+      "output/playwright/integrated-audit/plant-lod2-vs-lod3-room-compare.jpg",
+      "output/playwright/integrated-audit/plant-lod2-vs-lod3-webgl-diff.png"
+    ],
+    "modifications": [
+      "Downloaded the official 1K glTF package through the Poly Haven public API and verified every included MD5 before transformation.",
+      "Retained the licensed foliage while removing the rustic pot and hidden high-density dirt geometry.",
+      "Added an original tapered charcoal ceramic office planter and lightweight soil cap at metre scale.",
+      "Generated semantic three-batch LOD0/1/2 assets with Meshopt and 512 px WebP textures.",
+      "Passed an independent four-view visual gate at 4.30/5 for normal room shots.",
+      "Selected visually equivalent LOD2 after a real WebGL A/B: +1 call, +8,634 rendered triangles and 45.9 sampled FPS.",
+      "Derived a room-distance-only LOD3 with the reviewed-source hash guard, 2,976 triangles, three material batches, Meshopt and 512 px WebP textures.",
+      "LOD3 passed an independent room-distance review at 4.8/5 and an equal-camera WebGL comparison with normalized RMSE 0.00543189.",
+      "Retained the approved LOD2 for closer views and promoted LOD3 only for the two room-distance hero-screen plants."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC0-1.0",
+    "url": "https://polyhaven.com/license",
+    "attribution": "Potted Plant 02 by Rico Cilliers / Poly Haven, CC0 1.0; planter geometry by VMC Spatial Studio."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Independent visual gate plus repository-owner rebuild authorization",
+    "approvedAt": "2026-08-09T08:32:42Z"
+  },
+  "technical": {
+    "sha256": "5c264214bb9b4195a154407944b2e38b7b54d7c7861e6d2b6fb080163175f955",
+    "triangles": 2976,
+    "drawCalls": 3,
+    "maxTextureEdgePx": 512
+  }
+}

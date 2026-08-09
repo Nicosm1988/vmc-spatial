@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01",
+  "iteration": 1,
+  "maxIterations": 3,
+  "status": "DEMO / NO VERIFICADO",
+  "stage": "OFFLINE CLEAN CLAY",
+  "provenance": {
+    "author": "VMC Spatial",
+    "license": "LicenseRef-VMC-Project-Original",
+    "sourceBlend": "blender/source/VMC_CHAIR_SURFACE_SHELL_01.blend",
+    "sourceBlendSha256": "52c6a33c2cca1835164aa2dbc480057c70c4cb48333707e62aa5d35b25c435ba",
+    "sourceObjects": {
+      "frame": "VMC_CHAIR_SURFACE_SHELL_01_FRAME",
+      "metal": "VMC_CHAIR_SURFACE_SHELL_01_METAL",
+      "rubber": "VMC_CHAIR_SURFACE_SHELL_01_RUBBER",
+      "suspension": "VMC_CHAIR_SURFACE_SHELL_01_SUSPENSION"
+    },
+    "restrictedDirectoriesRead": false,
+    "privateReferenceReadOrEmbedded": false,
+    "externalModelOrTextureRead": false,
+    "brandOrLogoIncluded": false
+  },
+  "reuse": {
+    "kept": [
+      "single watertight seat/back shell",
+      "single tension membrane",
+      "integrated Y-spine",
+      "mechanism shell, gas column, five-spoke base and casters"
+    ],
+    "legacyArmsDiscarded": {
+      "removedIslandCount": 6,
+      "removed": [
+        {
+          "sourceRole": "frame",
+          "vertices": 128,
+          "min": [
+            -0.313224,
+            -0.01625,
+            0.495763
+          ],
+          "max": [
+            -0.265929,
+            0.123967,
+            0.611043
+          ],
+          "center": [
+            -0.289576,
+            0.053858,
+            0.553403
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "vertices": 96,
+          "min": [
+            -0.346,
+            -0.18,
+            0.709
+          ],
+          "max": [
+            -0.278,
+            0.004,
+            0.739
+          ],
+          "center": [
+            -0.312,
+            -0.088,
+            0.724
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "vertices": 128,
+          "min": [
+            0.265929,
+            -0.01625,
+            0.495763
+          ],
+          "max": [
+            0.313224,
+            0.123967,
+            0.611043
+          ],
+          "center": [
+            0.289576,
+            0.053858,
+            0.553403
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "vertices": 96,
+          "min": [
+            0.278,
+            -0.18,
+            0.709
+          ],
+          "max": [
+            0.346,
+            0.004,
+            0.739
+          ],
+          "center": [
+            0.312,
+            -0.088,
+            0.724
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "vertices": 24,
+          "min": [
+            -0.3235,
+            -0.036833,
+            0.604412
+          ],
+          "max": [
+            -0.3005,
+            -0.007167,
+            0.717588
+          ],
+          "center": [
+            -0.312,
+            -0.022,
+            0.661
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "vertices": 24,
+          "min": [
+            0.3005,
+            -0.036833,
+            0.604412
+          ],
+          "max": [
+            0.3235,
+            -0.007167,
+            0.717588
+          ],
+          "center": [
+            0.312,
+            -0.022,
+            0.661
+          ]
+        }
+      ],
+      "classification": "disconnected high/outboard islands only"
+    },
+    "newArmComponents": [
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_UNDERSEAT_MOUNT_L",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_OUTER_POST_L",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_INNER_POST_L",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_DISCREET_PIVOT_L",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_NARROW_PAD_L",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_UNDERSEAT_MOUNT_R",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_OUTER_POST_R",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_INNER_POST_R",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_DISCREET_PIVOT_R",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_NARROW_PAD_R"
+    ]
+  },
+  "armHardSurfaceIntent": {
+    "mountDimensionsM": [
+      0.052,
+      0.106,
+      0.034
+    ],
+    "outerPostDimensionsM": [
+      0.04,
+      0.05,
+      0.13
+    ],
+    "innerPostDimensionsM": [
+      0.034,
+      0.042,
+      0.1
+    ],
+    "postTiltDegrees": 3.0,
+    "pivotRadiusM": 0.016,
+    "padDimensionsM": [
+      0.062,
+      0.19,
+      0.024
+    ],
+    "construction": [
+      "compact rectangular under-seat mount",
+      "nested telescopic rectangular posts",
+      "discreet transverse pivot",
+      "narrow rounded rectangular pad"
+    ],
+    "triangularSupportUsed": false,
+    "surfacePatchSupportUsed": false,
+    "railOrTubeSupportUsed": false,
+    "forbiddenNamedComponents": []
+  },
+  "source": {
+    "blend": "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01.blend",
+    "sha256": "c99661b5e06c514bc3a8d5598658c47cee2ac7444293ff3664c55c6b0ed9b07d",
+    "script": "blender/scripts/generate_chair_hybrid_hardsurface_01.py",
+    "scriptSha256": "e54a58169a76ee04eeb846adb0911940113afdb3de57f7e22eab8cb5f908cc83"
+  },
+  "units": {
+    "blenderUnitMetres": 1.0,
+    "upAxis": "+Z",
+    "forwardAxis": "-Y",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "originMeaning": "floor projection of gas-column centre"
+  },
+  "geometry": {
+    "boundsM": {
+      "min": [
+        -0.345347,
+        -0.3585,
+        0.0
+      ],
+      "max": [
+        0.345347,
+        0.29932,
+        1.245963
+      ],
+      "size": [
+        0.690695,
+        0.65782,
+        1.245963
+      ]
+    },
+    "aggregateTopology": {
+      "meshObjects": 4,
+      "vertices": 5464,
+      "triangles": 10784,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "degenerateFaces": 0,
+      "passed": true
+    },
+    "drawCallEstimate": 4,
+    "chairTriangleBudget": 15000,
+    "triangleBudgetPassed": true,
+    "originAuditPassed": true
+  },
+  "previews": {
+    "FRONT": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_CLEAN_FRONT.png",
+      "sha256": "618daa3a14dc4895d1dae799ba5b055d85706b46715618233ce46132d9c0fdae",
+      "bytes": 1247942,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          0.0,
+          -2.72,
+          0.7
+        ],
+        "target": [
+          0.0,
+          0.005,
+          0.64
+        ],
+        "lensMm": 66.0
+      }
+    },
+    "SIDE": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_CLEAN_SIDE.png",
+      "sha256": "1d894d0b1051abe60883a5fff35b1f38829644d6ee9f82b7e9894f8c9008d6d2",
+      "bytes": 1061228,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          2.72,
+          -0.01,
+          0.705
+        ],
+        "target": [
+          0.0,
+          0.01,
+          0.645
+        ],
+        "lensMm": 68.0
+      }
+    },
+    "FRONT_3Q": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_CLEAN_FRONT_3Q.png",
+      "sha256": "a5cc1425199cb4efdb119cfb525812ebfb8833c36206d11810ccf5f5e9985a8f",
+      "bytes": 1242675,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          1.88,
+          -2.22,
+          0.83
+        ],
+        "target": [
+          0.0,
+          0.005,
+          0.64
+        ],
+        "lensMm": 68.0
+      }
+    },
+    "REAR": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_CLEAN_REAR.png",
+      "sha256": "67e9a09af8e6511c49b39d05648fe6624e33f9e111003533cb4b33a4cf028465",
+      "bytes": 1317899,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          0.0,
+          2.72,
+          0.72
+        ],
+        "target": [
+          0.0,
+          0.018,
+          0.645
+        ],
+        "lensMm": 66.0
+      }
+    }
+  },
+  "visualGate": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "requiredMinimumEach": 4.0,
+    "requiredAverage": 4.2,
+    "requiredArmScore": 4.0,
+    "requiredArtifactFreeScore": 4.0,
+    "scores": null,
+    "iterationsConsumed": 1,
+    "iterationsRemaining": 2
+  },
+  "runtime": {
+    "integrated": false,
+    "publicAssetWritten": false,
+    "layoutOrTransformsChanged": false,
+    "placementsChanged": false,
+    "workingGlbWritten": false,
+    "lodWritten": false,
+    "manifestWritten": false
+  },
+  "packageChecks": {
+    "sourceBlendReused": true,
+    "legacyArmIslandsExactlySixRemoved": true,
+    "fourCleanViews": true,
+    "outerPostWidth35To45mm": true,
+    "postVerticalOrSlightlyInclined": true,
+    "narrowPad": true,
+    "noForbiddenSupportConstruction": true,
+    "topologyPassed": true,
+    "triangleBudgetPassed": true,
+    "drawCallsAtMostFour": true,
+    "originAuditPassed": true,
+    "noPbrGlbLodManifestRuntimePublicOrPlacementChange": true,
+    "privateReferenceNotRead": true
+  },
+  "limitations": [
+    "Generic unbranded geometric hypothesis; dimensions and shape are not field verified.",
+    "Clean clay stage only; no PBR, LOD, GLB, manifest or runtime integration is authorized.",
+    "Visual gate remains pending until an independent four-view critique is recorded."
+  ],
+  "technicalGatePassed": true,
+  "assetGatePassed": false
+}

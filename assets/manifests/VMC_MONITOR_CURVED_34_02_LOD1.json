@@ -1,0 +1,44 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_MONITOR_CURVED_34_02_LOD1",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_MONITOR_CURVED_34_02.blend",
+      "blender/scripts/generate_monitor_curved_34_02.py",
+      "blender/exports/VMC_MONITOR_CURVED_34_02_LOD1.working.glb"
+    ],
+    "modifications": [
+      "Authored from scratch by a deterministic Blender script at 1 unit = 1 metre.",
+      "Generic unbranded 34-inch-class curved monitor; no manufacturer mesh, logo or texture embedded.",
+      "Restricted user photographs and quarantined assets are not read, imported or referenced by the generator.",
+      "Approximate observable proportions only; measurements and SKU remain DEMO / NO VERIFICADO.",
+      "Iteration 02 uses an 810 x 405 mm envelope, 1350 mm curve radius, 9-12.5 mm visible bezel and an organic tapered rear shell.",
+      "The oversized rear cylinder was replaced by a low-profile embedded mount boss and a compact tapered metallic stand.",
+      "LOD 1 is consolidated into four semantic PBR materials for future instancing review.",
+      "The root contract stays desk-contact centre with +Z glTF front; no layout, runtime or placement transform is modified.",
+      "Working GLB only; not copied to public, registered in runtime or approved for production."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "ff072aa3c4295ec685bec9c624112e58cbb5f9776fc354036a8bd0c0ffdec9f6",
+    "triangles": 916,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

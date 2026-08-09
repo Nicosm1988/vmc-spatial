@@ -1,0 +1,75 @@
+{
+  "assetFamily": "VMC_TOWER_GCBA_PBR_01",
+  "classification": "GCBA SOURCE + DEMO / NO VERIFICADO PBR ADAPTATION",
+  "generatedAt": "2026-08-09T01:57:28.587Z",
+  "optimizer": "@gltf-transform/cli 4.4.2; Meshopt high",
+  "runtimeIntegrated": false,
+  "visualGate": {
+    "status": "PENDING / FAIL",
+    "golden": false,
+    "reasons": [
+      "Public references do not verify horizontal dimensions, facade modulation, crowns, garden placement or signage dimensions.",
+      "Generic YPF block lettering is project-authored DEMO geometry, not an official or approved identity asset.",
+      "No WebGL integration, runtime benchmark or independent cinematic acceptance review has been performed."
+    ]
+  },
+  "reports": [
+    {
+      "id": "VMC_TOWER_GCBA_PBR_01_LOD0",
+      "file": "blender/exports/VMC_TOWER_GCBA_PBR_01_LOD0.working.glb",
+      "bytes": 169452,
+      "sha256": "e836755e3ba08b67dd1be3ee611e07cab14ba976e198ae72d2431e254b90bb76",
+      "triangles": 14236,
+      "drawCalls": 14,
+      "maxTextureEdgePx": 0,
+      "meshoptRequired": true,
+      "semanticNodesVerified": true,
+      "noSurroundingBuildings": true,
+      "visualApproved": false,
+      "budget": {
+        "trianglesExclusive": 80000,
+        "drawCallsExclusive": 32,
+        "bytesExclusive": 4000000
+      },
+      "pass": true
+    },
+    {
+      "id": "VMC_TOWER_GCBA_PBR_01_LOD1",
+      "file": "blender/exports/VMC_TOWER_GCBA_PBR_01_LOD1.working.glb",
+      "bytes": 100564,
+      "sha256": "87be924b85d8b669bde2a1ea201701e3c7e0e35e310658ef819b2cf34ea52ccd",
+      "triangles": 7372,
+      "drawCalls": 14,
+      "maxTextureEdgePx": 0,
+      "meshoptRequired": true,
+      "semanticNodesVerified": true,
+      "noSurroundingBuildings": true,
+      "visualApproved": false,
+      "budget": {
+        "trianglesExclusive": 40000,
+        "drawCallsExclusive": 32,
+        "bytesExclusive": 2000000
+      },
+      "pass": true
+    },
+    {
+      "id": "VMC_TOWER_GCBA_PBR_01_LOD2",
+      "file": "blender/exports/VMC_TOWER_GCBA_PBR_01_LOD2.working.glb",
+      "bytes": 69212,
+      "sha256": "62b155905c8d4c43de9d8a35b3d18c3f6190a76492e79675f177850352d685b3",
+      "triangles": 4240,
+      "drawCalls": 14,
+      "maxTextureEdgePx": 0,
+      "meshoptRequired": true,
+      "semanticNodesVerified": true,
+      "noSurroundingBuildings": true,
+      "visualApproved": false,
+      "budget": {
+        "trianglesExclusive": 18000,
+        "drawCallsExclusive": 32,
+        "bytesExclusive": 1000000
+      },
+      "pass": true
+    }
+  ]
+}

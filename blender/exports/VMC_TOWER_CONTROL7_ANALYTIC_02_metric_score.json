@@ -1,0 +1,993 @@
+{
+  "artifacts": {
+    "fixed_registration_overlays": [
+      "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_CITY_CONTROL7_FIXED_OVERLAY.jpg",
+      "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_RIVER_CONTROL7_FIXED_OVERLAY.jpg",
+      "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_OBLIQUE_CONTROL7_FIXED_OVERLAY.jpg",
+      "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_ELEVATED_CONTROL7_FIXED_OVERLAY.jpg"
+    ]
+  },
+  "asset_id": "VMC_TOWER_CONTROL7_ANALYTIC_02",
+  "classification": "CONTROL7 FROZEN-CONTRACT SCORE / DEMO / NO VERIFICADO",
+  "contract": {
+    "candidate_bbox_used": false,
+    "candidate_fit_used": false,
+    "candidate_silhouette_axis_used": false,
+    "polygon_algorithm": "ray crossing with signed denominator y1-y0",
+    "source_weighting": "exactly 1200 samples per scoreable semantic source",
+    "thresholds": {
+      "inclusive": true,
+      "maximum_percent_height_le": 6.0,
+      "p95_percent_height_le": 3.0
+    }
+  },
+  "decision": "ITERATION_02_FAIL_METRIC_RECALIBRATE",
+  "frozen_registration_policy": {
+    "axis_anchor_evidence": "all serialized Blender camera targets have local x/y=(0,0); top is GCBA city height 159.5 m; bottom is frozen Control6 datum 0.35 m",
+    "axis_datum": {
+      "bottom_z_m": 0.35,
+      "top_z_m": 159.5,
+      "x_m": 0.0,
+      "y_m": 0.0
+    },
+    "camera_contract_cross_checked_between": [
+      "blender/exports/VMC_TOWER_CONTROL6_BREP_03_registration.json",
+      "blender/exports/VMC_TOWER_CONTROL6_BREP_03_validation.json"
+    ],
+    "datum_sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a"
+  },
+  "gates": {
+    "all_four_views_p95_le_3_and_max_le_6": false,
+    "distribution": "BLOCKED_NOT_APPROVED",
+    "glb_lods": "BLOCKED",
+    "independent_visual_review": "BLOCKED",
+    "runtime": "BLOCKED",
+    "stage2_pbr": "BLOCKED"
+  },
+  "generated_utc": "2026-08-09",
+  "inputs": {
+    "candidate_validation": {
+      "path": "blender/exports/VMC_TOWER_CONTROL7_ANALYTIC_02_validation.json",
+      "sha256": "1a3db2170eee832fcb03af57660945c7f672d2bed4a34722b59bae5b2a75c4b7"
+    },
+    "frozen_control6_validation": {
+      "path": "blender/exports/VMC_TOWER_CONTROL6_BREP_03_validation.json",
+      "sha256": "60ddc9ff850fdbe980d1b0254c0d81e271adad678c758930a1df9170ad608da8"
+    },
+    "frozen_registration": {
+      "path": "blender/exports/VMC_TOWER_CONTROL6_BREP_03_registration.json",
+      "sha256": "0e52efd8595a85bce47e40ae963981ca50037f2e6bef9caa42077d7aeeb550d3"
+    }
+  },
+  "iteration": 2,
+  "schema": "vmc.tower.control7.metric-score.v1",
+  "status": "FAIL",
+  "views": {
+    "C4_CITY": {
+      "composite_equal_source_weighting": {
+        "equal_sample_count_per_source": 1200,
+        "included_sources": [
+          "exterior_alpha",
+          "mass_joint",
+          "garden"
+        ],
+        "maximum_percent_height": 9.116429,
+        "p95_percent_height": 8.315197,
+        "pass": false,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0
+        },
+        "units": "percent_of_registered_public_axis_height"
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.373956956,
+            -0.002902101,
+            -394.109997471
+          ],
+          [
+            0.002902101,
+            1.373956956,
+            -361.985883428
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            799.999801882,
+            1245.750964034
+          ],
+          "top": [
+            799.999839035,
+            363.649094355
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            701.44,
+            1351.944
+          ],
+          "top": [
+            704.0,
+            139.974
+          ]
+        },
+        "roll_deg": 0.121021191,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          -394.109997471,
+          -361.985883428
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 1.373960021
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [],
+        "pass": false,
+        "scoreable": true
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "semantic_ids": [],
+          "status": "NOT_APPLICABLE_NO_VISIBLE_PUBLIC_TRACE"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "diagnostics": {
+            "directional_gate": {
+              "model_to_public": {
+                "maximum_percent_height": 7.971154,
+                "p95_percent_height": 4.049561,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              },
+              "public_to_model": {
+                "maximum_percent_height": 6.392078,
+                "p95_percent_height": 3.285376,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              }
+            },
+            "model_bbox_reference_px": [
+              479.137,
+              108.394,
+              899.332,
+              1219.916
+            ],
+            "public_trace_bbox_px": [
+              494.352,
+              134.853,
+              924.455,
+              1218.886
+            ]
+          },
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 7.971154,
+            "p95_percent_height": 3.752799,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 1727,
+          "normalization_height_px": 1211.972704,
+          "reference_visible_sample_count": 1103,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_CITY_SILHOUETTE_MASK.png",
+          "source_sha256": "05adfbf317315b846cbcdad5b90785878b68ef8505f36cedd703bf4d757e85ba",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "canonical_source": "GARDEN",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              741.843,
+              243.59,
+              836.992,
+              460.864
+            ],
+            "public_trace_bbox_px": [
+              641.28,
+              267.999,
+              832.0,
+              495.03
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 9.116429,
+            "p95_percent_height": 8.400502,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 453,
+          "normalization_height_px": 1211.972704,
+          "reference_visible_sample_count": 401,
+          "semantic_ids": [
+            "garden"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_CITY_GARDEN_MASK.png",
+          "source_sha256": "725d1f2225b013b06fd20a0eea8e0bb02def598381345c6c49265e2530f371af",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "mass_joint": {
+          "canonical_source": "MASS_JOINT",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              477.473,
+              108.394,
+              817.302,
+              1357.309
+            ],
+            "public_trace_bbox_px": [
+              494.352,
+              187.77,
+              499.2,
+              1218.886
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 1.702242,
+            "p95_percent_height": 1.320436,
+            "pass": true,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 1670,
+          "normalization_height_px": 1211.972704,
+          "reference_visible_sample_count": 517,
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_CITY_MASS_JOINT_MASK.png",
+          "source_sha256": "339cf615836a8f8afb15b6c48de93d23faeae360c461c89c40a7a9dfc1afb486",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        }
+      },
+      "status": "FAIL_METRIC"
+    },
+    "C4_ELEVATED": {
+      "composite_equal_source_weighting": {
+        "equal_sample_count_per_source": 1200,
+        "included_sources": [
+          "exterior_alpha",
+          "crown_low",
+          "mass_joint",
+          "garden"
+        ],
+        "maximum_percent_height": 8.893781,
+        "p95_percent_height": 6.308002,
+        "pass": false,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0
+        },
+        "units": "percent_of_registered_public_axis_height"
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            0.706181174,
+            -0.008695545,
+            196.024333355
+          ],
+          [
+            0.008695545,
+            0.706181174,
+            -133.628565348
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            800.000249878,
+            1252.302043941
+          ],
+          "top": [
+            800.000370191,
+            369.100927436
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            750.08,
+            757.68
+          ],
+          "top": [
+            757.76,
+            133.98
+          ]
+        },
+        "roll_deg": 0.705474556,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          196.024333355,
+          -133.628565348
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 0.706234708
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [],
+        "pass": false,
+        "scoreable": true
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              633.318,
+              190.796,
+              854.972,
+              222.173
+            ],
+            "public_trace_bbox_px": [
+              666.463,
+              188.528,
+              832.0,
+              189.42
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 1.211367,
+            "p95_percent_height": 0.979119,
+            "pass": true,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 749,
+          "normalization_height_px": 623.747282,
+          "reference_visible_sample_count": 84,
+          "semantic_ids": [
+            "crown_low"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_ELEVATED_RIVER_ROOF_MASK.png",
+          "source_sha256": "cbc088864b79b1fe6d39290a0511b16222cc52a86010709f1eef35e86f700140",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "diagnostics": {
+            "directional_gate": {
+              "model_to_public": {
+                "maximum_percent_height": 8.411121,
+                "p95_percent_height": 6.905964,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              },
+              "public_to_model": {
+                "maximum_percent_height": 7.144154,
+                "p95_percent_height": 5.014213,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              }
+            },
+            "model_bbox_reference_px": [
+              633.762,
+              133.891,
+              856.183,
+              711.3
+            ],
+            "public_trace_bbox_px": [
+              666.697,
+              124.74,
+              838.4,
+              691.152
+            ]
+          },
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 8.411121,
+            "p95_percent_height": 6.475847,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 1243,
+          "normalization_height_px": 623.747282,
+          "reference_visible_sample_count": 367,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_ELEVATED_SILHOUETTE_MASK.png",
+          "source_sha256": "a9b26d2dfa02b9dac6f537edf1065a7f970df6687bca15474c9cbed8971ce18f",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "canonical_source": "GARDEN",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              811.366,
+              213.792,
+              854.824,
+              327.129
+            ],
+            "public_trace_bbox_px": [
+              757.76,
+              217.14,
+              821.76,
+              330.792
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 8.893781,
+            "p95_percent_height": 7.554586,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 460,
+          "normalization_height_px": 623.747282,
+          "reference_visible_sample_count": 87,
+          "semantic_ids": [
+            "garden"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_ELEVATED_GARDEN_MASK.png",
+          "source_sha256": "365ba6375259f52d94589a3319b7cb6018afc9c215916c226267b846932ff680",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "mass_joint": {
+          "canonical_source": "MASS_JOINT",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              701.486,
+              134.857,
+              834.734,
+              803.483
+            ],
+            "public_trace_bbox_px": [
+              793.6,
+              145.992,
+              832.0,
+              286.44
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 6.572463,
+            "p95_percent_height": 6.250708,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 2374,
+          "normalization_height_px": 623.747282,
+          "reference_visible_sample_count": 74,
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_ELEVATED_MASS_JOINT_MASK.png",
+          "source_sha256": "8e60d8aaef0e48e0e680f0bd3fc5241d61bf9ae10547d80d41480e7df9ed9671",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        }
+      },
+      "status": "FAIL_METRIC"
+    },
+    "C4_OBLIQUE": {
+      "composite_equal_source_weighting": {
+        "equal_sample_count_per_source": 1200,
+        "included_sources": [
+          "exterior_alpha",
+          "crown_low",
+          "mass_joint",
+          "garden"
+        ],
+        "maximum_percent_height": 10.137403,
+        "p95_percent_height": 6.252051,
+        "pass": false,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0
+        },
+        "units": "percent_of_registered_public_axis_height"
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.797604176,
+            -0.042797632,
+            -770.621480835
+          ],
+          [
+            0.042797632,
+            1.797604176,
+            -403.428132469
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            800.000243815,
+            1239.84192155
+          ],
+          "top": [
+            800.000164068,
+            342.592672934
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            614.4,
+            1859.555
+          ],
+          "top": [
+            652.8,
+            246.656
+          ]
+        },
+        "roll_deg": 1.363848938,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          -770.621480835,
+          -403.428132469
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 1.79811357
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [],
+        "pass": false,
+        "scoreable": true
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              280.379,
+              337.226,
+              950.928,
+              487.753
+            ],
+            "public_trace_bbox_px": [
+              448.0,
+              381.546,
+              883.2,
+              472.115
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 3.489867,
+            "p95_percent_height": 3.466211,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 916,
+          "normalization_height_px": 1613.35605,
+          "reference_visible_sample_count": 250,
+          "semantic_ids": [
+            "crown_low"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_OBLIQUE_RIVER_ROOF_MASK.png",
+          "source_sha256": "951218880d55a70c0193f40f90c162c23f78fe0cbd35c65ea768de4fddbc50b9",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "diagnostics": {
+            "directional_gate": {
+              "model_to_public": {
+                "maximum_percent_height": 10.137403,
+                "p95_percent_height": 8.991134,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              },
+              "public_to_model": {
+                "maximum_percent_height": 9.210285,
+                "p95_percent_height": 7.912315,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              }
+            },
+            "model_bbox_reference_px": [
+              235.911,
+              190.293,
+              950.928,
+              1665.911
+            ],
+            "public_trace_bbox_px": [
+              200.7,
+              246.656,
+              1034.21,
+              1666.449
+            ]
+          },
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 10.137403,
+            "p95_percent_height": 8.473739,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 2021,
+          "normalization_height_px": 1613.35605,
+          "reference_visible_sample_count": 1703,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_OBLIQUE_SILHOUETTE_MASK.png",
+          "source_sha256": "0924918d0e185abffa0e6df7fdac97e826a677ee6b4c1c2668282a6f6bf96e10",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "canonical_source": "GARDEN",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              458.77,
+              367.614,
+              740.865,
+              643.974
+            ],
+            "public_trace_bbox_px": [
+              550.4,
+              327.59,
+              838.4,
+              520.29
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 6.411275,
+            "p95_percent_height": 6.087077,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 618,
+          "normalization_height_px": 1613.35605,
+          "reference_visible_sample_count": 225,
+          "semantic_ids": [
+            "garden"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_OBLIQUE_GARDEN_MASK.png",
+          "source_sha256": "2fa6c9ab72144ab95831b0be6d4ceb306d53066fa311c2205ae400625e3ec6ec",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "mass_joint": {
+          "canonical_source": "MASS_JOINT",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              281.922,
+              190.293,
+              672.128,
+              1862.108
+            ],
+            "public_trace_bbox_px": [
+              200.7,
+              377.692,
+              435.2,
+              1666.449
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 6.436803,
+            "p95_percent_height": 5.805426,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 2390,
+          "normalization_height_px": 1613.35605,
+          "reference_visible_sample_count": 656,
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_OBLIQUE_MASS_JOINT_MASK.png",
+          "source_sha256": "6ed503612a8fe9ad71bd4d272c7e77a6dbf3a345238a9137cc410044747f7dce",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        }
+      },
+      "status": "FAIL_METRIC"
+    },
+    "C4_RIVER": {
+      "composite_equal_source_weighting": {
+        "equal_sample_count_per_source": 1200,
+        "included_sources": [
+          "exterior_alpha",
+          "crown_low",
+          "mass_joint"
+        ],
+        "maximum_percent_height": 10.458143,
+        "p95_percent_height": 7.326592,
+        "pass": false,
+        "thresholds": {
+          "maximum_percent_height_le": 6.0,
+          "p95_percent_height_le": 3.0
+        },
+        "units": "percent_of_registered_public_axis_height"
+      },
+      "fixed_fit": {
+        "candidate_bbox_or_silhouette_axis_used": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            0.995848355,
+            -3.2e-08,
+            3.320542501
+          ],
+          [
+            3.2e-08,
+            0.995848355,
+            -122.451384089
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model_axis_projected_px": {
+          "bottom": [
+            800.000818402,
+            1302.00883693
+          ],
+          "top": [
+            800.000786656,
+            311.725532274
+          ]
+        },
+        "reference_axis_px": {
+          "bottom": [
+            800.0,
+            1174.152
+          ],
+          "top": [
+            800.0,
+            187.98
+          ]
+        },
+        "roll_deg": 1.837e-06,
+        "serialized_control6_candidate_fit_used": false,
+        "translation_px": [
+          3.320542501,
+          -122.451384089
+        ],
+        "type": "similarity_2d_frozen_axis_camera",
+        "uniform_scale": 0.995848355
+      },
+      "full_semantic_gate": {
+        "missing_required_sources": [],
+        "pass": false,
+        "scoreable": true
+      },
+      "sources": {
+        "crown_low": {
+          "canonical_source": "RIVER_ROOF",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              636.68,
+              247.008,
+              972.281,
+              327.672
+            ],
+            "public_trace_bbox_px": [
+              643.84,
+              271.848,
+              975.36,
+              335.472
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 4.352758,
+            "p95_percent_height": 3.885944,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 836,
+          "normalization_height_px": 986.172,
+          "reference_visible_sample_count": 170,
+          "semantic_ids": [
+            "crown_low"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_RIVER_RIVER_ROOF_MASK.png",
+          "source_sha256": "5236a49742c4731dcd548f3b7f6a5564ee695f96c047cd66547944a18d32a1cd",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        },
+        "exterior_alpha": {
+          "canonical_source": "EXTERIOR_ALPHA",
+          "diagnostics": {
+            "directional_gate": {
+              "model_to_public": {
+                "maximum_percent_height": 10.458143,
+                "p95_percent_height": 8.154358,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              },
+              "public_to_model": {
+                "maximum_percent_height": 7.391186,
+                "p95_percent_height": 7.352667,
+                "pass": false,
+                "thresholds": {
+                  "maximum_percent_height_le": 6.0,
+                  "p95_percent_height_le": 3.0
+                },
+                "units": "percent_of_registered_public_axis_height"
+              }
+            },
+            "model_bbox_reference_px": [
+              633.693,
+              188.253,
+              976.264,
+              939.123
+            ],
+            "public_trace_bbox_px": [
+              638.672,
+              187.98,
+              1048.85,
+              939.401
+            ]
+          },
+          "direction": "symmetric model/reference visible traces",
+          "gate": {
+            "maximum_percent_height": 10.458143,
+            "p95_percent_height": 7.380739,
+            "pass": false,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_visible_sample_count": 1885,
+          "normalization_height_px": 986.172,
+          "reference_visible_sample_count": 750,
+          "semantic_ids": [
+            "outer_left",
+            "outer_right",
+            "crown_high"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_RIVER_SILHOUETTE_MASK.png",
+          "source_sha256": "4dbb2ccfe894016e5456a116ae17bc899e6f337d31a37527451226126152e212",
+          "status": "SCOREABLE_CONTROL7_CONTRACT",
+          "visibility_filter": "public exclusion polygons only; no candidate/reference bbox pruning"
+        },
+        "garden": {
+          "canonical_source": "GARDEN",
+          "semantic_ids": [],
+          "status": "NOT_APPLICABLE_NO_VISIBLE_PUBLIC_TRACE"
+        },
+        "mass_joint": {
+          "canonical_source": "MASS_JOINT",
+          "diagnostics": {
+            "model_bbox_reference_px": [
+              708.381,
+              205.183,
+              969.293,
+              1169.164
+            ],
+            "public_trace_bbox_px": [
+              975.36,
+              271.848,
+              975.36,
+              455.49
+            ]
+          },
+          "direction": "visible reference trace to dedicated semantic pass",
+          "gate": {
+            "maximum_percent_height": 1.019376,
+            "p95_percent_height": 1.01933,
+            "pass": true,
+            "thresholds": {
+              "maximum_percent_height_le": 6.0,
+              "p95_percent_height_le": 3.0
+            },
+            "units": "percent_of_registered_public_axis_height"
+          },
+          "model_outline_sample_count": 1887,
+          "normalization_height_px": 986.172,
+          "reference_visible_sample_count": 93,
+          "semantic_ids": [
+            "mass_joint"
+          ],
+          "source_path": "blender/previews/VMC_TOWER_CONTROL7_ANALYTIC_02_C4_RIVER_MASS_JOINT_MASK.png",
+          "source_sha256": "0801edf3bfa1014edac95fe350eaef9598b95b1d549fab83f8a3d09badf256bc",
+          "status": "SCOREABLE_CONTROL7_CONTRACT"
+        }
+      },
+      "status": "FAIL_METRIC"
+    }
+  }
+}

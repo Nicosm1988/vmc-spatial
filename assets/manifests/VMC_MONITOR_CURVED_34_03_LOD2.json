@@ -1,0 +1,67 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_MONITOR_CURVED_34_03_LOD2",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_MONITOR_CURVED_34_03.blend",
+      "blender/scripts/generate_monitor_curved_34_03.py",
+      "blender/exports/VMC_MONITOR_CURVED_34_03_LOD2.working.glb",
+      "blender/exports/VMC_MONITOR_CURVED_34_03_validation.json",
+      "blender/exports/VMC_MONITOR_CURVED_34_03_LOD2_full_floor_ab.json",
+      "blender/exports/VMC_MONITOR_CURVED_34_03_LOD2_default_runtime_verification.json",
+      "public/assets/experimental/models/vmc-monitor-curved-34-03-lod2.experimental.glb",
+      "public/assets/approved/models/vmc-monitor-curved-34-03-lod2.glb",
+      "output/playwright/integrated-audit/monitor-curved-34-03-fallback-full-floor.png",
+      "output/playwright/integrated-audit/monitor-curved-34-03-lod2-full-floor.png",
+      "output/playwright/integrated-audit/monitor-curved-34-03-full-floor-ab.jpg",
+      "output/playwright/integrated-audit/monitor03-approved-default-balanced.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_FRONT_3Q_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_FRONT_3Q_PBR.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_FRONT_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_FRONT_PBR.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_REAR_3Q_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_REAR_3Q_PBR.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_SIDE_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD2_SIDE_PBR.png"
+    ],
+    "modifications": [
+      "Authored from scratch by deterministic Blender scripts at 1 unit = 1 metre.",
+      "Generic unbranded 34-inch-class curved monitor; no manufacturer mesh, logo or texture embedded.",
+      "Restricted user photographs and quarantined assets are not read, imported or referenced by the generator.",
+      "Approximate observable proportions only; measurements and SKU remain DEMO / NO VERIFICADO.",
+      "Iteration 03 corrects the screen to an 811.4 x 360.7 mm 21:9-class envelope with a 797.22 x 333.72 mm active area and 1800 mm radius.",
+      "The screen centre is 270 mm above the desk-contact pivot; rear mount, stem, vents and base were re-authored to that vertical contract.",
+      "The rear shell, low-profile mount boss and compact three-foot stand remain generic and unbranded.",
+      "The asset is consolidated into four semantic PBR materials for instancing review.",
+      "The root contract stays desk-contact centre with +Z glTF front; no layout or authored placement transform is modified.",
+      "The independently reviewed offline LOD0 class gate passed at 4.44/5; the LOD2 Blender evidence is acceptable only at room distance.",
+      "A SHA-256-identical copy was first exposed as an exact-query experimental A/B candidate; the procedural monitor remains the load-failure and explicit ?monitorAsset=procedural fallback.",
+      "The real full-floor WebGL A/B measured 62 calls and 248784 triangles for monitor03 versus 61 calls and 251904 triangles for the fallback, with zero console errors or warnings.",
+      "Independent full-floor critique passed at 4.57/5, confirming all visible rows face their users and approving LOD2 as the default only at room distance.",
+      "The approved default re-check with plant LOD3 measured 95 calls and 246215 visible triangles at balanced quality, with zero console errors or warnings.",
+      "Close-up, exact SKU and production deployment remain outside this approval."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Independent WebGL full-floor visual gate plus repository-owner rebuild authorization",
+    "approvedAt": "2026-08-09T09:02:18Z"
+  },
+  "technical": {
+    "sha256": "8ea7fa9481ac782bef8e9fd5d66fab5120d9cc101ec95df6fc6c7fa67a3db045",
+    "triangles": 256,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

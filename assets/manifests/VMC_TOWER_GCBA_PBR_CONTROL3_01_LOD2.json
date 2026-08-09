@@ -1,0 +1,49 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_TOWER_GCBA_PBR_CONTROL3_01_LOD2",
+  "source": {
+    "author": "DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura · Gobierno de la Ciudad Autónoma de Buenos Aires; Control 3 topology adaptation by VMC Spatial",
+    "url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "acquiredAt": "2026-08-09T02:30:49.487Z",
+    "files": [
+      "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+      "references/public/gcba/README.md",
+      "blender/scripts/build_tower_gcba_silhouette.py",
+      "blender/scripts/build_tower_gcba_pbr.py",
+      "blender/scripts/build_tower_gcba_pbr_control3.py",
+      "blender/scripts/build_tower_gcba_pbr_control3_asset.py",
+      "tools/optimize-tower-gcba-pbr-control3.mjs",
+      "blender/source/VMC_TOWER_GCBA_PBR_CONTROL3_01.blend",
+      "blender/exports/VMC_TOWER_GCBA_PBR_CONTROL3_01_validation.json",
+      "blender/exports/VMC_TOWER_GCBA_PBR_CONTROL3_01_LOD2.working.glb"
+    ],
+    "modifications": [
+      "Preserved every reviewed GCBA footprint vertex and the official maxima 142.6 m / 159.5 m from source extract SHA-256 4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a.",
+      "Froze the Control 3 closed-mass topology: continuous city/river returns, an internal central bridge, compact DEMO crowns and a garden opening restricted to the selected real city-facing source edges. No Boolean modifier is required.",
+      "Derived LOD2 from the same mass as LOD0; only secondary facade-grid sampling and vegetation proxy density change by LOD.",
+      "Contains zero sign, lettering, YPF logo, official identity asset, photograph, private reference, texture, CAD/BIM, copied public-reference asset or surrounding building.",
+      "The topology gate passed only for a local A/B. Material, crown and overall realism remain FAIL; distribution, public copy, AssetRegistry registration, default runtime and production integration are blocked. A DEV-only adapter may load this working GLB for local visual review.",
+      "The next stage is shader, texture and environment work in WebGL against this frozen mass, not another topology change.",
+      "Source Blend SHA-256 476cd66a5885df0c36ed05538066dc142ac7ceb784069d5ce6e25899bea6af67."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC-BY-2.5-AR",
+    "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "attribution": "Geometría base de huella y altura derivada de “Tejido Urbano”, DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura, Gobierno de la Ciudad Autónoma de Buenos Aires, CC BY 2.5 AR. Recortada, reproyectada y adaptada por VMC Spatial. Sin respaldo ni aprobación de GCBA, YPF, CRIBA, Pelli Clarke & Partners ni titulares de las referencias públicas."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "22495ced7d6e0d33983b15e78f11b62917390f63f7d888d7cc994fafdd11b0e2",
+    "triangles": 4392,
+    "drawCalls": 15,
+    "maxTextureEdgePx": 0
+  }
+}

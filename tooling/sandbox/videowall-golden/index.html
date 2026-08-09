@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
+    <title>VMC Videowall · Golden WebGL Offline</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #071019;
+        color: #e8f3fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 1180px;
+        min-height: 760px;
+        background:
+          radial-gradient(circle at 70% -10%, rgba(27, 129, 166, 0.18), transparent 38%),
+          linear-gradient(180deg, #08131d 0%, #050b11 100%);
+      }
+
+      header {
+        height: 92px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        border-bottom: 1px solid rgba(116, 205, 239, 0.18);
+      }
+
+      header h1 {
+        margin: 0 0 5px;
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: 0.03em;
+      }
+
+      header p,
+      .status {
+        margin: 0;
+        color: #91a9b9;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .status {
+        color: #7fe1c6;
+        border: 1px solid rgba(55, 209, 167, 0.35);
+        border-radius: 999px;
+        padding: 8px 13px;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      section {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgba(126, 184, 211, 0.2);
+        border-radius: 12px;
+        background: rgba(7, 17, 26, 0.92);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+      }
+
+      .section-head {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 15px;
+        border-bottom: 1px solid rgba(126, 184, 211, 0.16);
+      }
+
+      .section-head h2 {
+        margin: 0 0 4px;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: #829aaa;
+        font-size: 11px;
+      }
+
+      .badge {
+        flex: 0 0 auto;
+        border-radius: 6px;
+        padding: 5px 8px;
+        background: rgba(36, 127, 163, 0.16);
+        color: #89dffc;
+        font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 480px;
+        background: #050a0e;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1px;
+        margin: 0;
+        background: rgba(113, 171, 198, 0.12);
+        border-top: 1px solid rgba(126, 184, 211, 0.16);
+      }
+
+      dl > div {
+        min-width: 0;
+        padding: 10px 9px;
+        background: #08131c;
+      }
+
+      dt {
+        margin-bottom: 4px;
+        color: #7891a2;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      dd {
+        margin: 0;
+        overflow: hidden;
+        color: #dcebf4;
+        font: 600 12px/1.25 ui-monospace, SFMono-Regular, Menlo, monospace;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 24px 18px;
+        color: #6f8797;
+        font-size: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>VMC Videowall · Golden WebGL A/B</h1>
+        <p>Sandbox offline · Chromium · DPR 1 · 4×2 · casing seam 4 mm</p>
+      </div>
+      <div class="status" id="global-status">Cargando escenas…</div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>A · Placeholder procedural</h2>
+            <p>Control de costo; una señal genérica repetida</p>
+          </div>
+          <div class="badge">BASELINE</div>
+        </div>
+        <canvas id="placeholder-canvas" aria-label="Placeholder procedural 4 por 2"></canvas>
+        <dl id="placeholder-metrics"></dl>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>B · Golden LOD1 atlas</h2>
+            <p>8 tiles únicos · material dieléctrico · batches agrupados</p>
+          </div>
+          <div class="badge">OFFLINE GOLDEN</div>
+        </div>
+        <canvas id="golden-canvas" aria-label="Golden atlas 4 por 2"></canvas>
+        <dl id="golden-metrics"></dl>
+      </section>
+    </main>
+
+    <footer>
+      <span>No runtime / no public / no AssetRegistry / no integración de sala</span>
+      <span id="renderer-note">Medición geométrica local; frame time no representativo en SwiftShader.</span>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

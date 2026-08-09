@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-La escena de esta etapa usa geometría, materiales y texturas procedurales generados en código. **No se usaron fotos internas, planos internos, modelos 3D descargados ni texturas fotográficas externas para derivar la geometría actual.** El exterior de Fase 2 tampoco incorpora assets externos: sus fuentes públicas están registradas como referencia únicamente en [`docs/PHASE_2_EXTERIOR.md`](./docs/PHASE_2_EXTERIOR.md). Por lo tanto, la forma, fachada, entorno, distribución y mobiliario visibles son **DEMO / NO VERIFICADOS**.
+La escena combina geometría procedural con GLB/texturas originales aprobados y manifestados, más una planta CC0 derivada con licencia registrada. Ninguna foto, plano ni textura derivada de las referencias interiores restringidas se incorpora al runtime. Referencias restringidas orientaron decisiones visuales provisionales, pero no aportan una medición validada ni permiso de publicación. El exterior tampoco incorpora fotografías externas: sus fuentes públicas son sólo referencia. Por lo tanto, forma, fachada, entorno, distribución y mobiliario visibles son **DEMO / NO VERIFICADOS**.
 
 Las capturas generadas por pruebas o revisión visual no son assets de runtime ni evidencia de fidelidad. La descarga PNG de la aplicación incrusta visualmente la marca `DEMO · NO VERIFICADO`; esa marca no se debe retirar mientras la escena conserve esta clasificación.
 
@@ -18,7 +18,7 @@ Rige la regla **REFERENCE ONLY / NO ASSET COPIED**:
 
 La matriz de fuentes, fechas de acceso, restricciones e incertidumbres está en [`docs/PHASE_2_EXTERIOR.md`](./docs/PHASE_2_EXTERIOR.md). Como no entró ningún archivo externo al bundle, Fase 2 no agrega entradas al manifiesto de assets.
 
-La corrección de Fase 3 construye el texto `YPF` en runtime mediante trazos volumétricos simples e instanciados. No es un archivo, vector, tipografía corporativa ni asset oficial copiado, por lo que no agrega una entrada de manifiesto. Esta decisión técnica **no resuelve los derechos de marca**: el lettering permanece `demo-unverified`, no implica respaldo y requiere revisión de marca/licencia antes de cualquier uso que pretenda ser oficial. Si esa revisión no lo autoriza, debe sustituirse por un placeholder genérico.
+La corrección de Fase 3 construye el texto `YPF` en runtime mediante trazos volumétricos simples e instanciados. No es un archivo, vector, tipografía corporativa ni asset oficial copiado, por lo que no agrega una entrada de manifiesto. Esta decisión técnica **no resuelve los derechos de marca**: el lettering permanece `demo-unverified`, no implica respaldo, no puede presentarse como logo oficial ni acompañar un deploy productivo sin autorización. Si esa revisión no lo autoriza, debe sustituirse por un placeholder genérico.
 
 ## Principio de admisión
 
@@ -80,14 +80,14 @@ Las fotografías internas clasificadas como `EVIDENCIA RESTRINGIDA` pueden usars
 - **permite** codificar los valores derivados como constantes numéricas en el código fuente (por ejemplo, `roughness: 0.95`, `color: '#8a8580'`);
 - **prohíbe** cargar, importar, convertir o incrustar las fotos como texturas, mapas o assets en el pipeline de build;
 - **prohíbe** enviar las fotos a servicios externos, modelos de IA o herramientas de conversión;
-- **prohíbe** publicar las fotos en el repositorio público, bundle o deploy (su presencia actual en la raíz es una anomalía pendiente de limpieza);
+- **prohíbe** publicar las fotos en el repositorio público, bundle o deploy; las copias de trabajo están bajo `references/private/`, ignoradas y fuera del bundle;
 - **requiere** documentar en el código fuente que los valores provienen de "referencia visual offline, evidencia restringida no incorporada".
 
-Los parámetros derivados se utilizan para establecer el aspecto visual del gemelo digital.
+Los parámetros derivados se utilizan para orientar el aspecto visual del prototipo y permanecen no verificados.
 
 ## Manifiesto de procedencia
 
-Cuando se incorporen archivos en `assets/`, cada uno debe tener una entrada de manifiesto versionada. Campos mínimos:
+Todo archivo distribuido bajo `assets/` o `public/assets/` debe tener una entrada de manifiesto versionada. Campos mínimos:
 
 ```json
 {
@@ -122,7 +122,7 @@ Valores por defecto para runtime web:
 - lazy loading de assets no necesarios para la primera vista;
 - ninguna textura, mesh o material queda vivo después de que su dueño se desmonta.
 
-Los presupuestos globales objetivo son menos de 200 draw calls y menos de 250.000 triángulos visibles en la escena base. El ingreso de cada asset debe acompañarse con medición antes/después, no solo tamaño en disco.
+Los presupuestos globales objetivo son menos de 200 draw calls y menos de 250.000 triángulos visibles en la escena base. El ingreso de cada asset debe acompañarse con medición antes/después, no solo tamaño en disco. El corte reproducible vigente está en [`docs/PERFORMANCE_BASELINE.md`](./docs/PERFORMANCE_BASELINE.md).
 
 El exterior procedural reduce detalle de fachada y densidad de contexto mediante LOD, y agrupa elementos repetidos con instancing. Para medir el runtime se puede habilitar `?diagnostics=1` y leer `window.__VMC_SCENE_METRICS__`. Estos datos deben registrarse con dispositivo, navegador, viewport, etapa y calidad; no se debe inferir cumplimiento a partir de una sola captura o de la existencia del diagnóstico.
 

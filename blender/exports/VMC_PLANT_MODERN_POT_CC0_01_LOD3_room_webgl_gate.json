@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_PLANT_MODERN_POT_CC0_01_LOD3_ROOM_CANDIDATE",
+  "status": "TECHNICAL_PASS_PENDING_INDEPENDENT_VISUAL_REVIEW",
+  "viewport": [
+    1440,
+    900
+  ],
+  "dpr": 1,
+  "instances": 2,
+  "goldenHarness": "tools/plant-room-lod-golden.html",
+  "lod2": {
+    "assetTriangles": 8926,
+    "assetCalls": 3,
+    "rendererTriangles": 8950,
+    "rendererCalls": 8,
+    "textures": 5,
+    "screenshot": "output/playwright/integrated-audit/plant-lod2-room-golden-webgl.png"
+  },
+  "lod3": {
+    "assetTriangles": 5952,
+    "assetCalls": 3,
+    "rendererTriangles": 5976,
+    "rendererCalls": 8,
+    "textures": 5,
+    "screenshot": "output/playwright/integrated-audit/plant-lod3-room-golden-webgl.png"
+  },
+  "delta": {
+    "assetTriangles": -2974,
+    "assetCalls": 0,
+    "rendererTriangles": -2974,
+    "rendererCalls": 0,
+    "textures": 0
+  },
+  "visualComparison": {
+    "fourViewEvidence": "output/playwright/integrated-audit/plant-lod2-vs-lod3-room-compare.jpg",
+    "webglDiff": "output/playwright/integrated-audit/plant-lod2-vs-lod3-webgl-diff.png",
+    "normalizedRmse": 0.00543189,
+    "note": "RMSE includes the different LOD/triangle-count status label, so it is a conservative upper bound for the asset-only difference."
+  },
+  "wholeSceneProjection": {
+    "measuredCurrentLod2Triangles": 252309,
+    "projectedLod3Triangles": 249335,
+    "targetExclusive": 250000,
+    "projectedPass": true
+  },
+  "frameRate": {
+    "acceptanceUse": false,
+    "reason": "Short sequential browser samples are affected by concurrent Blender agents; deterministic renderer deltas are the acceptance evidence for this candidate."
+  },
+  "checks": {
+    "sameDrawCalls": true,
+    "sameTextureCount": true,
+    "triangleReduction": true,
+    "projectedWholeSceneBelowTarget": true,
+    "consoleErrors": 0,
+    "publicOrRuntimeWritten": false
+  },
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "requiredNextGate": "Independent LOD2-versus-LOD3 visual review at room distance before any runtime promotion."
+}

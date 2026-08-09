@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_HIGH_BACK_DEMO_02",
+  "status": "DEMO / NO VERIFICADO",
+  "generator": {
+    "script": "blender/scripts/generate_chair_high_back_demo_02.py",
+    "version": "2.0.0",
+    "blender": "5.2.0 LTS"
+  },
+  "source": {
+    "blend": "blender/source/VMC_CHAIR_HIGH_BACK_DEMO_02.blend",
+    "sha256": "8196a32ffd3260e895d4aad1d4e73f413579d7cf193386d75c1742cde0b87359"
+  },
+  "orientation": {
+    "units": "metres",
+    "blenderFront": "-Y (user side)",
+    "gltfFront": "+Z (user side)",
+    "runtimeAnchor": "chair seat anchor; 0.49 m above caster contact plane",
+    "layoutCompatibility": "Reuse each layout.chairSeats position and rotation directly, but set the complete-chair GLB root scale to [1,1,1]. Never apply the legacy seat-box scale [0.5,0.09,0.48]. Row rotation 0 faces local +Z; opposing row rotation PI remains opposite."
+  },
+  "referenceBoundary": {
+    "restrictedEvidenceEmbedded": false,
+    "manufacturerGeometryImportedByGenerator": false,
+    "manufacturerTexturesImportedByGenerator": false,
+    "brandingOrLogos": false,
+    "caveat": "Only general visual/proportional observations informed the generic DEMO brief; the generator has no dependency on private evidence and creates independent topology."
+  },
+  "dimensionsTargetMetres": {
+    "seatAnchorHeight": 0.49,
+    "nominalOverallHeight": 1.258,
+    "approximateOverallWidth": 0.724,
+    "approximateOverallDepth": 0.724
+  },
+  "materials": [
+    "MAT_CHAIR_FRAME_BLACK_POLYMER",
+    "MAT_CHAIR_SUSPENSION_MESH",
+    "MAT_CHAIR_DARK_METAL",
+    "MAT_CHAIR_CASTER_RUBBER"
+  ],
+  "previews": {
+    "lod0_pbr_front": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_FRONT.png",
+      "sha256": "5d6cffc62cbc9bb0dfc1a520656737b48a9dbdde0ffb5417d32afccce4b2c232",
+      "bytes": 354730
+    },
+    "lod0_pbr_rear": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_REAR.png",
+      "sha256": "762cba85333edf304b6d44a6faeccc152e02cc972b2c48c28e7a7ba83276e64d",
+      "bytes": 360860
+    },
+    "lod0_pbr_side": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_SIDE.png",
+      "sha256": "b107e3eff25889519798355a60cfbffa2f1faf64ac199ea8afc192d360b6f4a4",
+      "bytes": 359467
+    },
+    "lod0_pbr_three_quarter": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_THREE_QUARTER.png",
+      "sha256": "882016becbafd6243dcb4e4e72fff39e70147bb84692975b6623e9c766b692d5",
+      "bytes": 362019
+    },
+    "lod0_clay_front": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_FRONT.png",
+      "sha256": "55c13965e010007e6b370dfc1c8cf53400f58d284b528ad0c7b6214578e5a4fa",
+      "bytes": 353586
+    },
+    "lod0_clay_rear": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_REAR.png",
+      "sha256": "9f064585ca87e7202488c47bbf0c15c5a5257effea7e276db9e54b52d7fe836e",
+      "bytes": 359143
+    },
+    "lod0_clay_side": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_SIDE.png",
+      "sha256": "ec8cff2fb12a76c762b3d12f0e3483b7074f0113308e34684d88871d2bc13bfe",
+      "bytes": 358555
+    },
+    "lod0_clay_three_quarter": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_THREE_QUARTER.png",
+      "sha256": "8155eb9e6d5e7cddd0eb0b902d51a60f3c7c1508b1876457cf9b30b161b261c7",
+      "bytes": 358128
+    },
+    "lod1_pbr_front": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_FRONT.png",
+      "sha256": "09a8dada0b6c4a20cd654b4cf6185119af92e6d9450e28b60cc1d836d5ef2f62",
+      "bytes": 352031
+    },
+    "lod1_pbr_rear": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_REAR.png",
+      "sha256": "d25ed4d6f90194ac33956791e0fad1a05f3d6a629a14dfeed180e105c2f8ff51",
+      "bytes": 358672
+    },
+    "lod1_pbr_side": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_SIDE.png",
+      "sha256": "f7d38d040dc2f7d647d416824472c0ec3ff286b8293776cfb93e47e52f06a207",
+      "bytes": 357970
+    },
+    "lod1_pbr_three_quarter": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_THREE_QUARTER.png",
+      "sha256": "2b4303af44cd531db1c6f90778906c172a16b18d056e7f97b302f0a4399217c8",
+      "bytes": 360525
+    },
+    "lod1_clay_front": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_FRONT.png",
+      "sha256": "c1d5fe77a6e9da5442006c4370c73f3913fa68ba5943550007fa2bc5d926a7fc",
+      "bytes": 351912
+    },
+    "lod1_clay_rear": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_REAR.png",
+      "sha256": "007eb6592ba3710ee5168bc77351b4780ee6e57774f0c56279e5a69da0b4d0c1",
+      "bytes": 355483
+    },
+    "lod1_clay_side": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_SIDE.png",
+      "sha256": "cb808a5baf5548d36bf21894be050955b27817702ce3cdaca7c197a022d4a098",
+      "bytes": 357352
+    },
+    "lod1_clay_three_quarter": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_THREE_QUARTER.png",
+      "sha256": "3d75c846dd0cda8c2cd06b1ce0737a6fb469abe261fccd984d44653d0bfda1e1",
+      "bytes": 356993
+    },
+    "lod2_pbr_front": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_FRONT.png",
+      "sha256": "8604336d97029e82a5aeeb0b2c17f39ca89b5762fec3fb95ba79eb55ae36e455",
+      "bytes": 350591
+    },
+    "lod2_pbr_rear": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_REAR.png",
+      "sha256": "b8ec7005ffdc1e4a85f776a419cbdcd084a0861f8483437b337d45fcd4bbc6f4",
+      "bytes": 353861
+    },
+    "lod2_pbr_side": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_SIDE.png",
+      "sha256": "cbf55342eb829280bf364a0757a77ac503b2192bf1793dbba3f292753b2737b6",
+      "bytes": 357030
+    },
+    "lod2_pbr_three_quarter": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_THREE_QUARTER.png",
+      "sha256": "58c4f7190ebb42e326db74133a686085deee135d71e987c6403a6d92699a41a4",
+      "bytes": 357830
+    },
+    "lod2_clay_front": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_FRONT.png",
+      "sha256": "e5924057b583f056b9a14d16ce27ee090904ae25144cadb686265ad68883069a",
+      "bytes": 351110
+    },
+    "lod2_clay_rear": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_REAR.png",
+      "sha256": "a510379aca09c593fd2c28dd0a02d5cadbfb48af31d69807cf56775955a75a8a",
+      "bytes": 354377
+    },
+    "lod2_clay_side": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_SIDE.png",
+      "sha256": "4a4c3461285bb2567ef454c4ecb171259ce46a235e3e9e1984a2a431f36122dc",
+      "bytes": 357239
+    },
+    "lod2_clay_three_quarter": {
+      "file": "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_THREE_QUARTER.png",
+      "sha256": "9ac0895930b3faaaa516d3ed1b76be84c41272e0b4c57bd486f91be06bcbe6e4",
+      "bytes": 355951
+    }
+  },
+  "assets": {
+    "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0": {
+      "lod": 0,
+      "budgetTrianglesInclusive": 6000,
+      "source": {
+        "triangles": 2972,
+        "vertices": 1560,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_CHAIR_CASTER_RUBBER",
+          "MAT_CHAIR_DARK_METAL",
+          "MAT_CHAIR_FRAME_BLACK_POLYMER",
+          "MAT_CHAIR_SUSPENSION_MESH"
+        ],
+        "transformsApplied": true,
+        "boundsBlenderAnchorSpace": {
+          "min": [
+            -0.351105,
+            -0.364,
+            -0.49
+          ],
+          "max": [
+            0.351105,
+            0.363,
+            0.769
+          ],
+          "dimensions": [
+            0.70221,
+            0.727,
+            1.259
+          ]
+        },
+        "floorContactZ": -0.0,
+        "heightFromFloor": 1.259
+      },
+      "glb": {
+        "bytes": 53172,
+        "sha256": "b437dd21d51e02dbe88a81a0e22a5f67c3cfaf632434c22b83b730f25d56b960",
+        "triangles": 2972,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_CHAIR_CASTER_RUBBER",
+          "MAT_CHAIR_DARK_METAL",
+          "MAT_CHAIR_FRAME_BLACK_POLYMER",
+          "MAT_CHAIR_SUSPENSION_MESH"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CHAIR_CASTER_RUBBER",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CHAIR_DARK_METAL",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CHAIR_FRAME_BLACK_POLYMER",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CHAIR_SUSPENSION_MESH"
+        ],
+        "images": 1,
+        "maxTextureEdgePx": 96,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_materials_specular"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 0,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "chair-seat anchor, 0.49 m above caster contact plane",
+          "vmc_layout_transform_contract": "reuse chairSeats position and rotation; ignore legacy seat-box scale",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_branding": "none; original generic DEMO asset",
+          "vmc_revision": "golden asset comparison iteration 02",
+          "vmc_visual_gate": "FAIL_PENDING_INDEPENDENT_REVIEW",
+          "vmc_mesh_strategy": "opaque tonal weave; no alpha blending"
+        },
+        "boundsGltfAnchorSpace": {
+          "min": [
+            -0.351105,
+            -0.49,
+            -0.363
+          ],
+          "max": [
+            0.351105,
+            0.769,
+            0.364
+          ],
+          "dimensions": [
+            0.70221,
+            1.259,
+            0.727
+          ]
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial chair; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0.working.glb",
+        "manifest": "assets/manifests/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0.json"
+      },
+      "projectedAt176Instances": {
+        "triangles": 523072,
+        "instancedDrawCalls": 4,
+        "naiveDrawCallsWithoutInstancing": 704
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "exactlyFourSemanticMeshes": true,
+        "exactSemanticMaterials": true,
+        "exactSemanticMeshNames": true,
+        "meshNodeTransformsApplied": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "anchorMetadata": true,
+        "unitRootScaleMetadata": true,
+        "legacyScaleExplicitlyRejected": true,
+        "statusMetadata": true,
+        "floorContactAtZeroAfterLayoutAnchor": true,
+        "heightPlausible": true,
+        "singleGeneratedTexture": true,
+        "textureWithinBudget": true,
+        "meshoptPresent": true
+      }
+    },
+    "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1": {
+      "lod": 1,
+      "budgetTrianglesInclusive": 1800,
+      "source": {
+        "triangles": 1496,
+        "vertices": 812,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_CHAIR_CASTER_RUBBER",
+          "MAT_CHAIR_DARK_METAL",
+          "MAT_CHAIR_FRAME_BLACK_POLYMER",
+          "MAT_CHAIR_SUSPENSION_MESH"
+        ],
+        "transformsApplied": true,
+        "boundsBlenderAnchorSpace": {
+          "min": [
+            -0.349251,
+            -0.362928,
+            -0.49
+          ],
+          "max": [
+            0.349251,
+            0.363,
+            0.769
+          ],
+          "dimensions": [
+            0.698502,
+            0.725928,
+            1.259
+          ]
+        },
+        "floorContactZ": -0.0,
+        "heightFromFloor": 1.259
+      },
+      "glb": {
+        "bytes": 34500,
+        "sha256": "7647df2f8b326ec22f3c8722ae2c5a69c26223e84fbcf2996755a7dfb2a18be7",
+        "triangles": 1496,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_CHAIR_CASTER_RUBBER",
+          "MAT_CHAIR_DARK_METAL",
+          "MAT_CHAIR_FRAME_BLACK_POLYMER",
+          "MAT_CHAIR_SUSPENSION_MESH"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CHAIR_CASTER_RUBBER",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CHAIR_DARK_METAL",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CHAIR_FRAME_BLACK_POLYMER",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CHAIR_SUSPENSION_MESH"
+        ],
+        "images": 1,
+        "maxTextureEdgePx": 96,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_materials_specular"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 1,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "chair-seat anchor, 0.49 m above caster contact plane",
+          "vmc_layout_transform_contract": "reuse chairSeats position and rotation; ignore legacy seat-box scale",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_branding": "none; original generic DEMO asset",
+          "vmc_revision": "golden asset comparison iteration 02",
+          "vmc_visual_gate": "FAIL_PENDING_INDEPENDENT_REVIEW",
+          "vmc_mesh_strategy": "opaque tonal weave; no alpha blending"
+        },
+        "boundsGltfAnchorSpace": {
+          "min": [
+            -0.349251,
+            -0.49,
+            -0.363
+          ],
+          "max": [
+            0.349251,
+            0.769,
+            0.362928
+          ],
+          "dimensions": [
+            0.698502,
+            1.259,
+            0.725928
+          ]
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial chair; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1.working.glb",
+        "manifest": "assets/manifests/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1.json"
+      },
+      "projectedAt176Instances": {
+        "triangles": 263296,
+        "instancedDrawCalls": 4,
+        "naiveDrawCallsWithoutInstancing": 704
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "exactlyFourSemanticMeshes": true,
+        "exactSemanticMaterials": true,
+        "exactSemanticMeshNames": true,
+        "meshNodeTransformsApplied": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "anchorMetadata": true,
+        "unitRootScaleMetadata": true,
+        "legacyScaleExplicitlyRejected": true,
+        "statusMetadata": true,
+        "floorContactAtZeroAfterLayoutAnchor": true,
+        "heightPlausible": true,
+        "singleGeneratedTexture": true,
+        "textureWithinBudget": true,
+        "meshoptPresent": true
+      }
+    },
+    "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2": {
+      "lod": 2,
+      "budgetTrianglesInclusive": 700,
+      "source": {
+        "triangles": 684,
+        "vertices": 392,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_CHAIR_CASTER_RUBBER",
+          "MAT_CHAIR_DARK_METAL",
+          "MAT_CHAIR_FRAME_BLACK_POLYMER",
+          "MAT_CHAIR_SUSPENSION_MESH"
+        ],
+        "transformsApplied": true,
+        "boundsBlenderAnchorSpace": {
+          "min": [
+            -0.348041,
+            -0.364,
+            -0.490034
+          ],
+          "max": [
+            0.348041,
+            0.361727,
+            0.769
+          ],
+          "dimensions": [
+            0.696081,
+            0.725727,
+            1.259035
+          ]
+        },
+        "floorContactZ": -3.4e-05,
+        "heightFromFloor": 1.259035
+      },
+      "glb": {
+        "bytes": 23516,
+        "sha256": "0ff2a3ecb3bd44e49e82d8dac81aaee65cb43ccbee4cabc93a071add580a7322",
+        "triangles": 684,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_CHAIR_CASTER_RUBBER",
+          "MAT_CHAIR_DARK_METAL",
+          "MAT_CHAIR_FRAME_BLACK_POLYMER",
+          "MAT_CHAIR_SUSPENSION_MESH"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CHAIR_CASTER_RUBBER",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CHAIR_DARK_METAL",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CHAIR_FRAME_BLACK_POLYMER",
+          "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CHAIR_SUSPENSION_MESH"
+        ],
+        "images": 1,
+        "maxTextureEdgePx": 96,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_materials_specular"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 2,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "chair-seat anchor, 0.49 m above caster contact plane",
+          "vmc_layout_transform_contract": "reuse chairSeats position and rotation; ignore legacy seat-box scale",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_branding": "none; original generic DEMO asset",
+          "vmc_revision": "golden asset comparison iteration 02",
+          "vmc_visual_gate": "FAIL_PENDING_INDEPENDENT_REVIEW",
+          "vmc_mesh_strategy": "opaque tonal weave; no alpha blending"
+        },
+        "boundsGltfAnchorSpace": {
+          "min": [
+            -0.348041,
+            -0.490034,
+            -0.361727
+          ],
+          "max": [
+            0.348041,
+            0.769,
+            0.364
+          ],
+          "dimensions": [
+            0.696081,
+            1.259035,
+            0.725727
+          ]
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial chair; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2.working.glb",
+        "manifest": "assets/manifests/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2.json"
+      },
+      "projectedAt176Instances": {
+        "triangles": 120384,
+        "instancedDrawCalls": 4,
+        "naiveDrawCallsWithoutInstancing": 704
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "exactlyFourSemanticMeshes": true,
+        "exactSemanticMaterials": true,
+        "exactSemanticMeshNames": true,
+        "meshNodeTransformsApplied": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "anchorMetadata": true,
+        "unitRootScaleMetadata": true,
+        "legacyScaleExplicitlyRejected": true,
+        "statusMetadata": true,
+        "floorContactAtZeroAfterLayoutAnchor": true,
+        "heightPlausible": true,
+        "singleGeneratedTexture": true,
+        "textureWithinBudget": true,
+        "meshoptPresent": true
+      }
+    }
+  },
+  "manifests": [
+    "assets/manifests/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0.json",
+    "assets/manifests/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1.json",
+    "assets/manifests/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2.json"
+  ],
+  "packageChecks": {
+    "allAssetChecksPass": true,
+    "lodTrianglesStrictlyDecrease": true,
+    "lod0Within6000": true,
+    "lod1Within1800": true,
+    "lod2Within700": true,
+    "completeReviewPreviewsForEveryLod": true,
+    "distributionRemainsOffline": true,
+    "allPackageChecksPass": true,
+    "topologyClosedManifold": true
+  },
+  "integrationStatus": "OFFLINE ONLY: no runtime, public, AssetRegistry or layout integration performed.",
+  "previewAudit": {
+    "expectedFiles": 24,
+    "reportedFiles": 24,
+    "allFilesExist": true,
+    "allHashesMatch": true,
+    "passed": true
+  },
+  "visual_gate": {
+    "status": "FAIL_PENDING_INDEPENDENT_REVIEW",
+    "scope": "golden asset comparison iteration 02",
+    "technicalValidationPassed": true,
+    "requiredReview": [
+      "independent silhouette comparison against the approved observation brief",
+      "WebGL shimmer/moire check at representative chair distances",
+      "runtime integration decision after review; no automatic promotion"
+    ]
+  },
+  "comparison": {
+    "baselinePackage": "VMC_CHAIR_HIGH_BACK_DEMO_01",
+    "runtimeLayoutOrTransformsModified": false,
+    "publicCopyCreated": false,
+    "chairInstanceTransformCountTouched": 0
+  },
+  "topologyAudit": {
+    "method": "Blender bmesh closed-manifold and degeneracy inspection",
+    "assets": {
+      "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0": {
+        "meshObjects": 4,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      },
+      "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1": {
+        "meshObjects": 4,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      },
+      "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2": {
+        "meshObjects": 4,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      }
+    },
+    "passed": true
+  }
+}

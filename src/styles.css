@@ -134,10 +134,9 @@ input[type='number'] {
 }
 
 .app--immersive {
+  grid-template-rows: minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    'top'
-    'stage';
+  grid-template-areas: 'stage';
 }
 
 .app--panels {
@@ -327,6 +326,103 @@ input[type='number'] {
   text-align: left;
 }
 
+.scene-visibility-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: max-content;
+}
+
+.scene-visibility-controls > button,
+.scene-layer-menu > summary {
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text-muted);
+  background: rgba(9, 23, 38, 0.88);
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.scene-visibility-controls > button[aria-pressed='true'] {
+  border-color: rgba(76, 226, 209, 0.72);
+  color: #f4ffff;
+  background: linear-gradient(135deg, rgba(30, 92, 112, 0.92), rgba(25, 82, 148, 0.9));
+}
+
+.scene-layer-menu {
+  position: relative;
+}
+
+.scene-layer-menu > summary {
+  display: grid;
+  place-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+.scene-layer-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.scene-layer-menu[open] > summary {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.scene-layer-menu fieldset {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 90;
+  display: grid;
+  gap: 3px;
+  width: 214px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--text);
+  background: rgba(7, 18, 30, 0.98);
+  box-shadow: var(--shadow);
+}
+
+.scene-layer-menu legend {
+  padding: 0 4px;
+  color: var(--text-faint);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.scene-layer-menu label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.scene-layer-menu label:hover {
+  color: var(--text);
+  background: rgba(24, 50, 72, 0.72);
+}
+
+.scene-layer-menu input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
 .side {
   min-width: 0;
   overflow: auto;
@@ -362,6 +458,193 @@ input[type='number'] {
   min-height: 0;
   overflow: hidden;
   background: radial-gradient(circle at 58% 30%, rgba(30, 75, 105, 0.3), transparent 45%), #06101a;
+}
+
+.presentation-shell {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(24px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right))
+    max(22px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.presentation-header {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+  align-items: center;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.presentation-brand,
+.presentation-route,
+.presentation-actions {
+  pointer-events: auto;
+}
+
+.presentation-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.presentation-brand__mark {
+  width: 7px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7cf3e3, #278bb2);
+  box-shadow: 0 0 22px rgba(49, 215, 197, 0.35);
+}
+
+.presentation-brand > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.presentation-brand strong {
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+.presentation-brand small {
+  color: rgba(224, 236, 242, 0.66);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.presentation-route {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(225, 239, 245, 0.16);
+  border-radius: 999px;
+  background: rgba(4, 12, 19, 0.7);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px) saturate(112%);
+}
+
+.presentation-route button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(226, 237, 242, 0.62);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.presentation-route button span {
+  color: rgba(124, 243, 227, 0.64);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.presentation-route button.active {
+  color: #f5fbfd;
+  background: rgba(23, 48, 62, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(124, 243, 227, 0.14);
+}
+
+.presentation-route button:disabled {
+  cursor: wait;
+}
+
+.presentation-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.presentation-actions > button {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-color: rgba(225, 239, 245, 0.16);
+  color: rgba(238, 247, 250, 0.76);
+  background: rgba(4, 12, 19, 0.66);
+  font-size: 9px;
+}
+
+.presentation-actions .quality-control {
+  display: block;
+}
+
+.presentation-actions .quality-control > span,
+.presentation-actions .quality-control > small {
+  display: none;
+}
+
+.presentation-actions .quality-control select {
+  min-width: 104px;
+  min-height: 32px;
+  border-color: rgba(225, 239, 245, 0.16);
+  background: rgba(4, 12, 19, 0.76);
+  font-size: 9px;
+}
+
+.presentation-actions .presentation-actions__editor {
+  border-color: rgba(124, 243, 227, 0.34);
+  color: #dffcf8;
+}
+
+.presentation-context {
+  display: grid;
+  grid-template-columns: minmax(180px, auto) minmax(220px, 1fr) auto;
+  align-items: end;
+  gap: 28px;
+  color: rgba(235, 244, 248, 0.86);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+}
+
+.presentation-context > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.presentation-context__eyebrow {
+  color: #86ebdf;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.presentation-context strong {
+  font-size: clamp(15px, 1.6vw, 21px);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.presentation-context p {
+  max-width: 520px;
+  margin: 0;
+  color: rgba(224, 236, 242, 0.68);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.presentation-context__meta {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  color: rgba(224, 236, 242, 0.54);
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
 .scene-canvas {
@@ -517,6 +800,13 @@ input[type='number'] {
   pointer-events: none;
 }
 
+/* Presentation already owns the bottom edge. Keep the mandatory DEMO badge
+   above its stage title instead of painting both labels on the same baseline. */
+.app--immersive .scene-disclaimer {
+  left: max(28px, env(safe-area-inset-left));
+  bottom: max(64px, calc(env(safe-area-inset-bottom) + 64px));
+}
+
 .scene-disclaimer span {
   padding: 3px 7px;
   border: 1px solid rgba(49, 215, 197, 0.38);
@@ -525,6 +815,105 @@ input[type='number'] {
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.1em;
+}
+
+.hotspot-anchor {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  pointer-events: auto;
+}
+
+.hotspot-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 1px solid rgba(206, 255, 249, 0.88);
+  border-radius: 50%;
+  background: rgba(5, 23, 31, 0.82);
+  box-shadow:
+    0 0 0 7px rgba(49, 215, 197, 0.1),
+    0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+.hotspot-marker::before {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(82, 229, 213, 0.42);
+  border-radius: 50%;
+  content: '';
+  animation: hotspot-pulse 2.2s ease-out infinite;
+}
+
+.hotspot-marker > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a6fff3;
+  box-shadow: 0 0 12px rgba(126, 255, 238, 0.86);
+}
+
+.hotspot-marker:hover,
+.hotspot-marker[aria-expanded='true'] {
+  border-color: #efffff;
+  background: #176b72;
+  transform: translateY(-1px);
+}
+
+.hotspot-callout {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  width: 230px;
+  padding: 12px 13px;
+  border: 1px solid rgba(122, 230, 218, 0.34);
+  border-radius: 10px;
+  color: #edf7f8;
+  background: rgba(4, 16, 24, 0.94);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+  transform: translateX(-50%);
+  backdrop-filter: blur(10px);
+}
+
+.hotspot-callout > span {
+  color: var(--teal-soft);
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hotspot-callout h3 {
+  margin: 4px 0 5px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.hotspot-callout p {
+  margin: 0;
+  color: rgba(224, 237, 241, 0.72);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@keyframes hotspot-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.72);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
 }
 
 .cinematic-frame {
@@ -840,6 +1229,14 @@ button.wide {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.cp-close {
+  min-height: 24px;
+  padding: 3px 7px;
+  color: var(--text-faint);
+  background: transparent;
+  font-size: 8px;
 }
 
 .cp-grid {
@@ -1170,6 +1567,29 @@ button.wide {
   pointer-events: none;
 }
 
+@media (min-width: 941px) and (max-width: 1460px) {
+  .presentation-header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand actions'
+      'route route';
+    gap: 11px;
+  }
+
+  .presentation-brand {
+    grid-area: brand;
+  }
+
+  .presentation-route {
+    grid-area: route;
+    justify-self: start;
+  }
+
+  .presentation-actions {
+    grid-area: actions;
+  }
+}
+
 @media (max-width: 1240px) {
   .app--panels {
     grid-template-columns: 230px minmax(0, 1fr) 276px;
@@ -1191,13 +1611,61 @@ button.wide {
 
 @media (max-width: 940px) {
   .app,
-  .app--panels,
-  .app--immersive {
+  .app--panels {
     grid-template-rows: 62px minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'top'
       'stage';
+  }
+
+  .app--immersive {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'stage';
+  }
+
+  .presentation-shell {
+    padding: max(15px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+
+  .presentation-header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand actions'
+      'route route';
+    gap: 11px;
+  }
+
+  .presentation-brand {
+    grid-area: brand;
+  }
+
+  .presentation-route {
+    grid-area: route;
+    justify-self: center;
+  }
+
+  .presentation-actions {
+    grid-area: actions;
+  }
+
+  .presentation-actions .quality-control {
+    display: none;
+  }
+
+  .presentation-actions .scene-visibility-controls__wide-label {
+    display: none;
+  }
+
+  .presentation-context {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .presentation-context p {
+    display: none;
   }
 
   .topbar {
@@ -1258,6 +1726,31 @@ button.wide {
 }
 
 @media (max-width: 600px) {
+  .presentation-brand small,
+  .presentation-actions
+    > button:not(.presentation-actions__editor):not(.presentation-actions__roof),
+  .presentation-context__meta span:first-child {
+    display: none;
+  }
+
+  .presentation-route {
+    width: 100%;
+  }
+
+  .presentation-route button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 7px;
+  }
+
+  .presentation-context {
+    grid-template-columns: 1fr;
+  }
+
+  .presentation-context__meta {
+    justify-items: start;
+  }
+
   .brand-mark {
     width: 30px;
     height: 30px;
@@ -1305,6 +1798,11 @@ button.wide {
   .scene-disclaimer {
     max-width: 190px;
     line-height: 1.35;
+  }
+
+  .app--immersive .scene-disclaimer {
+    left: max(14px, env(safe-area-inset-left));
+    bottom: max(82px, calc(env(safe-area-inset-bottom) + 82px));
   }
 
   .editing-hud {

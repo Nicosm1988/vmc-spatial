@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "classification": "DEMO / NO VERIFICADO",
+  "stage": "OFFLINE I4 CLOSE-UP PBR + DYNAMIC-LOD WEBGL CANDIDATE",
+  "geometryIterations": {
+    "consumed": 3,
+    "maximum": 3,
+    "remaining": 0
+  },
+  "materialCalibration": {
+    "pass": 1,
+    "geometryChanged": false,
+    "triangleCountsChanged": false,
+    "intent": "charcoal-black matte polymer frame/star, restrained dark satin mechanical metal, black legible suspension"
+  },
+  "visualGate": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "independentReviewer": false,
+    "scores": null,
+    "assetApprovalGranted": false
+  },
+  "designIntent": {
+    "silhouette": "narrow continuous ergonomic seat/back inside the established full-chair envelope",
+    "crown": "real continuous transverse arch with softened shoulder transitions",
+    "rearStructure": "connected Y branches seated into the side rails and lower carrier transfer",
+    "suspension": "opaque low-contrast woven PBR with tangent normal; no binary alpha, smoked transparency, or photograph-derived texture",
+    "arms": "compact articulated/telescopic posts with narrow soft pads",
+    "base": "five tapered rounded spokes with five smooth separated twin-wheel caster stations",
+    "contact": "wheel geometry grounded at Y=0 in glTF"
+  },
+  "provenance": {
+    "sourceBlend": "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4.blend",
+    "sourceBlendSha256": "e6c95a84365a6a0716e09ac6af5cb3b3702583f4ac288b313a997bc415f8dc2a",
+    "script": "blender/scripts/build_chair_hybrid_hardsurface_01_i4.py",
+    "scriptSha256": "3d00b20f54927b060516de4ea3d5277ab801dd649f6e70fdc22106bc23285299",
+    "author": "VMC Spatial Studio",
+    "license": "LicenseRef-VMC-Project-Original",
+    "restrictedLocalEvidenceUsedForOfflineVisualCalibration": true,
+    "restrictedFileReadByBuildScript": false,
+    "restrictedEvidenceEmbedded": false,
+    "externalModelImportedOrCopied": false,
+    "manufacturerOrSkuClaim": false
+  },
+  "textures": [
+    {
+      "role": "weaveBase",
+      "file": "blender/source_assets/generated/chair_hybrid_hardsurface_01_i4/vmc_chair_i4_weave_base_256.png",
+      "sha256": "7001b9d24c4bba3e8e45bc029cc5a484604da27196367e2114460953362d2c24",
+      "bytes": 26482,
+      "sizePx": 256,
+      "colorSpace": "sRGB",
+      "originalProcedural": true
+    },
+    {
+      "role": "weaveNormal",
+      "file": "blender/source_assets/generated/chair_hybrid_hardsurface_01_i4/vmc_chair_i4_weave_normal_256.png",
+      "sha256": "f3e97b56fcdc4167501af51cb2ecd1afaf7e6f94c0a767fb6d0af9c75b4a6390",
+      "bytes": 1854,
+      "sizePx": 256,
+      "colorSpace": "Non-Color",
+      "originalProcedural": true
+    }
+  ],
+  "assets": {
+    "LOD0": {
+      "assetId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0",
+      "lod": 0,
+      "usage": "hero close-up only; maximum one simultaneous chair in the measured dynamic mix",
+      "budgetTrianglesInclusive": 15000,
+      "source": {
+        "triangles": 12368,
+        "meshObjects": 4,
+        "boundsBlenderM": {
+          "min": [
+            -0.334854,
+            -0.3505,
+            0.0
+          ],
+          "max": [
+            0.334854,
+            0.287931,
+            1.243676
+          ],
+          "size": [
+            0.669709,
+            0.638431,
+            1.243676
+          ]
+        }
+      },
+      "glb": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.working.glb",
+        "bytes": 149912,
+        "sha256": "3cd4b801d2d130b13be33e98149eae4d0da9374ec9b37b2b34e7db49abf18aba",
+        "triangles": 12368,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I4_FRAME_POLYMER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.6399999856948853,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": false
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I4_MECHANICAL_METAL",
+            "metallicFactor": 0.6200000047683716,
+            "roughnessFactor": 0.47999998927116394,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": false
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I4_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.800000011920929,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": false
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I4_SUSPENSION_TEXTILE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.7599999904632568,
+            "alphaMode": "OPAQUE",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_FRAME_POLYMER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_SUSPENSION_TEXTILE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "images": [
+          {
+            "name": "vmc_chair_i4_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i4_weave_base_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "maxTextureEdgePx": 256,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0",
+          "vmc_status": "PENDING_INDEPENDENT_REVIEW",
+          "vmc_classification": "DEMO / NO VERIFICADO",
+          "vmc_lod": 0,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_distribution_approved": false,
+          "vmc_runtime_integrated": false
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.334854,
+            0.0,
+            -0.287931
+          ],
+          "max": [
+            0.334854,
+            1.243676,
+            0.3505
+          ],
+          "size": [
+            0.669709,
+            1.243676,
+            0.638431
+          ]
+        },
+        "meshNodeTransformsApplied": false,
+        "quantizedAccessorBoundsRaw": {
+          "min": [
+            -28463,
+            -32767,
+            -27247
+          ],
+          "max": [
+            28463,
+            32767,
+            27247
+          ],
+          "size": [
+            56926,
+            65534,
+            54494
+          ]
+        },
+        "boundsMethod": "Blender evaluated world bounds mapped x,z,-y to glTF Y-up/+Z-front; cross-checked independently by the real WebGL THREE.Box3 gate"
+      },
+      "compression": {
+        "plainFile": "output/playwright/integrated-audit/chair-hybrid-i4/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.plain.glb",
+        "plainBytes": 421264,
+        "plainSha256": "d6c65543055356621b30c64014c63bdb7814cb1240a26321edc22cd60b2f716f",
+        "tangentFile": "output/playwright/integrated-audit/chair-hybrid-i4/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.tangent.glb",
+        "tangentBytes": 488588,
+        "tangentSha256": "a855ff91d572b4149c309006e593d636f8b640c43165609c86d293cf3fcb66c6",
+        "workingFile": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.working.glb",
+        "workingBytes": 149912,
+        "workingSha256": "3cd4b801d2d130b13be33e98149eae4d0da9374ec9b37b2b34e7db49abf18aba",
+        "savedBytesVsTangent": 338676,
+        "meshoptToTangentRatio": 0.30683,
+        "ktx2Decision": "NOT_JUSTIFIED: two original 256 px PNGs; preserve universal PNG fallback until a measured runtime benchmark supports KTX2"
+      },
+      "gltfValidate": {
+        "command": "npx gltf-transform validate blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.working.glb",
+        "exitCode": 0,
+        "passed": true,
+        "output": "ERROR\n ────────────────────────────────────────────\ninfo: No errors found.\n\n\n\n WARNING\n ────────────────────────────────────────────\ninfo: No warnings found.\n\n\n\n INFO\n ────────────────────────────────────────────\n\u001b[90m┌───────────────────────\u001b[39m\u001b[90m┬──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┬──────────\u001b[39m\u001b[90m┬──────────────────────────────────────────────┐\u001b[39m\n\u001b[90m│\u001b[39m\u001b[31m code                  \u001b[39m\u001b[90m│\u001b[39m\u001b[31m message                                                                                          \u001b[39m\u001b[90m│\u001b[39m\u001b[31m severity \u001b[39m\u001b[90m│\u001b[39m\u001b[31m pointer                                      \u001b[39m\u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNSUPPORTED_EXTENSION \u001b[90m│\u001b[39m Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'. \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /extensionsUsed/0                            \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_MESH_TANGENT   \u001b[90m│\u001b[39m Tangents are not used because the material has no normal texture.                                \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/0/primitives/0/attributes/TANGENT    \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/0/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_MESH_TANGENT   \u001b[90m│\u001b[39m Tangents are not used because the material has no normal texture.                                \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/1/primitives/0/attributes/TANGENT    \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/1/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_MESH_TANGENT   \u001b[90m│\u001b[39m Tangents are not used because the material has no normal texture.                                \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/2/primitives/0/attributes/TANGENT    \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/2/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "manifest": "assets/manifests/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.json"
+    },
+    "LOD1": {
+      "assetId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1",
+      "lod": 1,
+      "usage": "near subset only; maximum three simultaneous chairs in the measured dynamic mix",
+      "budgetTrianglesInclusive": 5000,
+      "source": {
+        "triangles": 3920,
+        "meshObjects": 4,
+        "boundsBlenderM": {
+          "min": [
+            -0.332947,
+            -0.3505,
+            0.0
+          ],
+          "max": [
+            0.332947,
+            0.286834,
+            1.2445
+          ],
+          "size": [
+            0.665894,
+            0.637334,
+            1.2445
+          ]
+        }
+      },
+      "glb": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.working.glb",
+        "bytes": 81864,
+        "sha256": "305c3f58528ef86aafbb436c558da169558676fe0620791247eb2381f35cf132",
+        "triangles": 3920,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I4_FRAME_POLYMER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.6399999856948853,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": false
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I4_MECHANICAL_METAL",
+            "metallicFactor": 0.6200000047683716,
+            "roughnessFactor": 0.47999998927116394,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": false
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I4_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.800000011920929,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": false
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I4_SUSPENSION_TEXTILE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.7599999904632568,
+            "alphaMode": "OPAQUE",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1_FRAME_POLYMER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1_SUSPENSION_TEXTILE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "images": [
+          {
+            "name": "vmc_chair_i4_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i4_weave_base_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "maxTextureEdgePx": 256,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1",
+          "vmc_status": "PENDING_INDEPENDENT_REVIEW",
+          "vmc_classification": "DEMO / NO VERIFICADO",
+          "vmc_lod": 1,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_distribution_approved": false,
+          "vmc_runtime_integrated": false
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.332947,
+            0.0,
+            -0.286834
+          ],
+          "max": [
+            0.332947,
+            1.2445,
+            0.3505
+          ],
+          "size": [
+            0.665894,
+            1.2445,
+            0.637334
+          ]
+        },
+        "meshNodeTransformsApplied": false,
+        "quantizedAccessorBoundsRaw": {
+          "min": [
+            -28463,
+            -32767,
+            -27247
+          ],
+          "max": [
+            28463,
+            32767,
+            27247
+          ],
+          "size": [
+            56926,
+            65534,
+            54494
+          ]
+        },
+        "boundsMethod": "Blender evaluated world bounds mapped x,z,-y to glTF Y-up/+Z-front; cross-checked independently by the real WebGL THREE.Box3 gate"
+      },
+      "compression": {
+        "plainFile": "output/playwright/integrated-audit/chair-hybrid-i4/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.plain.glb",
+        "plainBytes": 171152,
+        "plainSha256": "7cc4268b6a90ad4c929a8e7c2bec23e736065db4519156cfe6a0a34c97ea35df",
+        "tangentFile": "output/playwright/integrated-audit/chair-hybrid-i4/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.tangent.glb",
+        "tangentBytes": 202588,
+        "tangentSha256": "734847bb386377fa0cd52d858873fca2352484ac0a9d5c9e0c83bf13faacfe96",
+        "workingFile": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.working.glb",
+        "workingBytes": 81864,
+        "workingSha256": "305c3f58528ef86aafbb436c558da169558676fe0620791247eb2381f35cf132",
+        "savedBytesVsTangent": 120724,
+        "meshoptToTangentRatio": 0.40409,
+        "ktx2Decision": "NOT_JUSTIFIED: two original 256 px PNGs; preserve universal PNG fallback until a measured runtime benchmark supports KTX2"
+      },
+      "gltfValidate": {
+        "command": "npx gltf-transform validate blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.working.glb",
+        "exitCode": 0,
+        "passed": true,
+        "output": "ERROR\n ────────────────────────────────────────────\ninfo: No errors found.\n\n\n\n WARNING\n ────────────────────────────────────────────\ninfo: No warnings found.\n\n\n\n INFO\n ────────────────────────────────────────────\n\u001b[90m┌───────────────────────\u001b[39m\u001b[90m┬──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┬──────────\u001b[39m\u001b[90m┬──────────────────────────────────────────────┐\u001b[39m\n\u001b[90m│\u001b[39m\u001b[31m code                  \u001b[39m\u001b[90m│\u001b[39m\u001b[31m message                                                                                          \u001b[39m\u001b[90m│\u001b[39m\u001b[31m severity \u001b[39m\u001b[90m│\u001b[39m\u001b[31m pointer                                      \u001b[39m\u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNSUPPORTED_EXTENSION \u001b[90m│\u001b[39m Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'. \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /extensionsUsed/0                            \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_MESH_TANGENT   \u001b[90m│\u001b[39m Tangents are not used because the material has no normal texture.                                \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/0/primitives/0/attributes/TANGENT    \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/0/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_MESH_TANGENT   \u001b[90m│\u001b[39m Tangents are not used because the material has no normal texture.                                \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/1/primitives/0/attributes/TANGENT    \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/1/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_MESH_TANGENT   \u001b[90m│\u001b[39m Tangents are not used because the material has no normal texture.                                \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/2/primitives/0/attributes/TANGENT    \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/2/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "manifest": "assets/manifests/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.json"
+    }
+  },
+  "previews": {
+    "lod0_front": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_FRONT.png",
+      "bytes": 1274061,
+      "sha256": "55313618434353a19d028f12c4e8a9759301dd3570a7282ed107ea732a9acbfb"
+    },
+    "lod0_side": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_SIDE.png",
+      "bytes": 1265492,
+      "sha256": "f5b2bd85c6a9cfbb4dec954716fc78bacf6ae974a88e7db7cbffcba841d77e0c"
+    },
+    "lod0_front_3q": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_FRONT_3Q.png",
+      "bytes": 1257904,
+      "sha256": "2e1001bbb769fa4bff9c5c4d138c9174801940d46d1ea5b558db362462d63f05"
+    },
+    "lod0_rear": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_REAR.png",
+      "bytes": 1381158,
+      "sha256": "67873cb63ecff8e2a753c6a1b0478fbbbccc1ced85edde10068bbb5058f87ddd"
+    },
+    "lod0_caster_macro": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_CASTER_MACRO.png",
+      "bytes": 1299828,
+      "sha256": "90b15ac48e3b2307681e29f48c8882281445d929fb446aecf3a65074a34a4cf1"
+    },
+    "lod1_front_3q": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1_PBR_FRONT_3Q.png",
+      "bytes": 1262045,
+      "sha256": "980763d22c46e0e781519e661d24516779067f1327d0834e9052637e3a406a65"
+    },
+    "lod1_rear": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1_PBR_REAR.png",
+      "bytes": 1383402,
+      "sha256": "f273e7aa08e1115eb53e539cafa1a1d08b729d0e5fd141e367991e5ca45656ba"
+    }
+  },
+  "i3RoomDistanceContinuity": {
+    "lod2File": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+    "lod2Sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+    "lod2Triangles": 894,
+    "integratedAbReport": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_integrated_ab.json",
+    "integratedAbReportSha256": "04575762cdad93c8a4ee0b068307dd9fb628a6464e78bf7b1f3224aa81291b89",
+    "rule": "I3 LOD2 remains the 172-chair room-distance layer; I4 LOD0/LOD1 are never substituted across the full field"
+  },
+  "dynamic176Projection": {
+    "counts": {
+      "I4_LOD0": 1,
+      "I4_LOD1": 3,
+      "I3_LOD2": 172
+    },
+    "baselineI3IntegratedVisibleTriangles": 222263,
+    "baselineI3IntegratedCalls": 84,
+    "estimatedVisibleTriangles": 242815,
+    "estimatedCalls": 92,
+    "triangleBudget": 250000,
+    "drawCallBudget": 200,
+    "headroomTriangles": 7185,
+    "estimateOnlyUntilSeparatelyApprovedRuntimeIntegration": true,
+    "all176AtI4Lod0Triangles": 2176768,
+    "all176AtI4Lod1Triangles": 689920
+  },
+  "boundsContract": {
+    "i3Lod0SizeGltfM": [
+      0.671364,
+      1.245937,
+      0.638356
+    ],
+    "i4Lod0SizeGltfM": [
+      0.669709,
+      1.243676,
+      0.638431
+    ],
+    "deltaM": [
+      -0.001655,
+      -0.002261,
+      7.5e-05
+    ],
+    "pivot": "floor projection of gas-column centre",
+    "front": "+Z glTF"
+  },
+  "runtime": {
+    "integrated": false,
+    "publicAssetWritten": false,
+    "assetRegistryChanged": false,
+    "defaultChanged": false,
+    "placementsChanged": false,
+    "distributionApproved": false
+  },
+  "webglGolden": {
+    "schemaVersion": 1,
+    "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4",
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "classification": "DEMO / NO VERIFICADO",
+    "distributionApproved": false,
+    "runtimeIntegrated": false,
+    "technicalGate": {
+      "passed": true,
+      "scope": "isolated real-browser WebGL identity, decoding, material, bounds, capture and dynamic-LOD checks only",
+      "checks": {
+        "webgl2": true,
+        "meshoptDecoded": true,
+        "canonicalAnchors176": true,
+        "fourSemanticBatchesPerI4Lod": true,
+        "lod0Triangles12368": true,
+        "lod1Triangles3920": true,
+        "floorContactWithin1mm": true,
+        "i3EnvelopeWithin10mm": true,
+        "suspensionOpaqueNoMaskOrBlend": true,
+        "suspensionNormalMappedWithTangents": true,
+        "allNormalMappedPrimitivesHaveTangents": true,
+        "charcoalDielectricFrame": true,
+        "restrainedDarkSatinMechanicalMetal": true,
+        "dynamicFieldProjectionWithinBudgets": true,
+        "runtimeErrorsZeroAllModes": true,
+        "consoleErrorsZeroAllModes": true,
+        "distributionAndRuntimeFlagsFalse": true
+      }
+    },
+    "visualGate": {
+      "status": "PENDING_INDEPENDENT_REVIEW",
+      "independentReviewer": false,
+      "scores": null,
+      "assetApprovalGranted": false,
+      "note": "The captures are evidence for the next reviewer, not a self-awarded visual approval."
+    },
+    "harness": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i4-golden.html",
+      "sha256": "1235f9c940e21fd68bb60bd89f125ed042f8f53700f24459ed9c499bcfa6d4cf",
+      "bytes": 22820,
+      "viewportCssPx": [
+        1440,
+        1000
+      ],
+      "urlBase": "http://127.0.0.1:4399/output/playwright/integrated-audit/chair-hybrid-i4-golden.html",
+      "consoleErrors": 0,
+      "runtimeErrors": 0,
+      "nonBlockingBrowserWarnings": "SwiftShader emitted GPU-stall/readPixels performance warnings while Playwright captured pixels; no application, loader, shader, GLB or console error was emitted."
+    },
+    "environment": {
+      "browser": "HeadlessChrome/151.0.0.0",
+      "webglVersion": 2,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0, SwiftShader Device (Subzero), SwiftShader driver)",
+      "devicePixelRatio": 1,
+      "color": "sRGB output + ACESFilmic tone mapping",
+      "privateEvidenceSentToBrowserOrExternalService": false
+    },
+    "glbIdentity": {
+      "LOD0": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.working.glb",
+        "sha256": "3cd4b801d2d130b13be33e98149eae4d0da9374ec9b37b2b34e7db49abf18aba",
+        "bytes": 149912,
+        "triangles": 12368,
+        "drawCalls": 4,
+        "semanticMeshes": 4
+      },
+      "LOD1": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.working.glb",
+        "sha256": "305c3f58528ef86aafbb436c558da169558676fe0620791247eb2381f35cf132",
+        "bytes": 81864,
+        "triangles": 3920,
+        "drawCalls": 4,
+        "semanticMeshes": 4
+      }
+    },
+    "i3Continuity": {
+      "LOD0": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.working.glb",
+        "sha256": "14c5a135880b0cd7d30900593cf6a84aac228e18e390414ca928e8921cb15669",
+        "triangles": 12716,
+        "use": "same-light/same-camera A/B only"
+      },
+      "LOD2": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+        "sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+        "triangles": 894,
+        "use": "172 room-distance instances in the isolated dynamic field"
+      }
+    },
+    "decodedBoundsLod0M": {
+      "method": "THREE.Box3.setFromObject after GLTFLoader Meshopt decoding",
+      "min": [
+        -0.3348650429479394,
+        0.0,
+        -0.28794754671358264
+      ],
+      "max": [
+        0.3348650280467782,
+        1.243675708770752,
+        0.35049542307487164
+      ],
+      "size": [
+        0.6697300709947176,
+        1.243675708770752,
+        0.6384429697884543
+      ],
+      "floorContactErrorM": 0.0,
+      "i4MinusI3EnvelopeM": [
+        -0.001633929005282364,
+        -0.002261291229248119,
+        8.696978845423864e-05
+      ],
+      "pivot": "floor projection of gas-column centre",
+      "front": "+Z glTF"
+    },
+    "materialAudit": {
+      "framePolymer": {
+        "baseColorLinear": [
+          0.012000000104308128,
+          0.017000000923871994,
+          0.023000000044703484
+        ],
+        "metalness": 0.0,
+        "roughness": 0.6399999856948853,
+        "reading": "charcoal-black matte dielectric polymer"
+      },
+      "mechanicalMetal": {
+        "baseColorLinear": [
+          0.024000000208616257,
+          0.03200000151991844,
+          0.04399999976158142
+        ],
+        "metalness": 0.6200000047683716,
+        "roughness": 0.47999998927116394,
+        "reading": "limited dark satin mechanical metal"
+      },
+      "rubber": {
+        "metalness": 0.0,
+        "roughness": 0.800000011920929
+      },
+      "suspension": {
+        "metalness": 0.0,
+        "roughness": 0.7599999904632568,
+        "alphaMode": "OPAQUE",
+        "transparent": false,
+        "alphaTest": 0.0,
+        "baseTexturePx": [
+          256,
+          256
+        ],
+        "normalTexturePx": [
+          256,
+          256
+        ],
+        "tangentAttribute": true,
+        "binaryAlphaOrSmokedTransparency": false
+      }
+    },
+    "dynamic176": {
+      "counts": {
+        "I4_LOD0": 1,
+        "I4_LOD1": 3,
+        "I3_LOD2": 172
+      },
+      "canonicalAnchors": 176,
+      "isolatedChairTrianglesRendered": 177896,
+      "isolatedChairDrawCalls": 12,
+      "isolatedHarnessRender": {
+        "calls": 14,
+        "triangles": 178210,
+        "deskInstances": 26
+      },
+      "baselineI3IntegratedVisibleTriangles": 222263,
+      "baselineI3IntegratedCalls": 84,
+      "projectedIntegratedVisibleTriangles": 242815,
+      "projectedIntegratedCalls": 92,
+      "triangleBudget": 250000,
+      "drawCallBudget": 200,
+      "triangleHeadroom": 7185,
+      "estimateOnlyUntilSeparatelyApprovedRuntimeIntegration": true
+    },
+    "captures": {
+      "closeupLod0": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-closeup-lod0.png",
+        "sha256": "49222dda83399d80819cdd82e7d5cfbc17773c0974a1446788f1cf3198b2a63e",
+        "bytes": 207301,
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "mode": "closeup",
+        "technicalPassed": true,
+        "renderCalls": 5,
+        "renderTriangles": 12370
+      },
+      "casterLod0": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-caster-lod0.png",
+        "sha256": "72cff415639487c178799059f6940785bbacf29ebdeee5825be547cdd477a383",
+        "bytes": 173405,
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "mode": "caster",
+        "technicalPassed": true,
+        "renderCalls": 5,
+        "renderTriangles": 12370
+      },
+      "backLod0": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-back-lod0.png",
+        "sha256": "250d0dcf40c55e366de98f6e2cd4343a7270627ac44f539f7a49038054ded503",
+        "bytes": 214915,
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "mode": "back",
+        "technicalPassed": true,
+        "renderCalls": 5,
+        "renderTriangles": 12370
+      },
+      "fieldDynamic": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-field-dynamic.png",
+        "sha256": "861a7c43c1d3c1029070e74ec5ffe2af5368318d98b2de4578cb33b5b104bfea",
+        "bytes": 146551,
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "mode": "field",
+        "technicalPassed": true,
+        "renderCalls": 14,
+        "renderTriangles": 178210
+      },
+      "abI3VsI4": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-ab-i3-vs-i4.png",
+        "sha256": "973277389116d2b27ddcae8b241d6315aff05fb433523bc0968f79e7edbc2969",
+        "bytes": 266914,
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "mode": "ab",
+        "technicalPassed": true,
+        "renderCalls": 9,
+        "renderTriangles": 25086
+      }
+    },
+    "limitations": [
+      "Technical browser evidence is self-generated; independent visual review remains mandatory and may reject the asset.",
+      "The 176-chair result is an isolated dynamic-LOD harness plus an integrated-cost projection, not a runtime integration or target-device approval.",
+      "KTX2 remains deferred; two 256 px PNGs keep universal fallback until a measured benchmark justifies a compatibility change.",
+      "Generic unbranded DEMO hypothesis only; no manufacturer, SKU, physical-fidelity or official-brand claim.",
+      "No runtime, public, AssetRegistry, default, placement, distribution, push or deployment file was written or approved."
+    ],
+    "gateFile": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_webgl_gate.json",
+    "gateFileSha256": "0ca2c25e1c08195e94f24c959e93d46c788c360d8f3552069230940c02df67d8"
+  },
+  "packageChecks": {
+    "geometryIterationWithinMaximum": true,
+    "exactlyFourSemanticMeshesBothLods": true,
+    "lod0Under15000Triangles": true,
+    "lod1Under5000Triangles": true,
+    "allNormalMappedPrimitivesHaveTangents": true,
+    "suspensionUsesNoAlphaMaskOrBlend": true,
+    "meshoptMeasuredAndPresent": true,
+    "gltfValidateAllPass": true,
+    "floorContactWithin1mm": true,
+    "pivotAndFacingContract": true,
+    "i3EnvelopePreservedWithin10mm": true,
+    "dynamic176ProjectionWithinTriangleBudget": true,
+    "dynamic176ProjectionWithinDrawCallBudget": true,
+    "lod0NeverProjectedAcross176": true,
+    "distributionFalseAllManifests": true,
+    "noRuntimePublicRegistryDefaultOrPlacementWrite": true,
+    "privateEvidenceNotEmbeddedOrCopied": true,
+    "manufacturerOrSkuClaimAbsent": true,
+    "realBrowserTechnicalGatePassed": true
+  },
+  "failedChecks": [],
+  "offlineTechnicalGatePassed": true,
+  "technicalGatePassed": true,
+  "assetGatePassed": false,
+  "limitations": [
+    "Generic unbranded geometric hypothesis; no manufacturer/SKU or physical-fidelity claim.",
+    "Independent visual review remains pending and can reject silhouette, materials, artifacts, or close-up quality.",
+    "I4 LOD0 is restricted to one hero chair and I4 LOD1 to three near chairs in the measured dynamic projection; I3 LOD2 remains room-distance.",
+    "Dynamic field cost is an offline projection until separately approved runtime integration and target-device measurement.",
+    "KTX2 is deferred; two 256 px PNGs retain the universal fallback pending a measured benefit.",
+    "No runtime, public, AssetRegistry, default, placement, distribution, push, or deploy approval is granted."
+  ]
+}

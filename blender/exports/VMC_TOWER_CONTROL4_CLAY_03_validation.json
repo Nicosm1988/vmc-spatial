@@ -1,0 +1,313 @@
+{
+  "artifacts": {
+    "glb_exported": false,
+    "previews": [
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_03_C4_CITY_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_03_C4_RIVER_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_03_C4_OBLIQUE_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_03_C4_ELEVATED_CLEAN.png"
+    ],
+    "runtime_touched": false,
+    "source_blend": "blender/source/VMC_TOWER_CONTROL4_CLAY_03.blend"
+  },
+  "asset_id": "VMC_TOWER_CONTROL4_CLAY_03",
+  "classification": "CONTROL 4 CLAY ITERATION 3 / GCBA DATUM + DEMO / NO VERIFICADO",
+  "gates": {
+    "city_urban_planarization_technical": "PASS_DEMO_UNVERIFIED",
+    "crown_coplanarity": "PASS",
+    "distribution": "BLOCKED_NOT_APPROVED",
+    "geometry_integrity": "PASS",
+    "height_datum": "PASS",
+    "pbr_gate": "BLOCKED_CLAY_ONLY",
+    "performance_static_proxy": "PASS",
+    "river_sagitta_technical": "PASS_DEMO_UNVERIFIED",
+    "runtime_promotion": "BLOCKED",
+    "six_level_garden_depth": "PASS",
+    "variable_section_method": "PASS",
+    "visual_gate": "FAIL_PENDING_INDEPENDENT_REVIEW"
+  },
+  "generated_utc": "2026-08-09",
+  "geometry": {
+    "city_height_m": 159.5,
+    "city_urban_planarization": {
+      "classification": "DEMO / NO VERIFICADO",
+      "datum_bbox_width_x_m": 39.424,
+      "datum_bbox_width_y_m": 39.486,
+      "method": "retain source centroid and bbox dimensions; replace minimum-X lens point with planar urban chord and beveled contact returns",
+      "raw_feature_id": 1841515,
+      "raw_lens_used_as_visible_shell": false,
+      "urban_chord_vertex_count": 9,
+      "urban_chord_width_m": 39.486
+    },
+    "crowns": {
+      "city_high_direction": "-X / urban",
+      "city_top_plane_max_residual_m": 7.537e-06,
+      "river_high_direction": "+X / river",
+      "river_top_plane_max_residual_m": 1.2853e-05,
+      "upper_profiles_shift_toward_each_other_m_demo": {
+        "city": 2.1,
+        "river": 2.0
+      }
+    },
+    "degenerate_faces": 0,
+    "floor_band_reference_count": 36,
+    "floor_pitch_m": 3.961111,
+    "height_difference_m": 16.9,
+    "material_count": 9,
+    "mesh_object_count_draw_call_proxy": 16,
+    "meshes_without_uv": [],
+    "method": "GCBA-derived CITY urban-planarized variable loft + compact GCBA-derived RIVER convex variable loft",
+    "non_manifold_edges": 0,
+    "official_datums": {
+      "1841514": {
+        "height_m": 142.6,
+        "smp": "98-005L-001"
+      },
+      "1841515": {
+        "height_m": 159.5,
+        "smp": "98-005L-002"
+      }
+    },
+    "per_mesh": {
+      "VMC_TOWER_CONTROL4_CLAY_03_CITY_36_BAND_PRESSURE": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 936,
+        "triangles": 2544,
+        "uv_layers": 1,
+        "vertices": 1472
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_CITY_CROWN_CONTINUOUS_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 180,
+        "triangles": 360,
+        "uv_layers": 1,
+        "vertices": 240
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_CITY_CROWN_HIGH_WEST": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 18,
+        "triangles": 60,
+        "uv_layers": 1,
+        "vertices": 32
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_CITY_VARIABLE_SECTION_LOFT": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 108,
+        "triangles": 240,
+        "uv_layers": 1,
+        "vertices": 122
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_CITY_VERTICAL_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 546,
+        "triangles": 1092,
+        "uv_layers": 1,
+        "vertices": 728
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_GARDEN_FRONT_EDGE_FRAMES": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 60,
+        "triangles": 120,
+        "uv_layers": 1,
+        "vertices": 80
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_GARDEN_RECESSED_BACK_GRID": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 72,
+        "triangles": 144,
+        "uv_layers": 1,
+        "vertices": 96
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_GARDEN_SIX_DECKS": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 36,
+        "triangles": 72,
+        "uv_layers": 1,
+        "vertices": 48
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_LOBBY_CYLINDRICAL_SUPPORTS": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 266,
+        "triangles": 836,
+        "uv_layers": 1,
+        "vertices": 456
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_LOBBY_INTERPENETRATED_BASE": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 41,
+        "triangles": 140,
+        "uv_layers": 1,
+        "vertices": 74
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_PERGOLA_BEAMS_AND_COLUMNS": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 224,
+        "triangles": 608,
+        "uv_layers": 1,
+        "vertices": 352
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_RIVER_36_BAND_PRESSURE": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 736,
+        "triangles": 2560,
+        "uv_layers": 1,
+        "vertices": 1344
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_RIVER_CROWN_CONTINUOUS_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 234,
+        "triangles": 468,
+        "uv_layers": 1,
+        "vertices": 312
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_RIVER_CROWN_HIGH_EAST": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 23,
+        "triangles": 80,
+        "uv_layers": 1,
+        "vertices": 42
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_RIVER_VARIABLE_SECTION_LOFT": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 107,
+        "triangles": 248,
+        "uv_layers": 1,
+        "vertices": 126
+      },
+      "VMC_TOWER_CONTROL4_CLAY_03_RIVER_VERTICAL_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 630,
+        "triangles": 1260,
+        "uv_layers": 1,
+        "vertices": 840
+      }
+    },
+    "profile_variation": {
+      "city": {
+        "area_variation_ratio": 0.05905,
+        "areas_m2": [
+          1203.48,
+          1214.336,
+          1217.946,
+          1232.494,
+          1239.796,
+          1258.058,
+          1276.382
+        ],
+        "centroid_drift_m": 0.59,
+        "section_count": 7
+      },
+      "river": {
+        "area_variation_ratio": 0.04919,
+        "areas_m2": [
+          1422.837,
+          1437.1,
+          1449.982,
+          1464.319,
+          1478.681,
+          1494.548
+        ],
+        "centroid_drift_m": 0.477,
+        "section_count": 6
+      }
+    },
+    "projected_mass_widths": {
+      "cameras": {
+        "C4_CITY": {
+          "city_to_union_ratio": 0.94325,
+          "city_width_m": 39.824,
+          "river_to_union_ratio": 0.89599,
+          "river_width_m": 37.829,
+          "union_width_m": 42.22
+        },
+        "C4_ELEVATED": {
+          "city_to_union_ratio": 0.7233,
+          "city_width_m": 47.441,
+          "river_to_union_ratio": 0.80059,
+          "river_width_m": 52.509,
+          "union_width_m": 65.589
+        },
+        "C4_OBLIQUE": {
+          "city_to_union_ratio": 0.74894,
+          "city_width_m": 48.147,
+          "river_to_union_ratio": 0.82556,
+          "river_width_m": 53.073,
+          "union_width_m": 64.287
+        },
+        "C4_RIVER": {
+          "city_to_union_ratio": 0.93982,
+          "city_width_m": 39.843,
+          "river_to_union_ratio": 0.89223,
+          "river_width_m": 37.825,
+          "union_width_m": 42.394
+        }
+      },
+      "elevation_m": 80.0,
+      "method": "plan profiles projected on each fixed camera horizontal image-right axis; individual span / union span; ignores vertical perspective and occlusion"
+    },
+    "river_convexification": {
+      "chord_m_demo": 37.6,
+      "classification": "DEMO / NO VERIFICADO",
+      "method": "retain source centroid, longitudinal envelope and river maximum; replace inner horseshoe chain with compact back plane",
+      "raw_concave_feature_distributed_as_is": false,
+      "raw_feature_id": 1841514,
+      "sagitta_m_demo": 2.0,
+      "sagitta_to_chord_ratio": 0.053191
+    },
+    "river_height_m": 142.6,
+    "triangles": 10832,
+    "units": "1 Blender unit = 1 meter",
+    "up_axis": "Z",
+    "vertices": 6364,
+    "winter_garden": {
+      "bottom_m_demo": 115.9,
+      "depth_m_demo": 6.4,
+      "levels": 6,
+      "levels_remaining_to_city_max": 5.007013,
+      "opening_chord_m_demo": 21.713,
+      "opening_edges": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "opening_to_urban_front_ratio": 0.54477,
+      "physical_void": true,
+      "top_m_demo": 139.667
+    }
+  },
+  "known_risks": [
+    "Secondary dimensions and exact facade modulation remain unverified.",
+    "CITY urban planarization and RIVER convexification are visual hypotheses, not surveyed footprints.",
+    "The independent four-camera silhouette and landmark gate is not yet signed off.",
+    "The two watertight masses intentionally overlap; a future runtime union strategy must be benchmarked.",
+    "Clay previews do not validate glazing, steel, lighting, exposure or WebGL cost.",
+    "No GLB, manifest promotion, runtime integration, brand mark or production deployment is authorized."
+  ],
+  "source": {
+    "attribution": "Geometr\u00eda base de huella y altura derivada de Tejido Urbano, GCBA, CC BY 2.5 AR. Control4 es una adaptaci\u00f3n DEMO no verificada.",
+    "blocked_geometry_used": false,
+    "dataset_url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "datum_file": "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+    "datum_sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a",
+    "license": "CC-BY-2.5-AR",
+    "private_reference_used": false,
+    "public_multiview_notice": "references/public/torre-ypf/control4/ATTRIBUTION.md"
+  }
+}

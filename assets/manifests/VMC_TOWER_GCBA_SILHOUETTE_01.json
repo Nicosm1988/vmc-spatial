@@ -1,0 +1,49 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_TOWER_GCBA_SILHOUETTE_01",
+  "source": {
+    "author": "DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura · Gobierno de la Ciudad Autónoma de Buenos Aires; adaptation by VMC Spatial",
+    "url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "acquiredAt": "2026-08-09T01:16:35Z",
+    "files": [
+      "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+      "references/public/gcba/README.md",
+      "tools/extract-gcba-tower-footprints.py",
+      "blender/scripts/build_tower_gcba_silhouette.py",
+      "blender/source/VMC_TOWER_GCBA_SILHOUETTE_01.blend",
+      "blender/exports/VMC_TOWER_GCBA_SILHOUETTE_01.working.glb",
+      "blender/previews/VMC_TOWER_GCBA_SILHOUETTE_01_CLAY_ORTHO_CITY.png",
+      "blender/previews/VMC_TOWER_GCBA_SILHOUETTE_01_CLAY_ORTHO_RIVER.png",
+      "blender/previews/VMC_TOWER_GCBA_SILHOUETTE_01_CLAY_PERSPECTIVE.png"
+    ],
+    "modifications": [
+      "Downloaded the complete official Tejido Urbano ZIP only to a temporary directory; source archive SHA-256 236b942949f38be196af2d48c8e8c2666504238e8135b74a8f4f0a89d92acbd2.",
+      "Selected only official source features 1841514 (SMP 98-005L-001, 142.6 m) and 1841515 (SMP 98-005L-002, 159.5 m).",
+      "Reprojected EPSG:4326 coordinates to EPSG:32721, rounded projected coordinates to six decimals and subtracted the recorded local UTM origin. Versioned extract SHA-256 4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a.",
+      "Preserved the two source footprint rings as separate metre-scale Blender objects and extruded each to its official maximum height.",
+      "Added opposing sloped crowns as DEMO / NO VERIFICADO interpretations while keeping maximum elevations fixed at the two official heights.",
+      "Applied a real boolean garden void to feature 1841515 from interpreted floors 26 through 31 using a uniform 36-band assumption; placement, width and depth remain DEMO / NO VERIFICADO.",
+      "Authored clay diagnostic materials and three fixed-camera previews only. No final facade, texture, logo, photograph, CAD/BIM or restricted evidence is embedded.",
+      "Working GLB is an offline review artifact only and is not registered, copied to runtime or approved for WebGL integration. Blend SHA-256 f6719a775718b7039b8d401e43c293adbc128b940b93b9afafcd8192217c6b44."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC-BY-2.5-AR",
+    "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "attribution": "Geometría base de huella y altura derivada de ‘Tejido Urbano’, DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura, Gobierno de la Ciudad Autónoma de Buenos Aires, CC BY 2.5 AR. Recortada, reproyectada, adaptada y extruida por VMC Spatial. Sin respaldo ni aprobación de GCBA."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "d70b03df195b33bb57113c854fe8aa570ae0daec558c2a455dc33dccb197cdba",
+    "triangles": 356,
+    "drawCalls": 5,
+    "maxTextureEdgePx": 0
+  }
+}

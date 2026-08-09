@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_DESK_1600_MODULAR_02_LOD2",
+  "status": "OFFLINE_ROOM_DISTANCE_LOD_PENDING_WEBGL_GATE",
+  "source": {
+    "reviewedBlend": "blender/source/VMC_DESK_1600_MODULAR_02_I1.blend",
+    "reviewedBlendSha256": "aa3f52d2919dcacb7601ad6d496dcbc423f707ef476fcb02b45391128c74b307",
+    "lodBlend": "blender/source/VMC_DESK_1600_MODULAR_02_LOD2.blend",
+    "lodBlendSha256": "9c663b6999e5b4c3938240d16d7b5d8f8e2a8972d6d6685b6128fbb61f8b0768"
+  },
+  "output": {
+    "file": "blender/exports/VMC_DESK_1600_MODULAR_02_LOD2.working.glb",
+    "sha256": "3c9b04b16aaad12877d7cdf53bfb78ac8a892a9e7d1f6f0c207e932bd83ae8d1",
+    "bytes": 11776,
+    "triangles": 204,
+    "drawCalls": 4,
+    "materials": [
+      "MAT_DESK02_DIVIDER_PALE_OLIVE_FABRIC",
+      "MAT_DESK02_FRAME_POWDER_WHITE",
+      "MAT_DESK02_LAMINATE_WARM_WHITE",
+      "MAT_DESK02_PEDESTAL_LIGHT_GREY"
+    ],
+    "boundsGltf": {
+      "min": [
+        -0.8,
+        0,
+        -0.4
+      ],
+      "max": [
+        0.8,
+        1.06,
+        0.4
+      ],
+      "dimensions": [
+        1.6,
+        1.06,
+        0.8
+      ]
+    }
+  },
+  "intent": "Room-distance silhouette; use reviewed 4,408-triangle LOD0 for close views.",
+  "fullFloorProjection": {
+    "workstations": 130,
+    "triangles": 26520,
+    "batchingContract": "four semantic InstancedMesh batches, never four calls per workstation"
+  },
+  "checks": {
+    "reviewedSourceHashGuard": true,
+    "trianglesAtMost240": true,
+    "exactlyFourSemanticBatches": true,
+    "exactMaterials": true,
+    "meshoptPresent": true,
+    "singleRoot": true,
+    "floorPivot": true,
+    "nominalWidth": true,
+    "nominalDepth": true,
+    "noPublicOrRuntimeWritten": true
+  },
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  }
+}

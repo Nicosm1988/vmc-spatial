@@ -1,0 +1,33 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_RIO_HORIZON_DAY_V1",
+  "source": {
+    "author": "OpenAI image generation; directed and selected for VMC Spatial",
+    "url": null,
+    "acquiredAt": "2026-08-08T20:31:05Z",
+    "files": ["public/assets/approved/environments/vmc-rio-horizon-day-v1.webp"],
+    "modifications": [
+      "Generated from a text-only Rio de la Plata atmospheric specification; no restricted photograph was uploaded.",
+      "Metadata stripped and encoded as WebP quality 95 at the generated 1774 × 887 resolution."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-OpenAI-Generated-Output",
+    "url": "https://openai.com/policies/terms-of-use/",
+    "attribution": null
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Repository owner request for this VMC Spatial rebuild",
+    "approvedAt": "2026-08-08T20:31:05Z"
+  },
+  "technical": {
+    "sha256": "101b9c4239a3a90337554bd423745a2f2976daccc445f87b4e7fb4ed70a72a65",
+    "triangles": 0,
+    "drawCalls": 0,
+    "maxTextureEdgePx": 1774
+  }
+}

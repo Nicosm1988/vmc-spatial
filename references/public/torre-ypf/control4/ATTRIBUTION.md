@@ -1,0 +1,27 @@
+# Torre YPF · Control4 public reference set
+
+Public, licensed photographs curated on 2026-08-08 for multiview camera matching
+and architectural contrast. They are **reference inputs only**: do not bake them
+into materials, ship them with the WebGL runtime, or infer unobserved dimensions
+from a single perspective. The Control4 mesh remains project-authored and must
+stay labelled `DEMO / NO VERIFICADO` until an authorized survey or BIM is
+available.
+
+No photograph supplied privately by the user is included in this directory.
+
+| Local file                     | Wikimedia Commons source                                                                                               | Author                     | License                                                         | Local copy                                                                            | Primary calibration use                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `01-city-garden-full.jpg`      | [Buenos Aires wiezowiec Repsol YPS 1](https://commons.wikimedia.org/wiki/File:Buenos_Aires_wiezowiec_Repsol_YPS_1.jpg) | Andrzej Otrębski           | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1280×1707; SHA-256 `86adf560481c14b473e2431c923c25828d48579dd4092e89c5da74bb8a30a8f4` | City elevation, six-level winter-garden void, side wings and relative crown heights. |
+| `02-city-garden-close.jpg`     | [Repsol YPF Tower](https://commons.wikimedia.org/wiki/File:Repsol_YPF_Tower.jpg)                                       | Luis Argerich              | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)       | 1280×1912; SHA-256 `a5083944ad356eeb4bb59000fc9209731b9a78ac5edefaf12c08dce941b26d66` | Garden opening proportions, city curtain-wall module and upper return.               |
+| `03-city-oblique.jpg`          | [Repsol-YPF Tower Skyhigh](https://commons.wikimedia.org/wiki/File:Repsol-YPF_Tower_Skyhigh.jpg)                       | Martin Barland             | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)       | 1280×1927; SHA-256 `2a91d57541b856d6d71dd853a14aef240e3e2f95d4f391da8dddb8927309bfb0` | City-side oblique, interpenetration, side fins and opposed crown.                    |
+| `04-city-base-pergola.jpg`     | [Torre Repsol-YPF 01](https://commons.wikimedia.org/wiki/File:Torre_Repsol-YPF_01.jpg)                                 | Roberto Fiadone            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1280×1710; SHA-256 `e38aa566203ec1087140ec21a7af1058619e7e0e7f4e55e495d44104246c371c` | Entry pergola rhythm, cylindrical supports and lobby relationship.                   |
+| `05-city-base-oblique.jpg`     | [Torre Repsol-YPF 02](https://commons.wikimedia.org/wiki/File:Torre_Repsol-YPF_02.jpg)                                 | Roberto Fiadone            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1280×1711; SHA-256 `1a7b12247daa655ed94f5af2a2194089485abf49f2a55ec0cc6baf97db4c4a2d` | Lobby/base, curved side wings and crown overlap from street level.                   |
+| `06-river-rounded.jpg`         | [Torre YPF, AA 2014](https://commons.wikimedia.org/wiki/File:Torre_YPF,_AA_2014.jpg)                                   | Green Mostaza              | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)       | 1280×1713; SHA-256 `321f201230771f5daa855fd58ad063c005f05e6f67b11a760500adbae3beaeb3` | River elevation silhouette, rounded corners, facade continuity and human scale.      |
+| `07-river-side.jpg`            | [Buenos Aires Reserva Ecológica](https://commons.wikimedia.org/wiki/File:Buenos_Aires_Reserva_Ecol%C3%B3gica.jpg)      | Suzana Gudolle Dias de Bem | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)       | 1280×1446; SHA-256 `22f7d28f42e062354e49dfce4dbf9f48535b68b8d073c2053e1a223b6438f080` | Long-lens river/side profile and crown lean.                                         |
+| `08-aerial-oblique.jpg`        | [Torres del Yacht - Torre YPF](https://commons.wikimedia.org/wiki/File:Torres_del_Yacht_-_Torre_YPF.jpg)               | Roberto Fiadone            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1280×924; SHA-256 `37dc2c4e4f0d3382947eedb938da8c892717adb76ebca65ef9c3ed51b9805dac`  | Elevated oblique and relative placement of the two interlocking volumes.             |
+| `09-river-curvature-close.jpg` | [YPF Tower](https://commons.wikimedia.org/wiki/File:YPF_Tower.jpg)                                                     | Gastón Cuello              | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1280×1707; SHA-256 `1e0ffb790c9c69787174c631f64a967d3bd15b5a123e6f9bb9bbf25bc567894d` | Close river curtain wall, horizontal bands, taper and corner curvature.              |
+
+The local copies are Wikimedia-generated 1280 px previews, not the original
+camera files. Copyright and license notices remain with each image. Any
+redistribution of an image must preserve its attribution and applicable
+license terms; this notice does not relicense the photographs.

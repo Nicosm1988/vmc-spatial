@@ -1,0 +1,33 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_DIVIDER_FABRIC_GREY_NORMAL_V1",
+  "source": {
+    "author": "ambientCG",
+    "url": "https://ambientcg.com/view?id=Fabric036",
+    "acquiredAt": "2026-08-09T06:06:23Z",
+    "files": ["Fabric036_1K-JPG_NormalGL.jpg"],
+    "modifications": [
+      "Downloaded from the official ambientCG 1K-JPG package.",
+      "Metadata stripped and encoded as WebP quality 92; no restricted reference was used."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Fabric036",
+    "attribution": "Fabric 036 by ambientCG, CC0 1.0"
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "CC0-1.0 license and repository owner rebuild request",
+    "approvedAt": "2026-08-09T06:06:23Z"
+  },
+  "technical": {
+    "sha256": "e180eb07c8e00e8ce9806bf09716d2e504faa126127ef5e4a51dc8a983e96991",
+    "triangles": 0,
+    "drawCalls": 0,
+    "maxTextureEdgePx": 1024
+  }
+}

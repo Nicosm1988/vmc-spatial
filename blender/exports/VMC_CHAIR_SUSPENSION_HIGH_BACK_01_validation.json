@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_SUSPENSION_HIGH_BACK_01",
+  "generatorVersion": "1.2.0",
+  "iteration": 3,
+  "status": "DEMO / NO VERIFICADO",
+  "method": "original manual parametric surfaces and closed swept solids",
+  "provenance": {
+    "author": "VMC Spatial",
+    "license": "LicenseRef-VMC-Project-Original",
+    "redistributable": true,
+    "externalModelsRead": false,
+    "externalTexturesRead": false,
+    "restrictedDirectoriesRead": false,
+    "brandOrLogoIncluded": false
+  },
+  "source": {
+    "file": "blender/source/VMC_CHAIR_SUSPENSION_HIGH_BACK_01.blend",
+    "sha256": "4a692c3da904384da67b6cf37428934256de9398898563a9ea0f3de75b9702f6",
+    "script": "blender/scripts/generate_chair_suspension_high_back_01.py",
+    "scriptSha256": "8eba5006edc51a10dc6da49e1685dd04f88e869785a4a997ba5cdb086bf1090a"
+  },
+  "units": {
+    "blenderUnitMetres": 1.0,
+    "upAxis": "+Z",
+    "forwardAxis": "-Y",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "originMeaning": "floor projection of gas-column centre"
+  },
+  "writtenEnvelopeReferenceM": {
+    "width": 0.709,
+    "depth": 0.68,
+    "height": 1.245,
+    "classification": "public written dimension; visual geometry remains DEMO / NO VERIFICADO"
+  },
+  "cameras": {
+    "FRONT": {
+      "position": [
+        0.0,
+        -2.62,
+        0.675
+      ],
+      "target": [
+        0.0,
+        0.015,
+        0.645
+      ],
+      "lensMm": 68.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "REAR": {
+      "position": [
+        0.0,
+        2.62,
+        0.7
+      ],
+      "target": [
+        0.0,
+        0.025,
+        0.655
+      ],
+      "lensMm": 68.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "SIDE": {
+      "position": [
+        2.58,
+        -0.015,
+        0.68
+      ],
+      "target": [
+        0.0,
+        0.01,
+        0.65
+      ],
+      "lensMm": 70.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "THREE_QUARTER": {
+      "position": [
+        1.85,
+        -2.25,
+        0.835
+      ],
+      "target": [
+        0.0,
+        0.015,
+        0.65
+      ],
+      "lensMm": 72.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    }
+  },
+  "previews": {
+    "FRONT": {
+      "file": "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_FRONT.png",
+      "sha256": "7fc71ef6245d73ee4de163bc0c5790ecab23bde07a9a01c42d7f2b5c57fa919c",
+      "bytes": 1154407,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false
+    },
+    "REAR": {
+      "file": "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_REAR.png",
+      "sha256": "177f9bd09671fd2c68a71192ab43654ce0f7c0c1b05ae77ae3b7f1c2512d627b",
+      "bytes": 1221550,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false
+    },
+    "SIDE": {
+      "file": "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_SIDE.png",
+      "sha256": "2a9f335aadcbea336360403e54b394ca16653f31d13fdac5841de803e30e010e",
+      "bytes": 1082305,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false
+    },
+    "THREE_QUARTER": {
+      "file": "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_THREE_QUARTER.png",
+      "sha256": "dfd7773691805ff6ee0cef63a2851a8f8b39cef1f054ef4bbd632cd0c15589fa",
+      "bytes": 1180206,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false
+    }
+  },
+  "lods": {
+    "LOD0": {
+      "assetId": "VMC_CHAIR_SUSPENSION_HIGH_BACK_01_LOD0",
+      "boundsM": {
+        "min": [
+          -0.346,
+          -0.3565,
+          0.0
+        ],
+        "max": [
+          0.346,
+          0.297702,
+          1.238562
+        ],
+        "size": [
+          0.692,
+          0.654202,
+          1.238562
+        ]
+      },
+      "originAudit": {
+        "rootLocation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "floorContactMinZ": 0.0,
+        "passed": true
+      },
+      "topology": {
+        "meshObjects": 4,
+        "vertices": 3430,
+        "triangles": 6692,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      },
+      "budgetTrianglesInclusive": 12000,
+      "budgetPassed": true,
+      "drawCallTargetInclusive": 5,
+      "workingGlb": null,
+      "manifest": null
+    }
+  },
+  "visualReview": {
+    "status": "FAIL_CLAY_GATE_FREEZE_METHOD",
+    "target": {
+      "silhouette": 4.0,
+      "proportion": 4.0
+    },
+    "scores": {
+      "silhouette": 3.7,
+      "proportion": 3.9,
+      "continuousSuspensionRead": 3.7,
+      "baseAndArticulation": 4.0,
+      "premiumRealism": 3.5,
+      "average": 3.76
+    },
+    "glbExportAllowed": false,
+    "methodFrozen": true,
+    "iterationsConsumed": 3,
+    "remainingIterations": 0,
+    "blockingDefects": [
+      "The side camera still reads the seat as too thin and visually long for a premium task-chair silhouette.",
+      "The side perimeter rail retains visible angular inflections through the lumbar transition.",
+      "The opaque clay suspension proves continuity but does not yet convey convincing knitted depth in front and three-quarter views."
+    ],
+    "notes": [
+      "Four fixed-camera 1200 px clay renders were inspected after each of three iterations.",
+      "Critical silhouette/proportion scores below 4 record FAIL and block GLB export and integration.",
+      "This manual parametric-surface hypothesis is frozen; a different modelling method is required next."
+    ]
+  },
+  "runtime": {
+    "integrated": false,
+    "publicAssetWritten": false,
+    "layoutOrTransformsChanged": false
+  },
+  "technicalGatePassed": true,
+  "assetGatePassed": false
+}

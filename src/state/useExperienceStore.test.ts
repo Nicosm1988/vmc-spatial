@@ -50,7 +50,7 @@ describe('experience store', () => {
     expect(useExperienceStore.getState()).toMatchObject({
       stage: 'exterior',
       activeScene: 'exterior',
-      transition: { id, phase: 'handoff', progress: 0.84, handedOff: true },
+      transition: { id, phase: 'handoff', progress: 0.982, handedOff: true },
     })
 
     expect(useExperienceStore.getState().completeTransition(id!)).toBe(true)
@@ -77,7 +77,7 @@ describe('experience store', () => {
     expect(useExperienceStore.getState()).toMatchObject({
       stage: 'floor16',
       activeScene: 'interior',
-      transition: { id: entry, phase: 'handoff', progress: 0.5, handedOff: true },
+      transition: { id: entry, phase: 'handoff', progress: 0.474, handedOff: true },
     })
 
     expect(useExperienceStore.getState().setTransitionPhase(entry, 'reveal')).toBe(true)

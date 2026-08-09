@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_WORKSTATION_MODULAR_01",
+  "status": "DEMO / NO VERIFICADO",
+  "generator": {
+    "script": "blender/scripts/generate_workstation_modular.py",
+    "version": "1.0.0",
+    "blender": "5.2.0 LTS"
+  },
+  "source": {
+    "blend": "blender/source/VMC_WORKSTATION_MODULAR_01.blend",
+    "sha256": "77ab4ba67d2beaed0fe92594dc38c31643708cae1640efd6a857629f3c66f5dd"
+  },
+  "orientation": {
+    "units": "metres",
+    "blenderFront": "-Y (visible screen side and user side)",
+    "gltfFront": "+Z (visible screen side and user side)",
+    "screenSurfaceNormalBlender": "area-weighted average must resolve to -Y",
+    "standBaseUserReachBlender": "two V-feet extend toward -Y",
+    "deskPivot": "floor centre of 1600x800 footprint",
+    "monitorPivot": "desk-contact centre of stand base",
+    "monitorMountOffsetBlender": [
+      0.0,
+      0.095,
+      0.75
+    ]
+  },
+  "dimensionsMetres": {
+    "deskNominal": [
+      1.6,
+      0.8,
+      0.75
+    ],
+    "dividerHeight": 0.38,
+    "monitorOuter": [
+      0.8114,
+      0.3607
+    ],
+    "monitorActive": [
+      0.79722,
+      0.33372
+    ],
+    "monitorCurveRadius": 1.8
+  },
+  "previews": {
+    "pbr": "blender/previews/VMC_WORKSTATION_MODULAR_01_PBR.png",
+    "pbrSha256": "6687d0f33787ef6377f26be46221e9f8bb4a0e0f4e83c3caa8b858ec186f8a74",
+    "clay": "blender/previews/VMC_WORKSTATION_MODULAR_01_CLAY.png",
+    "claySha256": "8a5c1217c28a5a249700d83bf6f839b2f990939df988c9d831efd7d6d4d1ba8a",
+    "monitorFront": "blender/previews/VMC_MONITOR_CURVED_34_01_FRONT.png",
+    "monitorFrontSha256": "688a288f23cab22ab7f76c1d0963c6e647b4a325815980bf5e2101a99bdbafd2",
+    "monitorRear": "blender/previews/VMC_MONITOR_CURVED_34_01_REAR.png",
+    "monitorRearSha256": "bf11cf2e256d5b8cc7e2c733c4a0c4e202b1516129b76c98264b0538f7069c80",
+    "renderer": "Blender Eevee",
+    "resolution": [
+      1200,
+      800
+    ]
+  },
+  "assets": {
+    "VMC_DESK_1600_MODULAR_01_LOD0": {
+      "kind": "desk",
+      "lod": 0,
+      "budgetTrianglesExclusive": 10000,
+      "source": {
+        "triangles": 3668,
+        "vertices": 1880,
+        "meshObjects": 6,
+        "materials": [
+          "MAT_DESK_FRAME_POWDER_WHITE",
+          "MAT_DESK_LAMINATE_WARM_WHITE",
+          "MAT_DIVIDER_ACOUSTIC_BEIGE",
+          "MAT_HARDWARE_BRUSHED_METAL",
+          "MAT_HARDWARE_RUBBER_BLACK",
+          "MAT_PEDESTAL_WARM_GREY"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.8,
+            -0.4,
+            0.0
+          ],
+          "max": [
+            0.8,
+            0.4,
+            1.16
+          ],
+          "dimensions": [
+            1.6,
+            0.8,
+            1.16
+          ]
+        }
+      },
+      "glb": {
+        "bytes": 57316,
+        "sha256": "6057dc7ae41703b92eaca01595668c7c3e2041b6495a1bcbd3191ecfbbc1fc43",
+        "triangles": 3668,
+        "drawCalls": 6,
+        "meshes": 6,
+        "nodes": 7,
+        "materials": [
+          "MAT_DESK_FRAME_POWDER_WHITE",
+          "MAT_DESK_LAMINATE_WARM_WHITE",
+          "MAT_DIVIDER_ACOUSTIC_BEIGE",
+          "MAT_HARDWARE_BRUSHED_METAL",
+          "MAT_HARDWARE_RUBBER_BLACK",
+          "MAT_PEDESTAL_WARM_GREY"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 0,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "floor-centre of 1600x800 footprint"
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_DESK_1600_MODULAR_01_LOD0.working.glb",
+        "manifest": "assets/manifests/VMC_DESK_1600_MODULAR_01_LOD0.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorScreenFacesUser": true
+      }
+    },
+    "VMC_DESK_1600_MODULAR_01_LOD1": {
+      "kind": "desk",
+      "lod": 1,
+      "budgetTrianglesExclusive": 10000,
+      "source": {
+        "triangles": 660,
+        "vertices": 360,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_DESK_FRAME_POWDER_WHITE",
+          "MAT_DESK_LAMINATE_WARM_WHITE",
+          "MAT_DIVIDER_ACOUSTIC_BEIGE",
+          "MAT_PEDESTAL_WARM_GREY"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.8,
+            -0.4,
+            0.0
+          ],
+          "max": [
+            0.8,
+            0.4,
+            1.16
+          ],
+          "dimensions": [
+            1.6,
+            0.8,
+            1.16
+          ]
+        }
+      },
+      "glb": {
+        "bytes": 17056,
+        "sha256": "dba1157d9dea66ba5a841d7fe265026744c475330c2674696d0724925ff77f24",
+        "triangles": 660,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_DESK_FRAME_POWDER_WHITE",
+          "MAT_DESK_LAMINATE_WARM_WHITE",
+          "MAT_DIVIDER_ACOUSTIC_BEIGE",
+          "MAT_PEDESTAL_WARM_GREY"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 1,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "floor-centre of 1600x800 footprint"
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_DESK_1600_MODULAR_01_LOD1.working.glb",
+        "manifest": "assets/manifests/VMC_DESK_1600_MODULAR_01_LOD1.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorScreenFacesUser": true
+      }
+    },
+    "VMC_MONITOR_CURVED_34_01_LOD0": {
+      "kind": "monitor",
+      "lod": 0,
+      "budgetTrianglesExclusive": 8000,
+      "source": {
+        "triangles": 1664,
+        "vertices": 884,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_INDICATOR_CYAN",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.4057,
+            -0.105254,
+            0.002
+          ],
+          "max": [
+            0.4057,
+            0.08,
+            0.45035
+          ],
+          "dimensions": [
+            0.8114,
+            0.185254,
+            0.44835
+          ]
+        },
+        "screenAverageNormalBlender": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "screenFacesUserBlender": true
+      },
+      "glb": {
+        "bytes": 32000,
+        "sha256": "60c88f76ac38396451fd2fe80cb71e35587cb6d78629f32fcf98e142511c5d9e",
+        "triangles": 1664,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_INDICATOR_CYAN",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_materials_emissive_strength"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 0,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "desk-contact centre of stand base"
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_MONITOR_CURVED_34_01_LOD0.working.glb",
+        "manifest": "assets/manifests/VMC_MONITOR_CURVED_34_01_LOD0.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorScreenFacesUser": true
+      }
+    },
+    "VMC_MONITOR_CURVED_34_01_LOD1": {
+      "kind": "monitor",
+      "lod": 1,
+      "budgetTrianglesExclusive": 8000,
+      "source": {
+        "triangles": 412,
+        "vertices": 234,
+        "meshObjects": 3,
+        "materials": [
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.4057,
+            -0.106034,
+            0.002
+          ],
+          "max": [
+            0.4057,
+            0.08,
+            0.45035
+          ],
+          "dimensions": [
+            0.8114,
+            0.186034,
+            0.44835
+          ]
+        },
+        "screenAverageNormalBlender": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "screenFacesUserBlender": true
+      },
+      "glb": {
+        "bytes": 13512,
+        "sha256": "a79989763967ab3bc54cc49b1665c4961f022cd910ec9faaf3673b5556fe24ec",
+        "triangles": 412,
+        "drawCalls": 3,
+        "meshes": 3,
+        "nodes": 4,
+        "materials": [
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 1,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "desk-contact centre of stand base"
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_MONITOR_CURVED_34_01_LOD1.working.glb",
+        "manifest": "assets/manifests/VMC_MONITOR_CURVED_34_01_LOD1.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorScreenFacesUser": true
+      }
+    }
+  },
+  "packageChecks": {
+    "allBudgetsPass": true,
+    "allSourceExportCountsMatch": true,
+    "noEmbeddedImages": true,
+    "allMeshTransformsApplied": true,
+    "allOrientationContractsPass": true,
+    "meshoptPresent": true,
+    "distributionApproved": false
+  },
+  "manifestFiles": [
+    "assets/manifests/VMC_DESK_1600_MODULAR_01_LOD0.json",
+    "assets/manifests/VMC_DESK_1600_MODULAR_01_LOD1.json",
+    "assets/manifests/VMC_MONITOR_CURVED_34_01_LOD0.json",
+    "assets/manifests/VMC_MONITOR_CURVED_34_01_LOD1.json"
+  ],
+  "limitations": [
+    "Approximate proportions only; no approved physical survey was available.",
+    "No chair is included in this package.",
+    "Working GLBs are not promoted to public/assets/approved or runtime."
+  ]
+}

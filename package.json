@@ -15,16 +15,23 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "audit:assets": "node tools/audit-assets.mjs",
+    "capture:cinematic": "node tools/record-real-browser-cinematic.mjs",
+    "assets:tower:blender": "blender --background --python blender/scripts/build_tower_exterior_golden.py",
+    "assets:tower:optimize": "node tools/optimize-tower-golden.mjs",
+    "assets:tower": "npm run assets:tower:blender && npm run assets:tower:optimize",
+    "assets:plant:blender": "blender --background --factory-startup --python blender/scripts/build_plant_modern_pot_cc0_01.py",
+    "assets:plant:optimize": "node tools/optimize-plant-modern-pot-cc0-01.mjs",
+    "assets:plant": "npm run assets:plant:blender && npm run assets:plant:optimize",
+    "assets:room-distance-runtime": "node tools/build-room-distance-runtime-assets.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "dependencies": {
-    "@gltf-transform/cli": "^4.4.2",
     "@gsap/react": "^2.1.2",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
-    "@react-three/gltfjsx": "^4.3.4",
     "@react-three/postprocessing": "^2.19.1",
     "gsap": "^3.15.0",
     "postprocessing": "^6.39.4",
@@ -36,6 +43,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@gltf-transform/cli": "^4.4.2",
     "@playwright/test": "^1.62.1",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
@@ -56,6 +64,7 @@
     "vitest": "^4.1.10"
   },
   "overrides": {
+    "sharp": "^0.35.3",
     "three-mesh-bvh": "^0.8.3"
   }
 }

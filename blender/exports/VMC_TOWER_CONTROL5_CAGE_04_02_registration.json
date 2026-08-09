@@ -1,0 +1,1194 @@
+{
+  "asset_id": "VMC_TOWER_CONTROL5_CAGE_04_02",
+  "classification": "CONTROL 5 CAGE 04 / ITERATION 02 / GCBA SHARED-BOUNDARY DOMAIN + CAMERA-MATCHED DEMO / NO VERIFICADO",
+  "envelope_metric_summary": {
+    "all_four_p95_le_3_percent": false,
+    "maximum_symmetric_maximum_percent_height": 11.773016,
+    "maximum_symmetric_p95_percent_height": 10.276775,
+    "mean_symmetric_p95_percent_height": 7.223648,
+    "river_p95_le_3_and_max_le_6": false,
+    "scope": "scoreable outer/crown envelope contour only; not the full Control4 gate",
+    "view_count": 4,
+    "views_above_p95_5_percent": [
+      "C4_OBLIQUE",
+      "C4_RIVER"
+    ]
+  },
+  "envelope_metrics_scoreable": true,
+  "fit_policy": {
+    "allowed": [
+      "translation",
+      "uniform_scale",
+      "roll"
+    ],
+    "forbidden": [
+      "independent_axis_scale",
+      "shear",
+      "lens_correction",
+      "deforming_crop"
+    ],
+    "hidden_points_extrapolated": false
+  },
+  "full_control4_gate_scoreable": false,
+  "gate_result": "BLOCKED_FREEZE_RECOMMEND_BREP_TWO_OR_MORE_VIEWS_P95_GT_5",
+  "generated_utc": "2026-08-09",
+  "iteration_decision": "FREEZE_ITERATION02_RECOMMEND_BREP",
+  "schema": "vmc.control4.registration.v1",
+  "scoreable": false,
+  "source_policy": {
+    "private_reference_used": false,
+    "public_licensed_references_only": true,
+    "reference_embedded_in_blend": false,
+    "reference_used_as_texture": false
+  },
+  "status": "ENVELOPE_METRICS_SCOREABLE_FULL_CONTROL4_GATE_BLOCKED",
+  "views": {
+    "C4_CITY": {
+      "blocking_reasons": [
+        "Only the outer/crown envelope contour is scoreable in this cage iteration.",
+        "The full Control4 gate remains blocked until authorized Stage 2 semantic geometry exists.",
+        "The public photographs retain no complete camera calibration; the allowed similarity anchors are serialized manual annotations.",
+        "Occluded hidden contours were excluded and never extrapolated."
+      ],
+      "camera_contract": {
+        "blender_position_z_up_m": [
+          -574.200012207,
+          16.0,
+          28.700000763
+        ],
+        "blender_target_z_up_m": [
+          0.0,
+          0.0,
+          79.8
+        ],
+        "blender_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "far_m": 2000.0,
+        "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+        "lens_mm": 72.19405365,
+        "matrix_world_blender_z_up": [
+          [
+            -0.027854102,
+            -0.088574626,
+            -0.995680034,
+            -574.200012207
+          ],
+          [
+            -0.999611974,
+            0.002468162,
+            0.027744533,
+            16.0
+          ],
+          [
+            3.7e-08,
+            0.996066511,
+            -0.08860901,
+            28.700000763
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "near_m": 0.10000000149011612,
+        "resolution_px": [
+          1600,
+          1600
+        ],
+        "roll_deg": 0.0,
+        "runtime_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36.0,
+        "vertical_fov_deg": 28.0,
+        "world_position_y_up_m": [
+          -543.2,
+          -31.3,
+          36.0
+        ],
+        "world_target_y_up_m": [
+          31.0,
+          19.8,
+          20.0
+        ]
+      },
+      "envelope_metrics_scoreable": true,
+      "fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.308824353,
+            -0.001351162,
+            -345.888362522
+          ],
+          [
+            0.001351162,
+            1.308824353,
+            -290.404695073
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": 0.059149136,
+        "shear": false,
+        "translation_px": [
+          -345.888362522,
+          -290.404695073
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 1.308825051
+      },
+      "full_control4_gate_scoreable": false,
+      "metrics": {
+        "envelope_metrics_scoreable": true,
+        "full_control4_gate_scoreable": false,
+        "model_to_reference_p95_percent_height": 4.984032,
+        "model_visible_sample_count": 1505,
+        "normalization_height_px": 1211.972704,
+        "reason_full_gate_blocked": "Stage 2 garden, base, mass-joint and facade semantic geometry are intentionally absent",
+        "reference_to_model_p95_percent_height": 5.116735,
+        "reference_visible_sample_count": 1002,
+        "scope": "visible outer_left/outer_right/crown_high/crown_low only",
+        "semantic_ids": [
+          "outer_left",
+          "outer_right",
+          "crown_high"
+        ],
+        "symmetric_maximum_percent_height": 7.165288,
+        "symmetric_p50_percent_height": 3.374077,
+        "symmetric_p95_percent_height": 4.996367,
+        "symmetric_p99_percent_height": 6.298041
+      },
+      "model_mask": {
+        "axis_bottom_px": [
+          801.5,
+          1254.0
+        ],
+        "axis_top_px": [
+          802.5,
+          328.0
+        ],
+        "bbox_px": [
+          674,
+          328,
+          925,
+          1255
+        ],
+        "outline_sample_count": 2354,
+        "path": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_CITY_SILHOUETTE_MASK.png",
+        "sha256": "9dcccab2f3d41ab8d6141b98c4ed1f48c467ac93ee233e102cc02a707f121aac",
+        "size_px": [
+          1600,
+          1600
+        ]
+      },
+      "overlay": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_CITY_DIAGNOSTIC_OVERLAY.jpg",
+      "reference": {
+        "axis_bottom_normalized": [
+          0.548,
+          0.792
+        ],
+        "axis_top_normalized": [
+          0.55,
+          0.082
+        ],
+        "exclusions_normalized": [
+          {
+            "polygon": [
+              [
+                0.0,
+                0.715
+              ],
+              [
+                0.7,
+                0.715
+              ],
+              [
+                0.7,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "reason": "trees and street foreground obscure the base"
+          },
+          {
+            "polygon": [
+              [
+                0.61,
+                0.55
+              ],
+              [
+                1.0,
+                0.48
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.61,
+                1.0
+              ]
+            ],
+            "reason": "adjacent building and crane obscure the lower-right contour"
+          }
+        ],
+        "path": "references/public/torre-ypf/control4/01-city-garden-full.jpg",
+        "semantic_polylines_normalized": {
+          "crown_high": [
+            [
+              0.414,
+              0.083
+            ],
+            [
+              0.575,
+              0.079
+            ],
+            [
+              0.69,
+              0.092
+            ]
+          ],
+          "crown_low": null,
+          "garden": [
+            [
+              0.501,
+              0.157
+            ],
+            [
+              0.647,
+              0.172
+            ],
+            [
+              0.65,
+              0.29
+            ],
+            [
+              0.501,
+              0.283
+            ],
+            [
+              0.501,
+              0.157
+            ]
+          ],
+          "mass_joint": [
+            [
+              0.39,
+              0.11
+            ],
+            [
+              0.386,
+              0.748
+            ]
+          ],
+          "outer_left": [
+            [
+              0.414,
+              0.083
+            ],
+            [
+              0.39,
+              0.11
+            ],
+            [
+              0.386,
+              0.748
+            ]
+          ],
+          "outer_right": [
+            [
+              0.69,
+              0.092
+            ],
+            [
+              0.713,
+              0.132
+            ],
+            [
+              0.724,
+              0.605
+            ]
+          ]
+        },
+        "sha256": "86adf560481c14b473e2431c923c25828d48579dd4092e89c5da74bb8a30a8f4",
+        "size_px": [
+          1280,
+          1707
+        ]
+      },
+      "scoreable": false,
+      "status": "ENVELOPE_METRICS_SCOREABLE_FULL_CONTROL4_GATE_BLOCKED"
+    },
+    "C4_ELEVATED": {
+      "blocking_reasons": [
+        "Only the outer/crown envelope contour is scoreable in this cage iteration.",
+        "The full Control4 gate remains blocked until authorized Stage 2 semantic geometry exists.",
+        "The public photographs retain no complete camera calibration; the allowed similarity anchors are serialized manual annotations.",
+        "Occluded hidden contours were excluded and never extrapolated."
+      ],
+      "camera_contract": {
+        "blender_position_z_up_m": [
+          -398.799987793,
+          319.0,
+          199.399993896
+        ],
+        "blender_target_z_up_m": [
+          0.0,
+          0.0,
+          84.5
+        ],
+        "blender_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "far_m": 2000.0,
+        "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+        "lens_mm": 67.17691803,
+        "matrix_world_blender_z_up": [
+          [
+            -0.6246472,
+            0.171411932,
+            -0.761862099,
+            -398.799987793
+          ],
+          [
+            -0.780907094,
+            -0.137112185,
+            0.609413147,
+            319.0
+          ],
+          [
+            1.1e-07,
+            0.975611687,
+            0.219503537,
+            199.399993896
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "near_m": 0.10000000149011612,
+        "resolution_px": [
+          1600,
+          1600
+        ],
+        "roll_deg": 0.0,
+        "runtime_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36.0,
+        "vertical_fov_deg": 30.0,
+        "world_position_y_up_m": [
+          -367.8,
+          139.4,
+          339.0
+        ],
+        "world_target_y_up_m": [
+          31.0,
+          24.5,
+          20.0
+        ]
+      },
+      "envelope_metrics_scoreable": true,
+      "fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            0.650911199,
+            0.060153492,
+            141.981724429
+          ],
+          [
+            -0.060153492,
+            0.650911199,
+            -57.91551273
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": -5.279951554,
+        "shear": false,
+        "translation_px": [
+          141.981724429,
+          -57.91551273
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 0.65368481
+      },
+      "full_control4_gate_scoreable": false,
+      "metrics": {
+        "envelope_metrics_scoreable": true,
+        "full_control4_gate_scoreable": false,
+        "model_to_reference_p95_percent_height": 4.26707,
+        "model_visible_sample_count": 1204,
+        "normalization_height_px": 623.747282,
+        "reason_full_gate_blocked": "Stage 2 garden, base, mass-joint and facade semantic geometry are intentionally absent",
+        "reference_to_model_p95_percent_height": 6.080862,
+        "reference_visible_sample_count": 451,
+        "scope": "visible outer_left/outer_right/crown_high/crown_low only",
+        "semantic_ids": [
+          "outer_left",
+          "outer_right",
+          "crown_high",
+          "crown_low"
+        ],
+        "symmetric_maximum_percent_height": 7.901,
+        "symmetric_p50_percent_height": 1.443414,
+        "symmetric_p95_percent_height": 4.455764,
+        "symmetric_p99_percent_height": 6.751696
+      },
+      "model_mask": {
+        "axis_bottom_px": [
+          811.5,
+          1328.0
+        ],
+        "axis_top_px": [
+          911.0,
+          379.0
+        ],
+        "bbox_px": [
+          607,
+          379,
+          1003,
+          1329
+        ],
+        "outline_sample_count": 2688,
+        "path": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_ELEVATED_SILHOUETTE_MASK.png",
+        "sha256": "4d3243658b80b74c4c519eafe4a1f6b18280fe90885e02bc2824aaf777649fb2",
+        "size_px": [
+          1600,
+          1600
+        ]
+      },
+      "overlay": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_ELEVATED_DIAGNOSTIC_OVERLAY.jpg",
+      "reference": {
+        "axis_bottom_normalized": [
+          0.586,
+          0.82
+        ],
+        "axis_top_normalized": [
+          0.592,
+          0.145
+        ],
+        "exclusions_normalized": [
+          {
+            "polygon": [
+              [
+                0.0,
+                0.77
+              ],
+              [
+                1.0,
+                0.77
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "reason": "foreground roofs and adjacent towers obscure the base and left contour"
+          },
+          {
+            "polygon": [
+              [
+                0.2,
+                0.18
+              ],
+              [
+                0.52,
+                0.18
+              ],
+              [
+                0.52,
+                0.82
+              ],
+              [
+                0.2,
+                0.82
+              ]
+            ],
+            "reason": "adjacent white towers overlap the left side of the target"
+          }
+        ],
+        "path": "references/public/torre-ypf/control4/08-aerial-oblique.jpg",
+        "semantic_polylines_normalized": {
+          "crown_high": [
+            [
+              0.55,
+              0.145
+            ],
+            [
+              0.59,
+              0.135
+            ],
+            [
+              0.62,
+              0.158
+            ]
+          ],
+          "crown_low": [
+            [
+              0.516,
+              0.204
+            ],
+            [
+              0.65,
+              0.205
+            ]
+          ],
+          "garden": [
+            [
+              0.592,
+              0.235
+            ],
+            [
+              0.642,
+              0.245
+            ],
+            [
+              0.638,
+              0.358
+            ]
+          ],
+          "mass_joint": [
+            [
+              0.62,
+              0.158
+            ],
+            [
+              0.65,
+              0.31
+            ]
+          ],
+          "outer_left": [
+            [
+              0.55,
+              0.145
+            ],
+            [
+              0.516,
+              0.204
+            ],
+            [
+              0.502,
+              0.742
+            ]
+          ],
+          "outer_right": [
+            [
+              0.612,
+              0.145
+            ],
+            [
+              0.655,
+              0.285
+            ],
+            [
+              0.65,
+              0.748
+            ]
+          ]
+        },
+        "sha256": "37dc2c4e4f0d3382947eedb938da8c892717adb76ebca65ef9c3ed51b9805dac",
+        "size_px": [
+          1280,
+          924
+        ]
+      },
+      "scoreable": false,
+      "status": "ENVELOPE_METRICS_SCOREABLE_FULL_CONTROL4_GATE_BLOCKED"
+    },
+    "C4_OBLIQUE": {
+      "blocking_reasons": [
+        "Only the outer/crown envelope contour is scoreable in this cage iteration.",
+        "The full Control4 gate remains blocked until authorized Stage 2 semantic geometry exists.",
+        "The public photographs retain no complete camera calibration; the allowed similarity anchors are serialized manual annotations.",
+        "Occluded hidden contours were excluded and never extrapolated."
+      ],
+      "camera_contract": {
+        "blender_position_z_up_m": [
+          -342.899993896,
+          -342.899993896,
+          9.600000381
+        ],
+        "blender_target_z_up_m": [
+          0.0,
+          0.0,
+          76.6
+        ],
+        "blender_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "far_m": 2000.0,
+        "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+        "lens_mm": 62.773460388,
+        "matrix_world_blender_z_up": [
+          [
+            0.707106829,
+            -0.096776649,
+            -0.700452864,
+            -342.899993896
+          ],
+          [
+            -0.707106709,
+            -0.096776776,
+            -0.700452983,
+            -342.899993896
+          ],
+          [
+            -7.8e-08,
+            0.990589976,
+            -0.136862949,
+            9.600000381
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "near_m": 0.10000000149011612,
+        "resolution_px": [
+          1600,
+          1600
+        ],
+        "roll_deg": 0.0,
+        "runtime_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36.0,
+        "vertical_fov_deg": 32.0,
+        "world_position_y_up_m": [
+          -311.9,
+          -50.4,
+          -322.9
+        ],
+        "world_target_y_up_m": [
+          31.0,
+          16.6,
+          20.0
+        ]
+      },
+      "envelope_metrics_scoreable": true,
+      "fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.702373927,
+            -0.192482114,
+            -475.047582328
+          ],
+          [
+            0.192482114,
+            1.702373927,
+            -406.728081156
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": 6.450858785,
+        "shear": false,
+        "translation_px": [
+          -475.047582328,
+          -406.728081156
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 1.713221046
+      },
+      "full_control4_gate_scoreable": false,
+      "metrics": {
+        "envelope_metrics_scoreable": true,
+        "full_control4_gate_scoreable": false,
+        "model_to_reference_p95_percent_height": 9.995579,
+        "model_visible_sample_count": 2028,
+        "normalization_height_px": 1613.35605,
+        "reason_full_gate_blocked": "Stage 2 garden, base, mass-joint and facade semantic geometry are intentionally absent",
+        "reference_to_model_p95_percent_height": 8.609873,
+        "reference_visible_sample_count": 1953,
+        "scope": "visible outer_left/outer_right/crown_high/crown_low only",
+        "semantic_ids": [
+          "outer_left",
+          "outer_right",
+          "crown_high",
+          "crown_low"
+        ],
+        "symmetric_maximum_percent_height": 11.773016,
+        "symmetric_p50_percent_height": 3.543144,
+        "symmetric_p95_percent_height": 9.165686,
+        "symmetric_p99_percent_height": 10.999762
+      },
+      "model_mask": {
+        "axis_bottom_px": [
+          780.5,
+          1243.0
+        ],
+        "axis_top_px": [
+          697.0,
+          305.0
+        ],
+        "bbox_px": [
+          594,
+          305,
+          975,
+          1244
+        ],
+        "outline_sample_count": 2636,
+        "path": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_OBLIQUE_SILHOUETTE_MASK.png",
+        "sha256": "fb8a1c039922beb2d66f3af155305b212bb99c6cbf2c8c29ab4c309f211f1d22",
+        "size_px": [
+          1600,
+          1600
+        ]
+      },
+      "overlay": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_OBLIQUE_DIAGNOSTIC_OVERLAY.jpg",
+      "reference": {
+        "axis_bottom_normalized": [
+          0.48,
+          0.965
+        ],
+        "axis_top_normalized": [
+          0.51,
+          0.128
+        ],
+        "exclusions_normalized": [
+          {
+            "polygon": [
+              [
+                0.0,
+                0.865
+              ],
+              [
+                1.0,
+                0.865
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "reason": "trees obscure the base and pergola in this public crop"
+          }
+        ],
+        "path": "references/public/torre-ypf/control4/03-city-oblique.jpg",
+        "semantic_polylines_normalized": {
+          "crown_high": [
+            [
+              0.42,
+              0.155
+            ],
+            [
+              0.51,
+              0.128
+            ],
+            [
+              0.61,
+              0.16
+            ]
+          ],
+          "crown_low": [
+            [
+              0.35,
+              0.207
+            ],
+            [
+              0.65,
+              0.245
+            ],
+            [
+              0.69,
+              0.198
+            ]
+          ],
+          "garden": [
+            [
+              0.43,
+              0.17
+            ],
+            [
+              0.655,
+              0.19
+            ],
+            [
+              0.65,
+              0.27
+            ]
+          ],
+          "mass_joint": [
+            [
+              0.34,
+              0.196
+            ],
+            [
+              0.154,
+              0.875
+            ]
+          ],
+          "outer_left": [
+            [
+              0.51,
+              0.128
+            ],
+            [
+              0.34,
+              0.196
+            ],
+            [
+              0.154,
+              0.875
+            ]
+          ],
+          "outer_right": [
+            [
+              0.51,
+              0.128
+            ],
+            [
+              0.69,
+              0.198
+            ],
+            [
+              0.816,
+              0.91
+            ]
+          ]
+        },
+        "sha256": "2a91d57541b856d6d71dd853a14aef240e3e2f95d4f391da8dddb8927309bfb0",
+        "size_px": [
+          1280,
+          1927
+        ]
+      },
+      "scoreable": false,
+      "status": "ENVELOPE_METRICS_SCOREABLE_FULL_CONTROL4_GATE_BLOCKED"
+    },
+    "C4_RIVER": {
+      "blocking_reasons": [
+        "Only the outer/crown envelope contour is scoreable in this cage iteration.",
+        "The full Control4 gate remains blocked until authorized Stage 2 semantic geometry exists.",
+        "The public photographs retain no complete camera calibration; the allowed similarity anchors are serialized manual annotations.",
+        "Occluded hidden contours were excluded and never extrapolated."
+      ],
+      "camera_contract": {
+        "blender_position_z_up_m": [
+          510.399993896,
+          -15.899999619,
+          28.700000763
+        ],
+        "blender_target_z_up_m": [
+          0.0,
+          0.0,
+          79.8
+        ],
+        "blender_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "far_m": 2000.0,
+        "frame_conversion": "subtract O=(31,-60,20); runtime XYZ -> Blender XZY",
+        "lens_mm": 72.19405365,
+        "matrix_world_blender_z_up": [
+          [
+            0.03113668,
+            0.099523537,
+            0.994547904,
+            510.399993896
+          ],
+          [
+            0.999515116,
+            -0.003100329,
+            -0.030981945,
+            -15.899999619
+          ],
+          [
+            -7e-09,
+            0.995030403,
+            -0.099571817,
+            28.700000763
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "near_m": 0.10000000149011612,
+        "resolution_px": [
+          1600,
+          1600
+        ],
+        "roll_deg": 0.0,
+        "runtime_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36.0,
+        "vertical_fov_deg": 28.0,
+        "world_position_y_up_m": [
+          541.4,
+          -31.3,
+          4.1
+        ],
+        "world_target_y_up_m": [
+          31.0,
+          19.8,
+          20.0
+        ]
+      },
+      "envelope_metrics_scoreable": true,
+      "fit": {
+        "degrees_of_freedom": [
+          "translation_x",
+          "translation_y",
+          "uniform_scale",
+          "roll"
+        ],
+        "homography": false,
+        "independent_axis_scale": false,
+        "lens_correction": false,
+        "matrix_model_px_to_reference_px": [
+          [
+            1.026698518,
+            -0.024063247,
+            -5.188312475
+          ],
+          [
+            0.024063247,
+            1.026698518,
+            -192.488001074
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roll_deg": 1.342624027,
+        "shear": false,
+        "translation_px": [
+          -5.188312475,
+          -192.488001074
+        ],
+        "type": "similarity_2d",
+        "uniform_scale": 1.02698047
+      },
+      "full_control4_gate_scoreable": false,
+      "metrics": {
+        "envelope_metrics_scoreable": true,
+        "full_control4_gate_scoreable": false,
+        "model_to_reference_p95_percent_height": 10.261069,
+        "model_visible_sample_count": 1744,
+        "normalization_height_px": 986.172,
+        "reason_full_gate_blocked": "Stage 2 garden, base, mass-joint and facade semantic geometry are intentionally absent",
+        "reference_to_model_p95_percent_height": 10.282461,
+        "reference_visible_sample_count": 920,
+        "scope": "visible outer_left/outer_right/crown_high/crown_low only",
+        "semantic_ids": [
+          "outer_left",
+          "outer_right",
+          "crown_high",
+          "crown_low"
+        ],
+        "symmetric_maximum_percent_height": 10.59167,
+        "symmetric_p50_percent_height": 2.844816,
+        "symmetric_p95_percent_height": 10.276775,
+        "symmetric_p99_percent_height": 10.470028
+      },
+      "model_mask": {
+        "axis_bottom_px": [
+          815.0,
+          1312.0
+        ],
+        "axis_top_px": [
+          792.5,
+          352.0
+        ],
+        "bbox_px": [
+          671,
+          352,
+          953,
+          1313
+        ],
+        "outline_sample_count": 2482,
+        "path": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_RIVER_SILHOUETTE_MASK.png",
+        "sha256": "4b290a87b2ad8098a50cf8ced2eb8b253f3780e75da16a1d9989ffd7746d024d",
+        "size_px": [
+          1600,
+          1600
+        ]
+      },
+      "overlay": "blender/previews/VMC_TOWER_CONTROL5_CAGE_04_02_C4_RIVER_DIAGNOSTIC_OVERLAY.jpg",
+      "reference": {
+        "axis_bottom_normalized": [
+          0.625,
+          0.812
+        ],
+        "axis_top_normalized": [
+          0.625,
+          0.13
+        ],
+        "exclusions_normalized": [
+          {
+            "polygon": [
+              [
+                0.33,
+                0.65
+              ],
+              [
+                0.89,
+                0.65
+              ],
+              [
+                0.89,
+                1.0
+              ],
+              [
+                0.33,
+                1.0
+              ]
+            ],
+            "reason": "vegetation obscures the lower tower and base"
+          }
+        ],
+        "path": "references/public/torre-ypf/control4/07-river-side.jpg",
+        "semantic_polylines_normalized": {
+          "crown_high": [
+            [
+              0.614,
+              0.13
+            ],
+            [
+              0.76,
+              0.156
+            ]
+          ],
+          "crown_low": [
+            [
+              0.503,
+              0.232
+            ],
+            [
+              0.66,
+              0.201
+            ],
+            [
+              0.762,
+              0.188
+            ]
+          ],
+          "garden": null,
+          "mass_joint": [
+            [
+              0.762,
+              0.188
+            ],
+            [
+              0.762,
+              0.315
+            ]
+          ],
+          "outer_left": [
+            [
+              0.503,
+              0.232
+            ],
+            [
+              0.498,
+              0.748
+            ]
+          ],
+          "outer_right": [
+            [
+              0.762,
+              0.188
+            ],
+            [
+              0.816,
+              0.24
+            ],
+            [
+              0.82,
+              0.72
+            ]
+          ]
+        },
+        "sha256": "22f7d28f42e062354e49dfce4dbf9f48535b68b8d073c2053e1a223b6438f080",
+        "size_px": [
+          1280,
+          1446
+        ]
+      },
+      "scoreable": false,
+      "status": "ENVELOPE_METRICS_SCOREABLE_FULL_CONTROL4_GATE_BLOCKED"
+    }
+  }
+}

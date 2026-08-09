@@ -1,0 +1,36 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_RIVER_TREE_A_V1",
+  "source": {
+    "author": "Onsemeliot",
+    "url": "https://opengameart.org/content/horse-chestnut-tree",
+    "acquiredAt": "2026-08-08T22:17:29Z",
+    "files": [
+      "public/assets/approved/vegetation/vmc-river-tree-a-v1.webp"
+    ],
+    "modifications": [
+      "Downloaded the source transparent PNG published on OpenGameArt under CC0.",
+      "Resized from 2944 x 3832 to 787 x 1024, metadata stripped, and encoded as alpha WebP quality 88.",
+      "Rendered as instanced crossed alpha-tested billboards; no source pixels from restricted VMC references are embedded."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Onsemeliot"
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Repository owner request for this VMC Spatial rebuild",
+    "approvedAt": "2026-08-08T22:17:29Z"
+  },
+  "technical": {
+    "sha256": "1884846a760ff7117882a14e27571dfaeaf59adaa2db75eb0ce6a71832af72ad",
+    "triangles": 0,
+    "drawCalls": 0,
+    "maxTextureEdgePx": 1024
+  }
+}

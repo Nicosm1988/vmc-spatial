@@ -167,7 +167,76 @@ async function waitForUnifiedScene(page: Page) {
   const canvas = page.locator('canvas[data-scene-composition="unified-world"]')
   await expect(canvas).toBeVisible({ timeout: 30_000 })
   await expect(canvas).toHaveAttribute('data-interior-renderer', 'shared')
+  await expect(page.locator('.scene-loading')).toHaveCount(0, { timeout: 30_000 })
+  await page.evaluate(() => {
+    delete (
+      window as Window & {
+        __VMC_E2E_SCENE_READY_SINCE__?: number
+      }
+    ).__VMC_E2E_SCENE_READY_SINCE__
+  })
+  await page.waitForFunction(
+    () => {
+      const diagnosticsWindow = window as Window & {
+        __VMC_E2E_SCENE_READY_SINCE__?: number
+      }
+      const ready =
+        document.querySelector('.scene-loading') === null &&
+        document.querySelector('canvas[data-scene-composition="unified-world"]') !== null
+
+      if (!ready) {
+        delete diagnosticsWindow.__VMC_E2E_SCENE_READY_SINCE__
+        return false
+      }
+
+      diagnosticsWindow.__VMC_E2E_SCENE_READY_SINCE__ ??= performance.now()
+      return performance.now() - diagnosticsWindow.__VMC_E2E_SCENE_READY_SINCE__ >= 250
+    },
+    undefined,
+    { timeout: 30_000 },
+  )
   return canvas
+}
+
+async function selectQualityAndWait(page: Page, quality: 'performance' | 'balanced' | 'cinematic') {
+  const selector = page.getByLabel('Calidad gráfica')
+  await selector.selectOption(quality, { force: true })
+  await expect(selector).toHaveValue(quality)
+  await waitForUnifiedScene(page)
+  return selector
+}
+
+async function readStableCameraPose(page: Page, expectedStage: StableStage) {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () =>
+            (
+              window as Window & {
+                __VMC_CAMERA_DIAGNOSTICS__?: CameraDiagnosticsSample
+              }
+            ).__VMC_CAMERA_DIAGNOSTICS__?.stage ?? null,
+        ),
+      { message: 'pose estable publicada por la cámara', timeout: 15_000 },
+    )
+    .toBe(expectedStage)
+
+  return page.evaluate(() => {
+    const sample = (
+      window as Window & {
+        __VMC_CAMERA_DIAGNOSTICS__?: CameraDiagnosticsSample
+      }
+    ).__VMC_CAMERA_DIAGNOSTICS__
+    if (!sample) return null
+    return {
+      position: [...sample.position],
+      target: [...sample.target],
+      fovDeg: sample.fovDeg,
+      stage: sample.stage,
+      activeScene: sample.activeScene,
+    }
+  })
 }
 
 test.describe('VMC Spatial experience', () => {
@@ -215,9 +284,7 @@ test.describe('VMC Spatial experience', () => {
     await page.goto('/?diagnostics=1')
     await waitForUnifiedScene(page)
 
-    const quality = page.getByLabel('Calidad gráfica')
-    await quality.selectOption('performance', { force: true })
-    await expect(quality).toHaveValue('performance')
+    await selectQualityAndWait(page, 'performance')
     await expect
       .poll(() =>
         page.evaluate(
@@ -350,7 +417,7 @@ test.describe('VMC Spatial experience', () => {
 
     await page.goto('/')
     await waitForUnifiedScene(page)
-    await page.getByLabel('Calidad gráfica').selectOption('performance', { force: true })
+    await selectQualityAndWait(page, 'performance')
 
     const stage = page.getByTestId('scene-stage')
     const transition = page.getByLabel('Estado del recorrido cinematográfico')
@@ -432,13 +499,52 @@ test.describe('VMC Spatial experience', () => {
     await expect(page.getByRole('button', { name: 'Plano' })).toHaveClass(/active/)
   })
 
-  test('keeps the exterior-to-interior controls usable on a mobile viewport', async ({ page }) => {
+  test('exports a real non-empty PNG without retaining the live framebuffer', async ({ page }) => {
     test.setTimeout(60_000)
+
+    await page.setViewportSize({ width: 800, height: 600 })
+    await page.goto('/')
+    const canvas = await waitForUnifiedScene(page)
+    await selectQualityAndWait(page, 'balanced')
+    await page.getByRole('button', { name: 'Controles' }).click({ force: true })
+
+    const downloadPromise = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Capturar escena' }).click({ force: true })
+    const download = await downloadPromise
+    const stream = await download.createReadStream()
+    const chunks: Uint8Array[] = []
+    for await (const chunk of stream) chunks.push(new Uint8Array(chunk))
+    const byteLength = chunks.reduce((total, chunk) => total + chunk.byteLength, 0)
+    const png = new Uint8Array(byteLength)
+    let offset = 0
+    chunks.forEach((chunk) => {
+      png.set(chunk, offset)
+      offset += chunk.byteLength
+    })
+    const pngData = new DataView(png.buffer, png.byteOffset, png.byteLength)
+
+    expect(download.suggestedFilename()).toMatch(/^vmc-spatial-.*\.png$/)
+    expect([...png.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
+    expect(pngData.getUint32(16)).toBe(
+      await canvas.evaluate((element) => (element as HTMLCanvasElement).width),
+    )
+    expect(pngData.getUint32(20)).toBe(
+      await canvas.evaluate((element) => (element as HTMLCanvasElement).height),
+    )
+    expect(png.byteLength).toBeGreaterThan(10_000)
+  })
+
+  test('keeps the exterior-to-interior controls usable on a mobile viewport', async ({ page }) => {
+    test.setTimeout(120_000)
 
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
-    await waitForUnifiedScene(page)
+    const canvas = await waitForUnifiedScene(page)
+    await selectQualityAndWait(page, 'performance')
+    await canvas.evaluate((element) => {
+      element.dataset.e2eRendererIdentity = 'mobile-presentation-editor-shared'
+    })
 
     const stage = page.getByTestId('scene-stage')
     const floor16Button = page.getByRole('button', { name: /Ir al piso 16/ })
@@ -447,14 +553,92 @@ test.describe('VMC Spatial experience', () => {
     await expect(floor16Button).toBeVisible()
     await floor16Button.click({ force: true })
     await expect(stage).toContainText('Fachada · Piso 16')
+    await page.getByRole('button', { name: 'Volver a la torre completa' }).click({ force: true })
+    await expect(stage).toContainText('Exterior · Puerto Madero')
 
     const enterButton = page.getByRole('button', { name: /Entrar a la sala/ })
     await expect(enterButton).toBeVisible()
     await enterButton.click({ force: true })
 
     await expect(stage).toContainText('Sala demostrativa · Piso 16')
+    await page.getByRole('button', { name: 'Volver a la torre completa' }).click({ force: true })
+    await expect(stage).toContainText('Exterior · Puerto Madero')
+    await page.getByRole('button', { name: 'Editar 3D' }).click({ force: true })
+    await expect(page.locator('header[data-shell="editor"]')).toHaveAttribute(
+      'data-stage',
+      'exterior',
+    )
+    await expect(page.locator('canvas')).toHaveCount(1)
+    await expect(canvas).toHaveAttribute(
+      'data-e2e-renderer-identity',
+      'mobile-presentation-editor-shared',
+    )
     await expect(page.getByRole('button', { name: 'Techo' })).toBeVisible()
     await expect(page.getByTestId('cinematic-handoff')).toHaveCount(0)
+  })
+
+  test('keeps the same unified render and framing in Editor 3D and returns explicitly to Torre', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000)
+
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/?diagnostics=1')
+    const canvas = await waitForUnifiedScene(page)
+    await selectQualityAndWait(page, 'performance')
+    const stage = page.getByTestId('scene-stage')
+
+    await canvas.evaluate((element) => {
+      element.dataset.e2eRendererIdentity = 'presentation-editor-shared'
+    })
+
+    const exteriorPose = await readStableCameraPose(page, 'exterior')
+    await page.getByRole('button', { name: 'Editar 3D' }).click({ force: true })
+
+    await expect(page.locator('header[data-shell="editor"]')).toHaveAttribute(
+      'data-stage',
+      'exterior',
+    )
+    await expect(stage).toContainText('Exterior · Puerto Madero')
+    await expect(page.locator('canvas')).toHaveCount(1)
+    await expect(canvas).toHaveAttribute('data-e2e-renderer-identity', 'presentation-editor-shared')
+    expect(await readStableCameraPose(page, 'exterior')).toEqual(exteriorPose)
+
+    await page.getByRole('button', { name: 'Presentación' }).click({ force: true })
+    await expect(page.locator('.presentation-shell')).toBeVisible()
+    await page.getByRole('button', { name: 'Ir al piso 16' }).click({ force: true })
+    await expect(stage).toContainText('Fachada · Piso 16')
+
+    await page.getByRole('button', { name: 'Editar 3D' }).click({ force: true })
+    await expect(page.locator('header[data-shell="editor"]')).toHaveAttribute(
+      'data-stage',
+      'floor16',
+    )
+    await expect(stage).toContainText('Fachada · Piso 16')
+    await expect(canvas).toHaveAttribute('data-e2e-renderer-identity', 'presentation-editor-shared')
+
+    await page.getByRole('button', { name: 'Volver a la torre completa' }).click({ force: true })
+    await expect(stage).toContainText('Exterior · Puerto Madero')
+
+    await page.getByRole('button', { name: 'Presentación' }).click({ force: true })
+    await expect(page.locator('.presentation-shell')).toBeVisible()
+    await page.getByRole('button', { name: 'Entrar a la sala' }).click({ force: true })
+    await expect(stage).toContainText('Sala demostrativa · Piso 16')
+
+    await page.getByRole('button', { name: 'Editar 3D' }).click({ force: true })
+    await expect(page.locator('header[data-shell="editor"]')).toHaveAttribute(
+      'data-stage',
+      'interior',
+    )
+    await expect(stage).toContainText('Sala demostrativa · Piso 16')
+    await expect(canvas).toHaveAttribute('data-e2e-renderer-identity', 'presentation-editor-shared')
+
+    await page.getByRole('button', { name: 'Volver a la torre completa' }).click({ force: true })
+    await expect(stage).toContainText('Exterior · Puerto Madero')
+    await expect(page.locator('canvas')).toHaveCount(1)
+    await expect(canvas).toHaveAttribute('data-scene-composition', 'unified-world')
+    await expect(canvas).toHaveAttribute('data-interior-renderer', 'shared')
   })
 
   test('keeps one world while walking and returning from the room to the tower', async ({
@@ -462,13 +646,33 @@ test.describe('VMC Spatial experience', () => {
   }) => {
     test.setTimeout(190_000)
 
+    await page.setViewportSize({ width: 800, height: 600 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/?diagnostics=1')
 
     const canvas = await waitForUnifiedScene(page)
+    // This scenario exercises interaction/state continuity, not visual quality.
+    // Keep SwiftShader work bounded so the complete round trip does not consume
+    // the test timeout before the final editor assertions.
+    await selectQualityAndWait(page, 'performance')
+    await expect(page.getByLabel('Calidad gráfica')).toHaveValue('performance')
 
     await page.getByRole('button', { name: /Entrar a la sala/ }).click({ force: true })
     await expect(page.getByTestId('scene-stage')).toContainText('Sala demostrativa · Piso 16')
+
+    // Regression: Drei's blending occlusion used to rewrite the canvas to
+    // z-index 50 / pointer-events none after this exact round trip, hiding all UI.
+    await page.getByRole('button', { name: /Ir al piso 16/ }).click({ force: true })
+    await expect(page.getByTestId('scene-stage')).toContainText('Fachada · Piso 16')
+    await page.getByRole('button', { name: /Entrar a la sala/ }).click({ force: true })
+    await expect(page.getByTestId('scene-stage')).toContainText('Sala demostrativa · Piso 16')
+    await expect(page.getByLabel('VMC Spatial Studio')).toBeVisible()
+    const canvasStacking = await canvas.evaluate((element) => ({
+      pointerEvents: getComputedStyle(element).pointerEvents,
+      zIndex: getComputedStyle(element).zIndex,
+    }))
+    expect(canvasStacking.pointerEvents).not.toBe('none')
+    expect(canvasStacking.zIndex).not.toBe('50')
 
     const before = await page.evaluate(
       () =>
@@ -510,7 +714,7 @@ test.describe('VMC Spatial experience', () => {
     await expect(canvas).toHaveCount(1)
     await expect(canvas).toHaveAttribute('data-scene-composition', 'unified-world')
 
-    const exteriorStablePosition = [-119.4, 78.4, 240] as const
+    const exteriorStablePosition = [-299, -42, 20] as const
     await expect
       .poll(
         () =>
@@ -544,6 +748,16 @@ test.describe('VMC Spatial experience', () => {
     expect(returnedPosition?.[1]).toBeCloseTo(exteriorStablePosition[1], 1)
     expect(returnedPosition?.[2]).toBeCloseTo(exteriorStablePosition[2], 1)
 
+    const sectionButton = page.getByRole('button', { name: 'Sección off' })
+    await expect(canvas).toHaveAttribute('data-section-mode', 'none')
+    await sectionButton.click({ force: true })
+    await expect(canvas).toHaveAttribute('data-section-mode', 'horizontal')
+    await page.getByRole('button', { name: 'Sección H' }).click({ force: true })
+    await expect(canvas).toHaveAttribute('data-section-mode', 'vertical')
+    await page.getByRole('button', { name: 'Sección V' }).click({ force: true })
+    await expect(canvas).toHaveAttribute('data-section-mode', 'none')
+
+    await page.getByRole('button', { name: 'Controles' }).click({ force: true })
     await page.getByRole('button', { name: 'Cenital' }).click({ force: true })
     await expect
       .poll(() =>
@@ -571,8 +785,11 @@ test.describe('VMC Spatial experience', () => {
             ).__VMC_CAMERA_DIAGNOSTICS__?.position[1],
         ),
       )
-      .toBeCloseTo(78.4, 1)
+      .toBeCloseTo(exteriorStablePosition[1], 1)
 
+    // The inspector intentionally collapses at the compact breakpoint. Restore
+    // the desktop viewport before validating the editor's object list/details.
+    await page.setViewportSize({ width: 1280, height: 720 })
     await page.getByRole('button', { name: 'Editar 3D' }).click({ force: true })
     await expect(page.locator('.editing-hud')).toBeVisible()
     await expect(canvas).toHaveAttribute('data-interior-renderer', 'shared')
@@ -622,5 +839,160 @@ test.describe('VMC Spatial experience', () => {
       body: JSON.stringify(metrics, null, 2),
       contentType: 'application/json',
     })
+  })
+
+  test('round-trips the editable document through the real JSON controls and refresh', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000)
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await waitForUnifiedScene(page)
+    await page.getByRole('button', { name: 'Editar 3D' }).click({ force: true })
+
+    await page.getByText('Archivo', { exact: true }).click({ force: true })
+    const downloadPromise = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Exportar JSON' }).click({ force: true })
+    const download = await downloadPromise
+    const stream = await download.createReadStream()
+    const chunks: Uint8Array[] = []
+    for await (const chunk of stream) chunks.push(new Uint8Array(chunk))
+    const exportedBytes = new Uint8Array(
+      chunks.reduce((total, chunk) => total + chunk.byteLength, 0),
+    )
+    let offset = 0
+    chunks.forEach((chunk) => {
+      exportedBytes.set(chunk, offset)
+      offset += chunk.byteLength
+    })
+    const exportedText = new TextDecoder().decode(exportedBytes)
+    const exported = JSON.parse(exportedText) as { schema?: string }
+
+    expect(download.suggestedFilename()).toMatch(/^vmc-piso16-\d+\.json$/)
+    expect(exported.schema).toBe('vmc-spatial/6')
+
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'vmc-piso16-round-trip.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(exportedText),
+    })
+    await expect(page.locator('.toast')).toHaveText('Configuración importada')
+
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const persisted = localStorage.getItem('vmc-spatial:doc:v15')
+          return persisted ? (JSON.parse(persisted) as { schema?: string }).schema : null
+        }),
+      )
+      .toBe('vmc-spatial/6')
+
+    await page.reload()
+    await waitForUnifiedScene(page)
+    await page.getByRole('button', { name: 'Editar 3D' }).click({ force: true })
+    await expect(page.locator('header[data-shell="editor"]')).toBeVisible()
+    await expect(page.locator('canvas[data-scene-composition="unified-world"]')).toHaveCount(1)
+  })
+
+  test('completes five round trips without material renderer or retained heap growth', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(360_000)
+
+    await page.setViewportSize({ width: 800, height: 600 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/?diagnostics=1')
+    await waitForUnifiedScene(page)
+    await selectQualityAndWait(page, 'performance')
+
+    const cdp = await page.context().newCDPSession(page)
+    const samples: Array<{
+      cycle: number
+      renderer: Pick<SceneMetrics, 'calls' | 'triangles' | 'geometries' | 'textures' | 'programs'>
+      jsHeapUsedBytes: number
+      jsHeapTotalBytes: number
+    }> = []
+
+    for (let cycle = 1; cycle <= 5; cycle += 1) {
+      await page.getByRole('button', { name: /Ir al piso 16/ }).click({ force: true })
+      await expect(page.getByTestId('scene-stage')).toContainText('Fachada · Piso 16')
+      await readMetrics(page, 'floor16')
+
+      await page.getByRole('button', { name: /Entrar a la sala/ }).click({ force: true })
+      await expect(page.getByTestId('scene-stage')).toContainText('Sala demostrativa · Piso 16')
+      await readMetrics(page, 'interior')
+
+      await page.getByRole('button', { name: /Ir al piso 16/ }).click({ force: true })
+      await expect(page.getByTestId('scene-stage')).toContainText('Fachada · Piso 16')
+
+      await page.getByRole('button', { name: 'Volver a la torre completa' }).click({ force: true })
+      await expect(page.getByTestId('scene-stage')).toContainText('Exterior · Puerto Madero')
+      const renderer = await readMetrics(page, 'exterior')
+
+      // Force a collection between like-for-like stable exterior samples. This
+      // makes retained heap growth observable without confusing normal GC timing
+      // with a leak. Renderer resource counts remain the primary WebGL signal.
+      await cdp.send('HeapProfiler.collectGarbage')
+      const heap = await cdp.send('Runtime.getHeapUsage')
+      samples.push({
+        cycle,
+        renderer: {
+          calls: renderer.calls,
+          triangles: renderer.triangles,
+          geometries: renderer.geometries,
+          textures: renderer.textures,
+          programs: renderer.programs,
+        },
+        jsHeapUsedBytes: heap.usedSize,
+        jsHeapTotalBytes: heap.totalSize,
+      })
+    }
+
+    const postWarmup = samples.slice(1)
+    const retainedHeapStepThresholdBytes = 256 * 1024
+    const retainedHeapAllowanceBytes = 4 * 1024 * 1024
+    await testInfo.attach('five-round-trip-memory', {
+      body: JSON.stringify(
+        {
+          rendererResourcePolicy: 'exactly stable after first loading cycle',
+          retainedHeapStepThresholdBytes,
+          retainedHeapAllowanceBytes,
+          samples,
+        },
+        null,
+        2,
+      ),
+      contentType: 'application/json',
+    })
+
+    for (const key of ['geometries', 'textures', 'programs'] as const) {
+      const values = postWarmup.map((sample) => sample.renderer[key])
+      expect(
+        Math.max(...values) - Math.min(...values),
+        `${key} WebGL no crece después del primer recorrido de carga`,
+      ).toBe(0)
+    }
+
+    const retainedHeap = postWarmup.map((sample) => sample.jsHeapUsedBytes)
+    const retainedHeapDeltas = retainedHeap
+      .slice(1)
+      .map((value, index) => value - retainedHeap[index]!)
+    // Chromium, React and the Playwright injected world retain small bounded
+    // caches while warming up. A leak must therefore show material growth on
+    // every post-warm-up leg, not sub-megabyte GC/caching noise alone.
+    const materiallyIncreasing = retainedHeapDeltas.every(
+      (delta) => delta > retainedHeapStepThresholdBytes,
+    )
+    expect(
+      materiallyIncreasing,
+      `crecimiento material por recorrido: ${retainedHeapDeltas.join(', ')}`,
+    ).toBe(false)
+
+    const heapGrowthAfterWarmup = retainedHeap.at(-1)! - retainedHeap[0]!
+    expect(
+      heapGrowthAfterWarmup,
+      `crecimiento retenido tras warm-up: ${heapGrowthAfterWarmup} bytes`,
+    ).toBeLessThan(retainedHeapAllowanceBytes)
   })
 })

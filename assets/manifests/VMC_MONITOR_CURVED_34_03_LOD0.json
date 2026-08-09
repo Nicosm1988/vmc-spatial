@@ -1,0 +1,53 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_MONITOR_CURVED_34_03_LOD0",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_MONITOR_CURVED_34_03.blend",
+      "blender/scripts/generate_monitor_curved_34_03.py",
+      "blender/exports/VMC_MONITOR_CURVED_34_03_LOD0.working.glb",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_FRONT_3Q_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_FRONT_3Q_PBR.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_FRONT_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_FRONT_PBR.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_REAR_3Q_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_REAR_3Q_PBR.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_SIDE_CLAY.png",
+      "blender/previews/VMC_MONITOR_CURVED_34_03_LOD0_SIDE_PBR.png"
+    ],
+    "modifications": [
+      "Authored from scratch by deterministic Blender scripts at 1 unit = 1 metre.",
+      "Generic unbranded 34-inch-class curved monitor; no manufacturer mesh, logo or texture embedded.",
+      "Restricted user photographs and quarantined assets are not read, imported or referenced by the generator.",
+      "Approximate observable proportions only; measurements and SKU remain DEMO / NO VERIFICADO.",
+      "Iteration 03 corrects the screen to an 811.4 x 360.7 mm 21:9-class envelope with a 797.22 x 333.72 mm active area and 1800 mm radius.",
+      "The screen centre is 270 mm above the desk-contact pivot; rear mount, stem, vents and base were re-authored to that vertical contract.",
+      "The rear shell, low-profile mount boss and compact three-foot stand remain generic and unbranded.",
+      "The asset is consolidated into four semantic PBR materials for instancing review.",
+      "The root contract stays desk-contact centre with +Z glTF front; no layout, runtime or placement transform is modified.",
+      "Working GLB only; not copied to public, registered in runtime or approved for production."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "149c4e3e50e4de9b0f9d694afb9fbaad6d1084e973b253e88b89a55e60132b64",
+    "triangles": 3316,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

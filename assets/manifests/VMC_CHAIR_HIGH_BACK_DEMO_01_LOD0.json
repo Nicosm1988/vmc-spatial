@@ -1,0 +1,67 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural DEMO asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_HIGH_BACK_DEMO_01.blend",
+      "blender/scripts/generate_chair_high_back_demo.py",
+      "blender/exports/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0.working.glb",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD0_CLAY_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD1_CLAY_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_01_LOD2_CLAY_THREE_QUARTER.png"
+    ],
+    "modifications": [
+      "Authored from scratch by a deterministic Blender script at 1 unit = 1 metre.",
+      "Generic unbranded high-back chair; no logos, manufacturer mesh or manufacturer texture embedded.",
+      "Restricted user photos and the private manufacturer GLB are not read, imported or referenced by the generator.",
+      "Approximate visual proportions only; measurements and SKU remain DEMO / NO VERIFICADO.",
+      "Continuous suspension sheet, thin perimeter frame, original rear Y-spine, adjustable-arm approximation, gas lift and five-spoke caster base.",
+      "LOD 0 consolidated into four semantic PBR materials for future instancing review.",
+      "Original 64 px woven alpha pattern generated in Blender and embedded in the GLB.",
+      "Runtime adaptation contract: reuse chairSeats position and rotation, set complete-chair root scale to [1,1,1], and ignore legacy seat-box scale [0.5,0.09,0.48]."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural DEMO asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "2db37669cf865cf6c1fd9dd2557073853dc9edd1df5f7be6c4d19ca096eb0d5d",
+    "triangles": 2208,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 64
+  }
+}

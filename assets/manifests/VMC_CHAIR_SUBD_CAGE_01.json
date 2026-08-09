@@ -1,0 +1,46 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_SUBD_CAGE_01",
+  "source": {
+    "author": "VMC Spatial",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_SUBD_CAGE_01.blend",
+      "blender/scripts/generate_chair_subd_cage_01.py",
+      "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_THREE_QUARTER.png",
+      "blender/exports/VMC_CHAIR_SUBD_CAGE_01_validation.json"
+    ],
+    "modifications": [
+      "Authored from scratch in Blender at 1 unit = 1 metre using explicit polygon control cages.",
+      "Catmull-Clark subdivision, solidify and explicit retopology were applied without curve objects, path sweeps or imported topology.",
+      "Original generic unbranded high-back task-chair source; no imported model, texture or logo.",
+      "Continuous suspension, physical seat bucket, high-back perimeter frame, rear Y load path, adjustable arms and five-star rolling base.",
+      "Three bounded clay iterations were inspected in four fixed 1200 px cameras.",
+      "The final hypothesis scored 3.96 average; front rail-cap artifacts and unresolved layered seat construction freeze it as FAIL without GLB, LOD or runtime integration.",
+      "No perspective silhouette overlay was created because reference camera intrinsics and scale are unknown."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial; project-original redistributable source asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "2a11787842dae5846526b4be752a415ee981b896253fd1916866c0f2f4bf6c26",
+    "triangles": 10180,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "assetId": "VMC_VIDEOWALL_HORIZONTAL_55_01",
+  "status": "VISUAL_PASS_GOLDEN_READY",
+  "orientation": {
+    "blenderFront": "-Y",
+    "gltfFront": "+Z",
+    "pivot": "wall-contact centre"
+  },
+  "dimensionsMetres": {
+    "outer": [
+      1.215,
+      0.692,
+      0.064
+    ],
+    "active": [
+      1.196,
+      0.67275
+    ],
+    "activeAspect": 1.777778
+  },
+  "geometry": {
+    "triangles": 7428,
+    "meshObjects": 5,
+    "estimatedDrawCalls": 5,
+    "casingScreenAndFormatPreservedFromI2": true,
+    "previousI2Triangles": 5104,
+    "i3BracketRevision": "four-fixation plate; two rails; top hooks; bottom locks; interface pads",
+    "boundsBlender": {
+      "min": [
+        -0.6075,
+        -0.071,
+        -0.346
+      ],
+      "max": [
+        0.6075,
+        0.05,
+        0.346
+      ],
+      "dimensions": [
+        1.215,
+        0.121,
+        0.692
+      ]
+    }
+  },
+  "files": {
+    "blend": "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01.blend",
+    "blendSha256": "cb93e53597990f601c30d0a9057268607ba4ce55058edd65da42c89dd58b6de8",
+    "workingGlb": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD0.working.glb",
+    "workingGlbSha256": "14aff6d3cbc9324b97b2b3fa7647b00911c0ad277428109a28bb2d75b09d5d13",
+    "dashboardTexture": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_atlas_2048x1024.png",
+    "dashboardTextureSha256": "c7834772eca4855d669cd747796dc31f15419004f48a694ab1e2814a4294d026",
+    "dashboardPrimaryVariantSource": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v01.png",
+    "dashboardPrimaryVariantSourceSha256": "703bb378e3340f9001ac2bc8c3f9b56bace99c8f05294e1d6b5d34ddd9ed68de",
+    "dashboardVariants": [
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v01.png",
+        "sha256": "703bb378e3340f9001ac2bc8c3f9b56bace99c8f05294e1d6b5d34ddd9ed68de"
+      },
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v02.png",
+        "sha256": "fb647e713e1725e1ed50bfd0ae56d958e4823df50f1a1a57f1d4a19043fcd225"
+      },
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v03.png",
+        "sha256": "89e940b35130e2aac8b24e7c23dc766a2b806541d04389f7a27822822a8aee57"
+      },
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v04.png",
+        "sha256": "99adcc3d707253a2cd266f1aa4a5a43d0b83aabc87182aeab1389618c0d0410a"
+      },
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v05.png",
+        "sha256": "f51463380bd81137969a3466be985935bb42540ce9e6491117d8d707387e0f29"
+      },
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v06.png",
+        "sha256": "3cd5aa2b67cc4a431d83b56bd635df5800cabe9ca73cbace21243dd1bac172e5"
+      },
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v07.png",
+        "sha256": "9aa5e635d5bae545bfc437dc993ac70ce51bde774d35e2d67c708579cf4d67ee"
+      },
+      {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v08.png",
+        "sha256": "e8d57919b214f9f16a7dd14adb64f69e409cb9e1389cb3308b960fed349c9250"
+      }
+    ]
+  },
+  "material": {
+    "iteration": 3,
+    "classification": "dielectric emissive display glass",
+    "shaderPreservedFromI2": true,
+    "metallic": 0.0,
+    "roughness": 0.29,
+    "ior": 1.45,
+    "specularIorLevel": 0.34,
+    "coatWeight": 0.06,
+    "coatRoughness": 0.34,
+    "emissionStrength": 0.82,
+    "dashboard": {
+      "provenance": "Original VMC procedural bitmap; no private or third-party input",
+      "dimensionsPx": [
+        1024,
+        576
+      ],
+      "aspect": "16:9",
+      "coordinatedVariantCount": 8,
+      "containsTextOrLogo": false,
+      "atlas": {
+        "dimensionsPx": [
+          2048,
+          1024
+        ],
+        "tileGrid": [
+          4,
+          2
+        ],
+        "tileCellPx": [
+          512,
+          512
+        ],
+        "dashboardContentPx": [
+          512,
+          288
+        ],
+        "sharedTexture": true
+      }
+    }
+  },
+  "mount": {
+    "wallFixations": 4,
+    "verticalRails": 2,
+    "topHooks": 2,
+    "bottomLocks": 2,
+    "loadPathVisible": true
+  },
+  "gate": "I3 visual method frozen after independent PASS 4.44/5. Optimized LOD and golden outputs remain offline; no public/runtime/AssetRegistry/room integration.",
+  "evidence": {
+    "renderEngine": "Blender 5.2.0 LTS BLENDER_EEVEE",
+    "colorManagement": "AgX Medium High Contrast; exposure -0.15",
+    "lighting": "Three rectangular studio softboxes plus one rear bracket rake; screen-facing specular factors 0.10/0.05",
+    "views": [
+      {
+        "path": "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_FRONT.png",
+        "sha256": "30aa68d61ff316f7a0208dc33a77ba85b667db5c153a57fd03f239a03bcaac57",
+        "kind": "single-asset"
+      },
+      {
+        "path": "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_THREE_QUARTER.png",
+        "sha256": "0dbd4b56c11d4abce3e6fe398c0ffd195f680acea55ce0893d2ae1f51dd9ec86",
+        "kind": "single-asset"
+      },
+      {
+        "path": "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_SIDE.png",
+        "sha256": "11aab363b98efe4a7d50a61bdc1f3fc7aecd765b991523b8a64f8dc6eb70574a",
+        "kind": "single-asset"
+      },
+      {
+        "path": "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_REAR.png",
+        "sha256": "a104891954458d3340a73bc55c5d1112d27d4f9cdb3b78ac36325e320d6f2777",
+        "kind": "single-asset"
+      },
+      {
+        "path": "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_ARRAY_4X2.png",
+        "sha256": "579a7fc05f7c3b238f4bb48400cffad065db8f19e2d0991a3cc6c45dd5b25635",
+        "kind": "representative-array"
+      }
+    ],
+    "contactSheet": {
+      "path": "output/playwright/integrated-audit/videowall-horizontal-55-01-contact-sheet.jpg",
+      "sha256": "7d9cffb00b2841773088f5babfb4a63f3e7d5487c675b155c776ced7b5b3895b"
+    },
+    "arrayValidation": {
+      "columns": 4,
+      "rows": 2,
+      "displayCount": 8,
+      "casingToCasingSeamMetres": 0.004,
+      "targetSeamRangeMetres": [
+        0.003,
+        0.006
+      ],
+      "linkedNonScreenGeometry": true,
+      "groupSpecificScreenUvBuffers": true,
+      "sharedAtlas": {
+        "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_atlas_2048x1024.png",
+        "sha256": "c7834772eca4855d669cd747796dc31f15419004f48a694ab1e2814a4294d026",
+        "dimensionsPx": [
+          2048,
+          1024
+        ]
+      },
+      "uniqueCoordinatedDashboardVariants": 8,
+      "repeatedFullDashboard": false,
+      "dashboardVariantFiles": [
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v01.png",
+          "sha256": "703bb378e3340f9001ac2bc8c3f9b56bace99c8f05294e1d6b5d34ddd9ed68de"
+        },
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v02.png",
+          "sha256": "fb647e713e1725e1ed50bfd0ae56d958e4823df50f1a1a57f1d4a19043fcd225"
+        },
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v03.png",
+          "sha256": "89e940b35130e2aac8b24e7c23dc766a2b806541d04389f7a27822822a8aee57"
+        },
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v04.png",
+          "sha256": "99adcc3d707253a2cd266f1aa4a5a43d0b83aabc87182aeab1389618c0d0410a"
+        },
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v05.png",
+          "sha256": "f51463380bd81137969a3466be985935bb42540ce9e6491117d8d707387e0f29"
+        },
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v06.png",
+          "sha256": "3cd5aa2b67cc4a431d83b56bd635df5800cabe9ca73cbace21243dd1bac172e5"
+        },
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v07.png",
+          "sha256": "9aa5e635d5bae545bfc437dc993ac70ce51bde774d35e2d67c708579cf4d67ee"
+        },
+        {
+          "path": "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v08.png",
+          "sha256": "e8d57919b214f9f16a7dd14adb64f69e409cb9e1389cb3308b960fed349c9250"
+        }
+      ],
+      "previewOnly": true
+    },
+    "artifactInspection": {
+      "status": "PASS",
+      "circularHotspotOrClippedReflectionObserved": false,
+      "dashboardUvClippingObserved": false,
+      "arraySeamCollisionObserved": false,
+      "repeatedFullDashboardObserved": false,
+      "vesaLoadPathOcclusionObserved": false
+    }
+  },
+  "visualGate": {
+    "status": "I3_FINAL_BUILDER_VISUAL_PASS",
+    "requiredMinimumPerCategory": 4.0,
+    "requiredAverage": 4.2,
+    "iteration": 3,
+    "scope": "I3 final: dashboard density/variants, VESA load path and 4 mm array seam; casing/shader preserved",
+    "failurePolicy": "Freeze this method if any category is below 4.0 or average is below 4.2.",
+    "scoresOutOf5": {
+      "formatAndCasingFidelity": 4.8,
+      "dielectricMaterialAndReflection": 4.6,
+      "dashboardOperationalDensity": 4.4,
+      "dashboardVariantCoordination": 4.7,
+      "vesaMountCredibilityAndLoadPath": 4.4,
+      "arrayBezelAndFourMillimetreSeams": 4.7,
+      "rearAndDepthReadability": 4.5,
+      "reflectionAndArtifactControl": 4.7
+    },
+    "average": 4.6,
+    "minimum": 4.4,
+    "pass": true,
+    "methodDisposition": "I3 final passed the builder gate and independent gate; the visual method is frozen with no fourth iteration.",
+    "reviewAuthority": "builder self-review plus independent FINAL I3 visual gate"
+  },
+  "independentGate": {
+    "status": "PASS",
+    "scoreOutOf5": 4.44,
+    "minimumRequired": 4.1,
+    "methodFrozen": true,
+    "scope": "I3 final display geometry, material, dashboard variants, mount credibility and 4 mm array seams",
+    "record": "FINAL I3 PASS 4.44/5 supplied by the independent gate handoff"
+  },
+  "optimizationGate": {
+    "status": "VISUAL_PASS_GOLDEN_READY",
+    "lodValidation": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_lods_validation.json",
+    "goldenWebglScreenshot": "output/playwright/integrated-audit/videowall-horizontal-55-01-golden-webgl-ab.png",
+    "goldenWebglScreenshotSha256": "81c361f6fb2fcf198a7ca2612f407060dd8da25a79c8b7ea9c6893fa4d57a479",
+    "sandbox": "tooling/sandbox/videowall-golden/",
+    "runtimeIntegration": false,
+    "distributionApproved": false
+  }
+}

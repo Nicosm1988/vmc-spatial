@@ -1,0 +1,50 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2",
+  "source": {
+    "author": "VMC Spatial Studio; original asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2.blend",
+      "blender/scripts/build_videowall_horizontal_55_01_lods.py",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2.working.glb",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_lods_validation.json",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2_RUNTIME_PHYSICAL_validation.json",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2_integrated_ab.json",
+      "tools/build-room-distance-runtime-assets.mjs",
+      "src/scene/interior/roomDistanceLod.ts",
+      "public/assets/approved/models/vmc-videowall-horizontal-55-01-lod2-physical.glb",
+      "output/playwright/integrated-audit/videowall-horizontal-55-01-golden-webgl-ab.png"
+    ],
+    "modifications": [
+      "Derived physically from the reviewed I3 LOD0 while preserving its exact bounds, wall-contact pivot, orientation and physical material groups.",
+      "Retained the casing, bezel, rear service volume, wall plate, two-rail mount silhouette and status indicator.",
+      "Removed manufactured edge bevels, rear vents and IO detail, wall fastener heads, hooks and locks for distant use.",
+      "The reproducible runtime derivative removes the glass mesh and unused atlas, leaving exactly four meshes, 72 triangles, four materials, zero textures and zero images.",
+      "Runtime dashboard planes provide one active surface per display and eight coordinated variants without a coplanar duplicate.",
+      "The independent integrated room-distance review passed at 4.54/5 with a 4.2 minimum category for all 98 modules.",
+      "The distance policy enters LOD2 at 4.5 metres and returns to procedural geometry at 3.5 metres, providing a one-metre hysteresis deadband.",
+      "KTX2 is not applicable because the physical runtime derivative contains no textures or images."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original redistributable asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Independent integrated 98-module room-distance review plus repository-owner rebuild authorization",
+    "approvedAt": "2026-08-09T10:30:00Z"
+  },
+  "technical": {
+    "sha256": "3e1b98cf75c2bc9c2612b53c601a642e1732c4eedb5ffd0def37f6b2a4505607",
+    "triangles": 72,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

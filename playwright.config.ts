@@ -10,7 +10,15 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:4399',
-    trace: 'retain-on-failure',
+    // Continuous trace screenshots force WebGL readbacks and can stall
+    // SwiftShader for tens of seconds. CI already retries once, so capture a
+    // lightweight action/source trace only on that diagnostic retry.
+    trace: {
+      mode: 'on-first-retry',
+      screenshots: false,
+      snapshots: false,
+      sources: true,
+    },
     screenshot: 'only-on-failure',
     reducedMotion: 'no-preference',
   },

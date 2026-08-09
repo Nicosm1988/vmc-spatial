@@ -1,0 +1,45 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_SUSPENSION_HIGH_BACK_01",
+  "source": {
+    "author": "VMC Spatial",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_SUSPENSION_HIGH_BACK_01.blend",
+      "blender/scripts/generate_chair_suspension_high_back_01.py",
+      "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_CLAY_THREE_QUARTER.png",
+      "blender/exports/VMC_CHAIR_SUSPENSION_HIGH_BACK_01_validation.json"
+    ],
+    "modifications": [
+      "Authored from scratch in Blender at 1 unit = 1 metre.",
+      "Original generic unbranded high-back task-chair source; no imported model, texture, logo or proprietary topology.",
+      "Closed continuous suspension surface, fine perimeter rails, integrated rear Y load path, compact adjustable arms and five-star rolling base.",
+      "Three bounded clay iterations were generated and inspected in four fixed 1200 px cameras.",
+      "The final manual parametric-surface hypothesis scored 3.7 for silhouette and 3.9 for proportion; it is frozen as FAIL and has no working GLB or runtime integration.",
+      "Written dimensional envelope is approximate and remains DEMO / NO VERIFICADO."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial; project-original redistributable source asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "4a692c3da904384da67b6cf37428934256de9398898563a9ea0f3de75b9702f6",
+    "triangles": 6692,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

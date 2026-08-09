@@ -1,15 +1,33 @@
 import type { CamApiRef } from '../scene/cameraTypes'
 import { useExperienceStore } from '../state/useExperienceStore'
 
-export default function CameraPanel({ camApi }: { camApi: CamApiRef }) {
+export default function CameraPanel({
+  camApi,
+  onClose,
+}: {
+  camApi: CamApiRef
+  onClose?: () => void
+}) {
   const camera = () => camApi.current
   const transitioning = useExperienceStore((state) => state.transition !== null)
+  const stage = useExperienceStore((state) => state.stage)
 
   return (
     <div className="campanel">
       <div className="cp-title">
         <span>Navegación espacial</span>
-        <small>Doble clic · WASD</small>
+        {onClose ? (
+          <button
+            type="button"
+            className="cp-close"
+            onClick={onClose}
+            aria-label="Cerrar controles"
+          >
+            Cerrar
+          </button>
+        ) : (
+          <small>Doble clic · WASD</small>
+        )}
       </div>
       <div className="cp-grid">
         <button
@@ -83,6 +101,24 @@ export default function CameraPanel({ camApi }: { camApi: CamApiRef }) {
           Reset
         </button>
       </div>
+      {stage === 'interior' ? (
+        <div className="cp-row" aria-label="Focos interiores">
+          <button
+            disabled={transitioning}
+            aria-label="Enfocar isla de trabajo"
+            onClick={() => camera().focus?.('workstation')}
+          >
+            Isla
+          </button>
+          <button
+            disabled={transitioning}
+            aria-label="Enfocar videowall"
+            onClick={() => camera().focus?.('videowall')}
+          >
+            Videowall
+          </button>
+        </div>
+      ) : null}
       <p className="cp-help">
         Arrastrá para desplazarte · botón derecho para orbitar · Shift + doble clic para volver.
       </p>

@@ -1,15 +1,15 @@
 # VMC Spatial Studio
 
-Gemelo digital validado 2D/3D de la sala VMC · Piso 16 en la Torre YPF, Puerto Madero. Permite explorar el exterior e interior del edificio y editar la distribución espacial de la sala. Construido con React, TypeScript, Vite, Three.js, React Three Fiber y Drei.
+Prototipo arquitectónico 2D/3D `DEMO / NO VERIFICADO` de una sala VMC en el piso 16 de la Torre YPF, Puerto Madero. Permite explorar el exterior y el interior en un mismo mundo y editar la distribución espacial. Está construido con React, TypeScript, Vite, Three.js, React Three Fiber y Drei.
 
-> **Fuente de diseño:** las fotografías autorizadas por el propietario del proyecto sirven como fuente de verdad visual para estructura, colores, materiales y disposición. Los materiales PBR se calibran contra estas referencias. No se extrae ni publica contenido operacional de las pantallas/dashboards visibles en las fotos.
+> **Estado de evidencia:** las imágenes aportadas por el usuario son referencias restringidas, no una validación métrica ni una licencia de publicación. No se incorporan al runtime y cualquier dato operacional visible queda fuera del modelo.
 
 ## Qué incluye la base actual
 
 - Vista 3D WebGL unificada: torre y piso 16 permanecen en el mismo `Canvas` y marco mundial, con iluminación y postprocesado opcional.
 - Exterior procedural con dos volúmenes abstractos, jardín alto y un sitio conceptual sin edificios circundantes; permanecen suelo/plaza, vegetación, paseo, calle, agua y pérgola.
 - Plano secuencia tokenizado exterior → piso 16 → interior sobre una curva compartida y continua; el handoff cambia el foco semántico, no el árbol renderizado, y no usa portal, velo opaco ni pausas.
-- Interior procedural e instanciado compartido por presentación y edición: 130 puestos, 176 sillas, 130 monitores y 98 pantallas de videowall. El editor agrega proxies de interacción sobre el mismo renderer.
+- Interior compartido por presentación y edición: geometría procedural más GLB aprobados por distancia, con `176` sillas, `130` monitores y `98` pantallas de videowall exactas. El editor agrega proxies de interacción sobre el mismo renderer.
 - Entrada central DEMO de dos hojas corredizas, pantalla hero enfrentada y oficina principal de punta con mesa larga; fueron restauradas desde feedback/historial y no constituyen evidencia física.
 - Navegación `MapControls`: pan, órbita, zoom al cursor, doble clic/doble toque, `W/A/S/D`, flechas y `Q/E`, además de rutas guiadas y fallback de movimiento reducido.
 - Accesos de cámara para entrar a la sala, vista cenital, reinicio y captura PNG local marcada `DEMO · NO VERIFICADO`.
@@ -22,7 +22,7 @@ Gemelo digital validado 2D/3D de la sala VMC · Piso 16 en la Torre YPF, Puerto 
 - Snap de movimiento, modos explorar/editar y capas analíticas demostrativas.
 - Guardado local, reset, importación JSON validada y exportación.
 
-La persistencia de esta etapa usa almacenamiento local del navegador. Dexie/IndexedDB, undo/redo robusto, colisiones, un modo peatonal completo y WebGPU todavía forman parte del roadmap.
+La persistencia de esta etapa usa almacenamiento local del navegador. Dexie/IndexedDB, undo/redo robusto, colisiones peatonales/volumétricas completas, un modo peatonal dedicado y WebGPU todavía forman parte del roadmap; el avance actual ya aplica raycast y clearance básico.
 
 ## Inicio rápido
 
@@ -57,6 +57,9 @@ npm run test:e2e
 # Todos los controles rápidos del repositorio
 npm run check
 
+# Captura WebM de la aplicación real en Chromium local
+npm run capture:cinematic
+
 # Build de producción y vista previa local
 npm run build
 npm run preview
@@ -73,11 +76,15 @@ npm run format
 
 El diagnóstico se habilita de forma explícita con `?diagnostics=1`. Mientras está activo, publica el último snapshot de draw calls, triángulos, memoria, DPR, viewport, etapa y calidad en `window.__VMC_SCENE_METRICS__`, y el estado efímero de la ruta/cámara en `window.__VMC_CAMERA_DIAGNOSTICS__`. Es una herramienta de medición; su existencia no demuestra por sí sola que se cumplan los presupuestos.
 
-El método de medición reproducible de Fase 3 está registrado en [`docs/PHASE_3_CINEMATIC_ACCESS.md`](./docs/PHASE_3_CINEMATIC_ACCESS.md). El corte de [`docs/benchmarks/phase3-balanced-2026-08-04.json`](./docs/benchmarks/phase3-balanced-2026-08-04.json) corresponde a la composición anterior y se conserva sólo como baseline histórico. El renderer unificado necesita una recaptura antes de afirmar cumplimiento actual de draw calls o triángulos.
+El método reproducible está registrado en [`docs/PERFORMANCE_BASELINE.md`](./docs/PERFORMANCE_BASELINE.md). El corte histórico de [`docs/benchmarks/phase3-balanced-2026-08-04.json`](./docs/benchmarks/phase3-balanced-2026-08-04.json) ya no describe el renderer. La medición actual deja Piso 16 en `119 calls / 153.214 tris`, Interior en `67 / 108.062` y cinco retornos exteriores estables en `65 / 26.890`.
 
 ## Despliegue en Vercel
 
 La aplicación es una SPA Vite. [`vercel.json`](./vercel.json) define `dist/` como salida y reescribe las rutas a `index.html`.
+
+> **Deploy bloqueado:** no ejecutar producción mientras el gate visual sea
+> `FAIL`, no exista autorización explícita del usuario y el lettering DEMO no
+> cuente con aprobación de marca.
 
 Despliegue automático:
 
@@ -121,13 +128,14 @@ La forma, orientación, escala y contenido de la escena demo no deben reutilizar
 - [`docs/PHASE_0_AUDIT_AND_PHASE_1.md`](./docs/PHASE_0_AUDIT_AND_PHASE_1.md): diagnóstico, árbol propuesto y plan de Fase 1.
 - [`docs/PHASE_2_EXTERIOR.md`](./docs/PHASE_2_EXTERIOR.md): matriz de fuentes públicas, restricciones e incertidumbres del exterior procedural.
 - [`docs/PHASE_3_CINEMATIC_ACCESS.md`](./docs/PHASE_3_CINEMATIC_ACCESS.md): escena unificada, world frame, renderer compartido, navegación, interior DEMO, fuentes y método de medición.
+- [`docs/FINAL_QA_REPORT.md`](./docs/FINAL_QA_REPORT.md): resultado técnico final, métricas E2E, video/capturas reales y blockers visuales vigentes.
 
 ## Principios del proyecto
 
 - Una sola fuente de datos alimenta 2D, 3D, inspector e import/export.
 - WebGL es la ruta productiva primaria. WebGPU será experimental, opt-in y siempre tendrá fallback limpio a WebGL.
-- Las fotografías autorizadas del propietario son la fuente de verdad visual para diseño, materiales, colores y disposición.
-- No se extrae ni publica contenido operacional de dashboards/pantallas; las fotos se usan para capturar estructura física.
+- Las referencias restringidas orientan el objetivo visual; no convierten proporciones, materiales o disposición en hechos físicos confirmados.
+- No se extrae ni publica contenido operacional de dashboards/pantallas.
 - No se publican fotografías con personas identificables, datos personales ni credenciales.
-- Las fuentes exteriores son `REFERENCE ONLY / NO ASSET COPIED`: el runtime usa geometría y materiales creados en código.
-- La fidelidad del gemelo digital se respalda con las referencias fotográficas autorizadas.
+- Las fuentes exteriores son `REFERENCE ONLY / NO ASSET COPIED`: el runtime usa sólo geometría propia o assets aprobados, licenciados y manifestados. La planta CC0 conserva procedencia/licencia.
+- La fidelidad se acepta sólo con evidencia trazable, tolerancias, revisión y los gates definidos en `docs/CINEMATIC_ACCEPTANCE.md`.

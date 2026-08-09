@@ -1,0 +1,40 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_DESK_1600_MODULAR_01_LOD1",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_WORKSTATION_MODULAR_01.blend",
+      "blender/scripts/generate_workstation_modular.py",
+      "blender/exports/VMC_DESK_1600_MODULAR_01_LOD1.working.glb"
+    ],
+    "modifications": [
+      "Original procedural Blender geometry authored at 1 unit = 1 metre.",
+      "Approximate observable proportions only; classified DEMO / NO VERIFICADO.",
+      "Semantic PBR materials; no photographic or external texture embedded.",
+      "LOD 1 consolidated by material and exported with applied transforms.",
+      "Meshopt compression enabled for the working GLB when supported by the exporter."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "dba1157d9dea66ba5a841d7fe265026744c475330c2674696d0724925ff77f24",
+    "triangles": 660,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

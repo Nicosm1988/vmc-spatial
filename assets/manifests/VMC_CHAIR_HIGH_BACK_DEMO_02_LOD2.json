@@ -1,0 +1,70 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural DEMO asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_HIGH_BACK_DEMO_02.blend",
+      "blender/scripts/generate_chair_high_back_demo_02.py",
+      "blender/exports/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2.working.glb",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD0_CLAY_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD1_CLAY_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_02_LOD2_CLAY_THREE_QUARTER.png"
+    ],
+    "modifications": [
+      "Authored from scratch by a deterministic Blender script at 1 unit = 1 metre.",
+      "Generic unbranded high-back chair; no logos, manufacturer mesh or manufacturer texture embedded.",
+      "Restricted user photos and quarantined assets are not read, imported or referenced by the generator.",
+      "Approximate visual proportions only; measurements and SKU remain DEMO / NO VERIFICADO.",
+      "Iteration 02: continuous waterfall seat-to-back suspension profile with a reclined lumbar transition, tapered waist and softly curved crown.",
+      "Iteration 02: flattened organic perimeter blades and an integrated tapered rear Y-spine replace the rigid tubular reading of iteration 01.",
+      "Iteration 02: plausible adjustable L-arm supports, dark five-spoke base and reduced caster mass.",
+      "Original 96 px opaque tonal weave generated in Blender and embedded in the GLB; alpha blending is intentionally avoided for stable WebGL sampling.",
+      "LOD 2 consolidated into four semantic PBR materials for future instancing review.",
+      "Runtime adaptation contract: reuse chairSeats position and rotation, set complete-chair root scale to [1,1,1], and ignore legacy seat-box scale [0.5,0.09,0.48].",
+      "Comparison asset remains offline and is not copied to public or integrated into runtime/layout data."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural DEMO asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "0ff2a3ecb3bd44e49e82d8dac81aaee65cb43ccbee4cabc93a071add580a7322",
+    "triangles": 684,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 96
+  }
+}

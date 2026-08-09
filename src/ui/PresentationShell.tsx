@@ -1,91 +1,162 @@
-import React from 'react'
+import { STAGE_LABELS, type StableSceneStage } from '../domain/experience'
 import { useExperienceStore } from '../state/useExperienceStore'
+import QualitySelector from './QualitySelector'
+import type { SectionMode } from '../scene/sceneSection'
+import type { SceneLayerKey, SceneVisibilityState } from '../scene/sceneVisibility'
+import SceneVisibilityControls from './SceneVisibilityControls'
 
 interface PresentationShellProps {
   onEnterEditor: () => void
+  onOpenPlan: () => void
+  onReframe: () => void
+  roof: boolean
+  onToggleRoof: () => void
+  sectionMode: SectionMode
+  onCycleSection: () => void
+  cameraControlsOpen: boolean
+  onToggleCameraControls: () => void
+  sceneVisibility: SceneVisibilityState
+  onToggleFloorIsolation: () => void
+  onToggleSceneLayer: (layer: SceneLayerKey) => void
 }
 
-export default function PresentationShell({ onEnterEditor }: PresentationShellProps) {
+const STAGES: Array<{ id: StableSceneStage; index: string; label: string }> = [
+  { id: 'exterior', index: '01', label: 'Torre' },
+  { id: 'floor16', index: '02', label: 'Piso 16' },
+  { id: 'interior', index: '03', label: 'Sala' },
+]
+
+const STAGE_ARIA_LABELS: Record<StableSceneStage, string> = {
+  exterior: 'Volver a la torre completa',
+  floor16: 'Ir al piso 16',
+  interior: 'Entrar a la sala',
+}
+
+const STAGE_HINTS: Record<StableSceneStage, string> = {
+  exterior: 'Arrastrá para orbitar · rueda para acercarte al piso',
+  floor16: 'Doble clic para avanzar · Shift + doble clic para volver',
+  interior: 'WASD para caminar · arrastrá para mirar alrededor',
+}
+
+export default function PresentationShell({
+  onEnterEditor,
+  onOpenPlan,
+  onReframe,
+  roof,
+  onToggleRoof,
+  sectionMode,
+  onCycleSection,
+  cameraControlsOpen,
+  onToggleCameraControls,
+  sceneVisibility,
+  onToggleFloorIsolation,
+  onToggleSceneLayer,
+}: PresentationShellProps) {
   const stage = useExperienceStore((state) => state.stage)
   const navigate = useExperienceStore((state) => state.navigate)
   const transition = useExperienceStore((state) => state.transition)
+  const night = useExperienceStore((state) => state.night)
+  const toggleNight = useExperienceStore((state) => state.toggleNight)
+  const reducedMotion = useExperienceStore((state) => state.reducedMotion)
 
   const isTransitioning = transition !== null
 
+  function goTo(target: StableSceneStage) {
+    if (isTransitioning) return
+    if (stage === target) {
+      onReframe()
+      return
+    }
+    navigate(target)
+  }
+
   return (
-    <div className="presentation-shell" style={{
-      position: 'absolute',
-      inset: 0,
-      pointerEvents: 'none',
-      zIndex: 100,
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'space-between',
-      padding: '40px'
-    }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div className="ps-brand" style={{
-          color: '#fff',
-          fontFamily: 'Inter, system-ui, sans-serif',
-          pointerEvents: 'auto'
-        }}>
-          <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 600, letterSpacing: '-0.5px' }}>VMC Spatial</h1>
-          <p style={{ margin: '4px 0 0', fontSize: '14px', opacity: 0.6 }}>Digital Twin Architecture</p>
+    <div className="presentation-shell" data-stage={stage}>
+      <header className="presentation-header">
+        <div className="presentation-brand" aria-label="VMC Spatial Studio">
+          <span className="presentation-brand__mark" aria-hidden="true" />
+          <span>
+            <strong>VMC Spatial</strong>
+            <small>Recorrido arquitectónico · Demo</small>
+          </span>
         </div>
-        
-        <nav style={{ pointerEvents: 'auto', display: 'flex', gap: '16px' }}>
-          <button 
-            onClick={() => navigate('exterior')}
-            disabled={isTransitioning || stage === 'exterior'}
-            style={{ background: 'none', border: 'none', color: '#fff', opacity: stage === 'exterior' ? 1 : 0.5, cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontSize: '14px' }}
-          >
-            Torre
+
+        <nav className="presentation-route" aria-label="Recorrido principal">
+          {STAGES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={stage === item.id ? 'active' : ''}
+              aria-label={STAGE_ARIA_LABELS[item.id]}
+              aria-current={stage === item.id ? 'step' : undefined}
+              disabled={isTransitioning}
+              onClick={() => goTo(item.id)}
+            >
+              <span>{item.index}</span>
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="presentation-actions">
+          <SceneVisibilityControls
+            state={sceneVisibility}
+            onToggleIsolate={onToggleFloorIsolation}
+            onToggleLayer={onToggleSceneLayer}
+          />
+          <QualitySelector />
+          <button type="button" onClick={onOpenPlan}>
+            Plano
           </button>
-          <button 
-            onClick={() => navigate('floor16')}
-            disabled={isTransitioning || stage === 'floor16'}
-            style={{ background: 'none', border: 'none', color: '#fff', opacity: stage === 'floor16' ? 1 : 0.5, cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontSize: '14px' }}
+          <button
+            type="button"
+            onClick={toggleNight}
+            aria-label="Alternar día y noche"
+            aria-pressed={night}
           >
-            Piso 16
+            {night ? 'Noche' : 'Día'}
           </button>
-          <button 
-            onClick={() => navigate('interior')}
-            disabled={isTransitioning || stage === 'interior'}
-            style={{ background: 'none', border: 'none', color: '#fff', opacity: stage === 'interior' ? 1 : 0.5, cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontSize: '14px' }}
+          <button
+            type="button"
+            className={`presentation-actions__roof${roof ? ' active' : ''}`}
+            aria-pressed={roof}
+            onClick={onToggleRoof}
           >
-            Interior
+            Techo
           </button>
-          <div style={{ width: '1px', background: 'rgba(255,255,255,0.2)', margin: '0 8px' }} />
-          <button 
+          <button type="button" onClick={onCycleSection}>
+            Sección {sectionMode === 'none' ? 'off' : sectionMode === 'horizontal' ? 'H' : 'V'}
+          </button>
+          <button
+            type="button"
+            className={cameraControlsOpen ? 'active' : ''}
+            aria-pressed={cameraControlsOpen}
+            onClick={onToggleCameraControls}
+          >
+            Controles
+          </button>
+          <button
+            type="button"
+            className="presentation-actions__editor"
+            aria-label="Editar 3D"
             onClick={onEnterEditor}
-            style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', borderRadius: '4px', padding: '4px 12px', cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontSize: '14px' }}
           >
             Editor
           </button>
-        </nav>
+        </div>
       </header>
 
-      {stage === 'floor16' && !isTransitioning && (
-        <footer style={{
-          alignSelf: 'center',
-          pointerEvents: 'auto',
-          background: 'rgba(0,0,0,0.4)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255,255,255,0.1)',
-          padding: '12px 24px',
-          borderRadius: '100px',
-          display: 'flex',
-          gap: '24px',
-          fontFamily: 'Inter, sans-serif',
-          color: '#fff',
-          fontSize: '13px'
-        }}>
-          <button style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', opacity: 0.8 }}>Rotar</button>
-          <button style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', opacity: 0.8 }}>Zoom</button>
-          <button style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', opacity: 0.8 }}>Layers</button>
-        </footer>
-      )}
+      <footer className="presentation-context">
+        <div>
+          <span className="presentation-context__eyebrow">Vista actual</span>
+          <strong data-testid="scene-stage">{STAGE_LABELS[stage]}</strong>
+        </div>
+        <p>{STAGE_HINTS[stage]}</p>
+        <div className="presentation-context__meta">
+          <span>{reducedMotion ? 'Movimiento reducido' : 'Plano secuencia activo'}</span>
+          <span>Reconstrucción conceptual</span>
+        </div>
+      </footer>
     </div>
   )
 }

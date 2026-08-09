@@ -1,0 +1,45 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_TOWER_GCBA_PBR_01_LOD2",
+  "source": {
+    "author": "DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura · Gobierno de la Ciudad Autónoma de Buenos Aires; offline PBR adaptation by VMC Spatial",
+    "url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "acquiredAt": "2026-08-09T01:16:35Z",
+    "files": [
+      "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+      "references/public/gcba/README.md",
+      "blender/scripts/build_tower_gcba_silhouette.py",
+      "blender/scripts/build_tower_gcba_pbr.py",
+      "tools/optimize-tower-gcba-pbr.mjs",
+      "blender/source/VMC_TOWER_GCBA_PBR_01.blend",
+      "blender/exports/VMC_TOWER_GCBA_PBR_01_LOD2.working.glb",
+      "blender/exports/VMC_TOWER_GCBA_PBR_01_validation.json"
+    ],
+    "modifications": [
+      "Preserved every reviewed GCBA footprint vertex and the official maxima 142.6 m / 159.5 m; source extract SHA-256 4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a.",
+      "Derived LOD2 from the same semantic construction as LOD0, retaining both envelopes, crowns, integrated garden recess, generic project-authored YPF lettering and PBR material roles while sampling every fourth facade band/grid line and using three vegetation proxies.",
+      "No surrounding buildings, texture, photograph, official logo, CAD/BIM, private reference or copied public-reference asset is embedded.",
+      "Optimized with glTF Transform 4.4.2 and Meshopt high. Validation reports zero errors and zero warnings, with informational EXT_meshopt_compression/fallback-buffer notices only.",
+      "Offline review status is PENDING / FAIL visual. Not golden, not distribution-approved, not in public, not in AssetRegistry and not WebGL-integrated."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC-BY-2.5-AR",
+    "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "attribution": "Geometría base de huella y altura derivada de ‘Tejido Urbano’, Gobierno de la Ciudad Autónoma de Buenos Aires, CC BY 2.5 AR. Recortada, reproyectada y adaptada por VMC Spatial. Sin respaldo ni aprobación de las entidades referidas."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "62b155905c8d4c43de9d8a35b3d18c3f6190a76492e79675f177850352d685b3",
+    "triangles": 4240,
+    "drawCalls": 14,
+    "maxTextureEdgePx": 0
+  }
+}

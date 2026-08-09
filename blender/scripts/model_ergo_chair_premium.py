@@ -3,6 +3,13 @@ import bmesh
 import math
 import os
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+PREVIEW_DIR = os.environ.get(
+    "VMC_ASSET_PREVIEW_DIR",
+    os.path.join(REPO_ROOT, "blender", "previews"),
+)
+
 def clear_scene():
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete()
@@ -245,7 +252,7 @@ def render_views(cam_obj):
     bpy.context.scene.render.resolution_x = 720
     bpy.context.scene.render.resolution_y = 1280
     
-    out_dir = "/home/ts/Documentos/Nico Personal/vmc-spatial/blender/exports"
+    out_dir = PREVIEW_DIR
     if not os.path.exists(out_dir): os.makedirs(out_dir)
     
     import mathutils

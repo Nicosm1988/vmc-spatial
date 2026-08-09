@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { StableSceneStage } from './experience'
 import {
   CINEMATIC_ACCESS_ROUTES,
+  CINEMATIC_FOV_RANGES,
   getCinematicRoute,
   validateCinematicAccessRoutes,
   validateCinematicRoute,
@@ -54,6 +55,16 @@ describe('cinematic access contract', () => {
     }
   })
 
+  it('keeps every authored FOV inside the standard for its shot kind', () => {
+    for (const route of CINEMATIC_ACCESS_ROUTES) {
+      for (const waypoint of route.waypoints) {
+        const range = CINEMATIC_FOV_RANGES[waypoint.shotKind]
+        expect(waypoint.fovDeg, `${route.id}:${waypoint.id}`).toBeGreaterThanOrEqual(range.min)
+        expect(waypoint.fovDeg, `${route.id}:${waypoint.id}`).toBeLessThanOrEqual(range.max)
+      }
+    }
+  })
+
   it('keeps camera geometry in one shared world frame across semantic handoff', () => {
     for (const route of CINEMATIC_ACCESS_ROUTES) {
       expect(route.waypoints.every((waypoint) => waypoint.frame === 'shared-world')).toBe(true)
@@ -102,6 +113,20 @@ describe('cinematic access contract', () => {
         'waypoints[1].positionMm.x must be an integer millimeter value',
         'waypoints must mark handoffProgress with a handoff phase',
       ]),
+    )
+  })
+
+  it('rejects a FOV outside the declared shot standard', () => {
+    const source = getCinematicRoute('exterior', 'floor16')!
+    const invalid = {
+      ...source,
+      waypoints: source.waypoints.map((waypoint, index) =>
+        index === 0 ? { ...waypoint, fovDeg: 43 } : waypoint,
+      ),
+    } as CinematicRouteSpec
+
+    expect(validateCinematicRoute(invalid)).toContain(
+      'waypoints[0].fovDeg must be between 35 and 42 degrees for exterior-presentation',
     )
   })
 })

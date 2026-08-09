@@ -1,0 +1,54 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0",
+  "source": {
+    "author": "VMC Spatial Studio; original project asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4.blend",
+      "blender/scripts/build_chair_hybrid_hardsurface_01_i4.py",
+      "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.working.glb",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i4/vmc_chair_i4_weave_base_256.png",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i4/vmc_chair_i4_weave_normal_256.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_FRONT_3Q.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0_PBR_CASTER_MACRO.png"
+    ],
+    "modifications": [
+      "Original generic I4 rebuild; no manufacturer geometry, logo, SKU, photograph, or private model is embedded.",
+      "Restricted local evidence informed only broad silhouette/proportion and PBR calibration; output remains DEMO / NO VERIFICADO.",
+      "Narrow continuous ergonomic perimeter, curved crown, connected rear Y, articulated arms, smooth five-star base, and separated twin casters.",
+      "Material-only calibration pass 1: frame/star are charcoal matte dielectric polymer; mechanical metal is limited and dark satin.",
+      "Suspension is fully opaque low-contrast woven PBR with tangent normal; no binary alpha, smoked transparency, or photograph-derived texture.",
+      "LOD0 use: hero close-up only; maximum one simultaneous chair in the measured dynamic mix.",
+      "EXT_meshopt_compression measured; KTX2 deferred because two 256 px PNGs do not justify a compatibility loss without runtime evidence."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original generic DEMO asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "3cd4b801d2d130b13be33e98149eae4d0da9374ec9b37b2b34e7db49abf18aba",
+    "triangles": 12368,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 256
+  },
+  "review": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "manufacturerOrSkuClaim": false,
+    "runtimeIntegrated": false
+  }
+}

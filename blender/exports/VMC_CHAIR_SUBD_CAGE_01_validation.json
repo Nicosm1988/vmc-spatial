@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_SUBD_CAGE_01",
+  "generatorVersion": "1.2.0",
+  "iteration": 3,
+  "status": "DEMO / NO VERIFICADO",
+  "method": {
+    "name": "explicit polygon subdivision cage and retopology",
+    "catmullClarkApplied": true,
+    "solidifyApplied": true,
+    "curveObjectsUsed": false,
+    "pathSweepsUsed": false,
+    "priorFailedMeshReused": false
+  },
+  "provenance": {
+    "author": "VMC Spatial",
+    "license": "LicenseRef-VMC-Project-Original",
+    "externalModelsRead": false,
+    "externalTexturesRead": false,
+    "restrictedDirectoriesRead": false,
+    "brandOrLogoIncluded": false
+  },
+  "source": {
+    "file": "blender/source/VMC_CHAIR_SUBD_CAGE_01.blend",
+    "sha256": "2a11787842dae5846526b4be752a415ee981b896253fd1916866c0f2f4bf6c26",
+    "script": "blender/scripts/generate_chair_subd_cage_01.py",
+    "scriptSha256": "9ed3762f23f012b75f8a3f288073b6d80a473bccc9f054137892b8c542336571"
+  },
+  "units": {
+    "blenderUnitMetres": 1.0,
+    "upAxis": "+Z",
+    "forwardAxis": "-Y",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "originMeaning": "floor projection of gas-column centre"
+  },
+  "writtenEnvelopeReferenceM": {
+    "width": 0.709,
+    "depth": 0.68,
+    "height": 1.245,
+    "classification": "public written dimensions; shape remains DEMO / NO VERIFICADO"
+  },
+  "geometry": {
+    "boundsM": {
+      "min": [
+        -0.348,
+        -0.3575,
+        0.0
+      ],
+      "max": [
+        0.348,
+        0.298511,
+        1.238351
+      ],
+      "size": [
+        0.696,
+        0.656011,
+        1.238351
+      ]
+    },
+    "topology": {
+      "meshObjects": 4,
+      "vertices": 5178,
+      "triangles": 10180,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "degenerateFaces": 0,
+      "passed": true
+    },
+    "drawCallEstimate": 4,
+    "budgetTrianglesInclusive": 12000,
+    "budgetPassed": true,
+    "originAuditPassed": true
+  },
+  "cameras": {
+    "FRONT": {
+      "position": [
+        0.0,
+        -2.58,
+        0.69
+      ],
+      "target": [
+        0.0,
+        0.01,
+        0.65
+      ],
+      "lensMm": 68.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "REAR": {
+      "position": [
+        0.0,
+        2.58,
+        0.71
+      ],
+      "target": [
+        0.0,
+        0.02,
+        0.655
+      ],
+      "lensMm": 68.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "SIDE": {
+      "position": [
+        2.55,
+        -0.015,
+        0.7
+      ],
+      "target": [
+        0.0,
+        0.015,
+        0.65
+      ],
+      "lensMm": 70.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "THREE_QUARTER": {
+      "position": [
+        1.82,
+        -2.18,
+        0.845
+      ],
+      "target": [
+        0.0,
+        0.01,
+        0.65
+      ],
+      "lensMm": 72.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    }
+  },
+  "previews": {
+    "FRONT": {
+      "file": "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_FRONT.png",
+      "sha256": "84ac759d88f9522b7d4e9428098b2f10c882b11eaa1b937c802ce928df4a1693",
+      "bytes": 1299595,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    },
+    "REAR": {
+      "file": "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_REAR.png",
+      "sha256": "bf41a401e31bf7982fd46bc7c551732485b1a2e5351694376ceab12e60f6ed47",
+      "bytes": 1379288,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    },
+    "SIDE": {
+      "file": "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_SIDE.png",
+      "sha256": "13896cd6184702622cb3c3e95bf731bbe39a878bcdcbf26a3bf6288a6159e37e",
+      "bytes": 1097743,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    },
+    "THREE_QUARTER": {
+      "file": "blender/previews/VMC_CHAIR_SUBD_CAGE_01_CLAY_THREE_QUARTER.png",
+      "sha256": "c4d8915dfa99c2d771c47f7f779e8a5a3d5ceafc12dac1e1a43156ab8cf4a3f9",
+      "bytes": 1298530,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    }
+  },
+  "silhouetteOverlay": {
+    "generated": false,
+    "reliable": false,
+    "reason": "No authorized orthographic reference with known camera intrinsics and scale is available; a perspective screenshot overlay would create false precision."
+  },
+  "visualReview": {
+    "status": "FAIL_CLAY_GATE_FREEZE_METHOD",
+    "requiredMinimumEach": 4.0,
+    "requiredAverage": 4.2,
+    "scores": {
+      "silhouette": 4.1,
+      "proportion": 4.2,
+      "seatBucketAndTransition": 3.8,
+      "highBackFrameContinuity": 4.1,
+      "spineAndArms": 4.2,
+      "baseAndArticulation": 4.0,
+      "premiumRealism": 3.8,
+      "artifactFree": 3.5,
+      "average": 3.96
+    },
+    "glbOrLodExportAllowed": false,
+    "iterationsConsumed": 3,
+    "remainingIterations": 0,
+    "methodFrozen": true,
+    "blockingDefects": [
+      "The subdivided front ends of both seat rails still read as curled cavities in front and three-quarter views.",
+      "The side silhouette retains three visually separate seat layers instead of one resolved premium bucket assembly.",
+      "Those P1 form artifacts keep artifact-free and premium-realism scores below 4 and the average below 4.2."
+    ]
+  },
+  "runtime": {
+    "integrated": false,
+    "publicAssetWritten": false,
+    "layoutOrTransformsChanged": false,
+    "workingGlbWritten": false
+  },
+  "technicalGatePassed": true,
+  "assetGatePassed": false
+}

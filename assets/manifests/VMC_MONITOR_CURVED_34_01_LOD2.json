@@ -1,0 +1,43 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_MONITOR_CURVED_34_01_LOD2",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural asset",
+    "url": "https://github.com/Nicosm1988/vmc-spatial",
+    "acquiredAt": "2026-08-09T01:08:00Z",
+    "files": [
+      "blender/source/VMC_WORKSTATION_MODULAR_01.blend",
+      "blender/scripts/generate_workstation_modular.py",
+      "blender/exports/VMC_MONITOR_CURVED_34_01_LOD2.working.glb",
+      "public/assets/experimental/models/vmc-monitor-curved-34-01-lod2.experimental.glb"
+    ],
+    "modifications": [
+      "Original procedural Blender geometry authored at 1 unit = 1 metre.",
+      "Approximate observable proportions only; classified DEMO / NO VERIFICADO.",
+      "Semantic PBR materials; no photographic or external texture embedded.",
+      "LOD 2 consolidated by material and exported with applied transforms.",
+      "Meshopt compression enabled for the working GLB when supported by the exporter.",
+      "Full-floor LOD retains frame, screen and stand while targeting <=300 triangles.",
+      "Copied immutably for an opt-in runtime A/B; visual acceptance and production promotion remain pending."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Repository owner request for an experimental runtime A/B candidate",
+    "approvedAt": "2026-08-09T01:08:00Z"
+  },
+  "technical": {
+    "sha256": "db4a51d0929da3d7c1baf58f676439a87930988a4531b454fe0d3db94c675190",
+    "triangles": 184,
+    "drawCalls": 3,
+    "maxTextureEdgePx": 0
+  }
+}

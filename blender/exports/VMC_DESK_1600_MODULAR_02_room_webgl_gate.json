@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_DESK_1600_MODULAR_02",
+  "status": "TECHNICAL_PASS_PENDING_INDEPENDENT_ROOM_DISTANCE_VISUAL_REVIEW",
+  "reviewedLod0": {
+    "file": "blender/exports/VMC_DESK_1600_MODULAR_02_LOD0.working.glb",
+    "sha256": "3a3ea2c6a28e3b67ed1c635a7062eb3030978cebd74c73df8a360eebc0000d79",
+    "trianglesPerDesk": 4408,
+    "semanticBatches": 7
+  },
+  "roomDistanceLod2": {
+    "file": "blender/exports/VMC_DESK_1600_MODULAR_02_LOD2.working.glb",
+    "sha256": "3c9b04b16aaad12877d7cdf53bfb78ac8a892a9e7d1f6f0c207e932bd83ae8d1",
+    "trianglesPerDesk": 204,
+    "semanticBatches": 4,
+    "triangleReductionPercent": 95.3721,
+    "fullFloor130Projection": 26520
+  },
+  "webglGolden": {
+    "viewport": [1440, 900],
+    "dpr": 1,
+    "fovDegrees": 38,
+    "instances": 6,
+    "lod0": {
+      "assetTriangles": 26448,
+      "assetCalls": 7,
+      "rendererCalls": 16,
+      "rendererTriangles": 26606,
+      "textures": 0,
+      "screenshot": "output/playwright/integrated-audit/desk-lod0-room-golden-webgl.png",
+      "screenshotSha256": "86bf51e2da3551cc7ff3a6b63dfb5fc926886d0016b6000dcefd3871641e1831"
+    },
+    "lod2": {
+      "assetTriangles": 1224,
+      "assetCalls": 4,
+      "rendererCalls": 13,
+      "rendererTriangles": 1382,
+      "textures": 0,
+      "screenshot": "output/playwright/integrated-audit/desk-lod2-room-golden-webgl.png",
+      "screenshotSha256": "807c48a9f3c76b67daed863f88df3b725cb54a51c2f7bcd4efb7eeb5bbb44bb8"
+    },
+    "normalizedImageRmseIncludingDifferentLabels": 0.0201095,
+    "diff": "output/playwright/integrated-audit/desk-lod0-vs-lod2-webgl-diff.png",
+    "diffSha256": "1af6aa1b24ad4ec7ae919fd2b4cda4c00e4a47781072ed907fea4f0e51cf9389"
+  },
+  "scope": "LOD2 is for room-distance workstations only; LOD0 remains required for close inspection.",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "requiredNextGate": [
+    "independent visual comparison of the equal-camera WebGL screenshots",
+    "full-floor adapter review preserving 130 monitor/workstation anchors and shared dividers",
+    "full-floor renderer measurement below 250000 visible triangles"
+  ]
+}

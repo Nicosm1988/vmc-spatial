@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_MONITOR_CURVED_34_02",
+  "status": "DEMO / NO VERIFICADO",
+  "generator": {
+    "script": "blender/scripts/generate_monitor_curved_34_02.py",
+    "version": "2.0.0",
+    "blender": "5.2.0 LTS"
+  },
+  "source": {
+    "blend": "blender/source/VMC_MONITOR_CURVED_34_02.blend",
+    "sha256": "655d9d79b32bfa77acfa0f58ae33b0544772d1dc9764bc244224176ab3c24e6e"
+  },
+  "geometryIntent": {
+    "outerWidthMetres": 0.81,
+    "outerHeightMetres": 0.405,
+    "activeWidthMetres": 0.792,
+    "activeHeightMetres": 0.38,
+    "curveRadiusMetres": 1.35,
+    "screenCentreAboveDeskMetres": 0.335,
+    "visibleSideBezelMetres": 0.009000000000000008,
+    "visibleAverageVerticalBezelMetres": 0.012500000000000011,
+    "rearShellDepthRangeMetres": [
+      0.018,
+      0.05
+    ]
+  },
+  "contract": {
+    "units": "metres",
+    "pivot": "desk-contact centre of stand base",
+    "blenderFront": "-Y visible screen side",
+    "gltfFront": "+Z visible screen side",
+    "monitorPlacementsUntouched": 130,
+    "runtimeOrPublicFilesChanged": false
+  },
+  "previews": {
+    "LOD0_FRONT_3Q_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_FRONT_3Q_CLAY.png",
+      "sha256": "4bcd5d35b244964c487ecf16a03e02f6d23aabe2e71390242a487b45450c5990"
+    },
+    "LOD0_FRONT_3Q_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_FRONT_3Q_PBR.png",
+      "sha256": "ddfe7bdd44ab3acb6d77527f315b396c2a80478d77f3161ce34f8950244a331d"
+    },
+    "LOD0_FRONT_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_FRONT_CLAY.png",
+      "sha256": "c8f71868299b0b52f90a417654251ccd3aecf5e577cb763012bd832670018d4a"
+    },
+    "LOD0_FRONT_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_FRONT_PBR.png",
+      "sha256": "8ef1827828eb1f4bfa9545d177286d2d2a372ef2106ff59bd056d8e40a6c8cd1"
+    },
+    "LOD0_REAR_3Q_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_REAR_3Q_CLAY.png",
+      "sha256": "c8bd0cda03bcd5a54d5d1c1d82a11949696f1be23a0ba7c84d635511e8b8a315"
+    },
+    "LOD0_REAR_3Q_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_REAR_3Q_PBR.png",
+      "sha256": "b9caea02fc4821e515d8353dab74a3d6e62f47e9b78715d4deb803c3ca1a80c5"
+    },
+    "LOD0_SIDE_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_SIDE_CLAY.png",
+      "sha256": "72927f2ba1357d3956dd356393debb2e4b4905bcabfba3a0c1e34bc3640eb3d4"
+    },
+    "LOD0_SIDE_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD0_SIDE_PBR.png",
+      "sha256": "0e37ab536c823e6724ac9f523d9ed3a9ec9fd3cf8948aabcb9eb157170c46586"
+    },
+    "LOD2_FRONT_3Q_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_FRONT_3Q_CLAY.png",
+      "sha256": "29c25746cfe85ff2e58eab72fa2e9abbfe805bd3036cbafa710bd09bd1eeb09c"
+    },
+    "LOD2_FRONT_3Q_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_FRONT_3Q_PBR.png",
+      "sha256": "0b3f06d28436b8a8e3df091bc09ce05e29db35b9ff7754cc1fd35a8cf4dc9994"
+    },
+    "LOD2_FRONT_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_FRONT_CLAY.png",
+      "sha256": "1713c7dc4bbecc2d0395179909e749046bacf1ea557ae490727d72457dc6e230"
+    },
+    "LOD2_FRONT_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_FRONT_PBR.png",
+      "sha256": "25a17c645dcc6363fe427fbdec2f8af4b463e085121f807ac02e55e30e238051"
+    },
+    "LOD2_REAR_3Q_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_REAR_3Q_CLAY.png",
+      "sha256": "e9eda68d73b5cabf9cc5c96773ff5e896da26790170e5175ab7c4404afe66223"
+    },
+    "LOD2_REAR_3Q_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_REAR_3Q_PBR.png",
+      "sha256": "edb7ae65e390c1e6de768bbccfb530ef485634ac0dd5ef807d1b7ceec5ca9e6d"
+    },
+    "LOD2_SIDE_CLAY": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_SIDE_CLAY.png",
+      "sha256": "6fc91c4f0ee25518355adf12707a0e11a96721fb716575b1926d36161a8b9e67"
+    },
+    "LOD2_SIDE_PBR": {
+      "file": "blender/previews/VMC_MONITOR_CURVED_34_02_LOD2_SIDE_PBR.png",
+      "sha256": "f40b4983e0ecd80edeb325359429b6bc80d487d66c2b9f9a32c64c191edecce5"
+    }
+  },
+  "assets": {
+    "VMC_MONITOR_CURVED_34_02_LOD0": {
+      "lod": 0,
+      "budgetTrianglesInclusive": 8000,
+      "source": {
+        "triangles": 3316,
+        "vertices": 1692,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_MONITOR_DETAIL_RUBBER",
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.405,
+            -0.0895,
+            0.0
+          ],
+          "max": [
+            0.405,
+            0.1405,
+            0.5375
+          ],
+          "dimensions": [
+            0.81,
+            0.23,
+            0.5375
+          ]
+        },
+        "screenFrontArea": 0.305448,
+        "screenFrontAverageNormalBlender": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "screenFacesUserBlender": true
+      },
+      "glb": {
+        "bytes": 44820,
+        "sha256": "27dad19e8e4036e50976700533bbd18deef439b5736332ef693b784e15039f3d",
+        "triangles": 3316,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_MONITOR_DETAIL_RUBBER",
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "meshNodeNames": [
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_DETAIL_RUBBER",
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_FRAME_BLACK_POLYMER",
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_SCREEN_DARK_BLUE",
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_STAND_DARK_METAL"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_materials_clearcoat"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 0,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "desk-contact centre of stand base",
+          "vmc_monitor_count_contract": 130,
+          "vmc_runtime_state": "OFFLINE_ONLY_NOT_PROMOTED",
+          "vmc_revision": "golden monitor comparison iteration 02"
+        },
+        "boundsGltf": {
+          "min": [
+            -0.405,
+            0,
+            -0.1405
+          ],
+          "max": [
+            0.405,
+            0.5375,
+            0.0895
+          ],
+          "dimensions": [
+            0.81,
+            0.5375,
+            0.23
+          ]
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "topology": {
+        "method": "Blender bmesh closed-manifold and degeneracy inspection",
+        "meshes": {
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_FRAME_BLACK_POLYMER": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_SCREEN_DARK_BLUE": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_STAND_DARK_METAL": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD0_MONITOR_DETAIL_RUBBER": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          }
+        },
+        "passed": true
+      },
+      "manifestValidation": {
+        "requiredFields": true,
+        "distributionNotApproved": true,
+        "hashMatches": true,
+        "workingOnly": true,
+        "noPrivateInputs": true,
+        "passed": true
+      },
+      "gltfValidator": {
+        "command": "npx gltf-transform validate /home/ts/Documentos/Nico Personal/vmc-spatial/blender/exports/VMC_MONITOR_CURVED_34_02_LOD0.working.glb",
+        "exitCode": 0,
+        "noErrors": true,
+        "noWarnings": true,
+        "passed": true,
+        "outputTail": "        \u001b[90m│\u001b[39m /extensionsUsed/0                            \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/0/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/1/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/2/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /buffers/0                                   \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "files": {
+        "glb": "blender/exports/VMC_MONITOR_CURVED_34_02_LOD0.working.glb",
+        "manifest": "assets/manifests/VMC_MONITOR_CURVED_34_02_LOD0.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "exactlyFourMeshesAndDrawCalls": true,
+        "exactlyFourSemanticMaterials": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorCountContract": true,
+        "screenFacesUser": true,
+        "closedManifoldTopology": true,
+        "manifestValidation": true,
+        "gltfValidator": true,
+        "distributionNotApproved": true,
+        "workingOnly": true
+      }
+    },
+    "VMC_MONITOR_CURVED_34_02_LOD1": {
+      "lod": 1,
+      "budgetTrianglesInclusive": 1800,
+      "source": {
+        "triangles": 916,
+        "vertices": 484,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_MONITOR_DETAIL_RUBBER",
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.405,
+            -0.0895,
+            0.0
+          ],
+          "max": [
+            0.405,
+            0.1405,
+            0.5375
+          ],
+          "dimensions": [
+            0.81,
+            0.23,
+            0.5375
+          ]
+        },
+        "screenFrontArea": 0.305429,
+        "screenFrontAverageNormalBlender": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "screenFacesUserBlender": true
+      },
+      "glb": {
+        "bytes": 21556,
+        "sha256": "ff072aa3c4295ec685bec9c624112e58cbb5f9776fc354036a8bd0c0ffdec9f6",
+        "triangles": 916,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_MONITOR_DETAIL_RUBBER",
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "meshNodeNames": [
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_DETAIL_RUBBER",
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_FRAME_BLACK_POLYMER",
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_SCREEN_DARK_BLUE",
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_STAND_DARK_METAL"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_materials_clearcoat"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 1,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "desk-contact centre of stand base",
+          "vmc_monitor_count_contract": 130,
+          "vmc_runtime_state": "OFFLINE_ONLY_NOT_PROMOTED",
+          "vmc_revision": "golden monitor comparison iteration 02"
+        },
+        "boundsGltf": {
+          "min": [
+            -0.405,
+            0,
+            -0.1405
+          ],
+          "max": [
+            0.405,
+            0.5375,
+            0.0895
+          ],
+          "dimensions": [
+            0.81,
+            0.5375,
+            0.23
+          ]
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "topology": {
+        "method": "Blender bmesh closed-manifold and degeneracy inspection",
+        "meshes": {
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_FRAME_BLACK_POLYMER": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_SCREEN_DARK_BLUE": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_STAND_DARK_METAL": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD1_MONITOR_DETAIL_RUBBER": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          }
+        },
+        "passed": true
+      },
+      "manifestValidation": {
+        "requiredFields": true,
+        "distributionNotApproved": true,
+        "hashMatches": true,
+        "workingOnly": true,
+        "noPrivateInputs": true,
+        "passed": true
+      },
+      "gltfValidator": {
+        "command": "npx gltf-transform validate /home/ts/Documentos/Nico Personal/vmc-spatial/blender/exports/VMC_MONITOR_CURVED_34_02_LOD1.working.glb",
+        "exitCode": 0,
+        "noErrors": true,
+        "noWarnings": true,
+        "passed": true,
+        "outputTail": "        \u001b[90m│\u001b[39m /extensionsUsed/0                            \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/0/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/1/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/2/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /buffers/0                                   \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "files": {
+        "glb": "blender/exports/VMC_MONITOR_CURVED_34_02_LOD1.working.glb",
+        "manifest": "assets/manifests/VMC_MONITOR_CURVED_34_02_LOD1.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "exactlyFourMeshesAndDrawCalls": true,
+        "exactlyFourSemanticMaterials": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorCountContract": true,
+        "screenFacesUser": true,
+        "closedManifoldTopology": true,
+        "manifestValidation": true,
+        "gltfValidator": true,
+        "distributionNotApproved": true,
+        "workingOnly": true
+      }
+    },
+    "VMC_MONITOR_CURVED_34_02_LOD2": {
+      "lod": 2,
+      "budgetTrianglesInclusive": 300,
+      "source": {
+        "triangles": 256,
+        "vertices": 150,
+        "meshObjects": 4,
+        "materials": [
+          "MAT_MONITOR_DETAIL_RUBBER",
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.405,
+            -0.0895,
+            0.0
+          ],
+          "max": [
+            0.405,
+            0.1405,
+            0.5375
+          ],
+          "dimensions": [
+            0.81,
+            0.23,
+            0.5375
+          ]
+        },
+        "screenFrontArea": 0.305327,
+        "screenFrontAverageNormalBlender": [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        "screenFacesUserBlender": true
+      },
+      "glb": {
+        "bytes": 13368,
+        "sha256": "3afa417d03d0978de8a0bfce95413bbb8b42244f4811e4d32a845c71a0cd5734",
+        "triangles": 256,
+        "drawCalls": 4,
+        "meshes": 4,
+        "nodes": 5,
+        "materials": [
+          "MAT_MONITOR_DETAIL_RUBBER",
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "meshNodeNames": [
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_DETAIL_RUBBER",
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_FRAME_BLACK_POLYMER",
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_SCREEN_DARK_BLUE",
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_STAND_DARK_METAL"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression",
+          "KHR_materials_clearcoat"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 2,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "desk-contact centre of stand base",
+          "vmc_monitor_count_contract": 130,
+          "vmc_runtime_state": "OFFLINE_ONLY_NOT_PROMOTED",
+          "vmc_revision": "golden monitor comparison iteration 02"
+        },
+        "boundsGltf": {
+          "min": [
+            -0.405,
+            0,
+            -0.1405
+          ],
+          "max": [
+            0.405,
+            0.5375,
+            0.0895
+          ],
+          "dimensions": [
+            0.81,
+            0.5375,
+            0.23
+          ]
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "topology": {
+        "method": "Blender bmesh closed-manifold and degeneracy inspection",
+        "meshes": {
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_FRAME_BLACK_POLYMER": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_SCREEN_DARK_BLUE": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_STAND_DARK_METAL": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          },
+          "VMC_MONITOR_CURVED_34_02_LOD2_MONITOR_DETAIL_RUBBER": {
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "looseVertices": 0,
+            "degenerateFaces": 0,
+            "passed": true
+          }
+        },
+        "passed": true
+      },
+      "manifestValidation": {
+        "requiredFields": true,
+        "distributionNotApproved": true,
+        "hashMatches": true,
+        "workingOnly": true,
+        "noPrivateInputs": true,
+        "passed": true
+      },
+      "gltfValidator": {
+        "command": "npx gltf-transform validate /home/ts/Documentos/Nico Personal/vmc-spatial/blender/exports/VMC_MONITOR_CURVED_34_02_LOD2.working.glb",
+        "exitCode": 0,
+        "noErrors": true,
+        "noWarnings": true,
+        "passed": true,
+        "outputTail": "        \u001b[90m│\u001b[39m /extensionsUsed/0                            \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/0/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/1/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /meshes/2/primitives/0/attributes/TEXCOORD_0 \u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNUSED_OBJECT         \u001b[90m│\u001b[39m This object may be unused.                                                                       \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /buffers/0                                   \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "files": {
+        "glb": "blender/exports/VMC_MONITOR_CURVED_34_02_LOD2.working.glb",
+        "manifest": "assets/manifests/VMC_MONITOR_CURVED_34_02_LOD2.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "exactlyFourMeshesAndDrawCalls": true,
+        "exactlyFourSemanticMaterials": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorCountContract": true,
+        "screenFacesUser": true,
+        "closedManifoldTopology": true,
+        "manifestValidation": true,
+        "gltfValidator": true,
+        "distributionNotApproved": true,
+        "workingOnly": true
+      }
+    }
+  },
+  "fullFloorGeometryProjection": {
+    "monitorInstances": 130,
+    "lod2TrianglesPerMonitor": 256,
+    "lod2TrianglesForAllMonitors": 33280,
+    "lod2DrawCallsPerSemanticBatch": 4,
+    "note": "Projection only; no runtime integration or layout edit was performed."
+  },
+  "packageChecks": {
+    "allChecksPass": true,
+    "allTopologyPass": true,
+    "allGltfValidatorPass": true,
+    "allMeshoptPresent": true,
+    "lod2AtOrBelow300Triangles": true,
+    "previewCount": 16,
+    "expectedPreviewCount": 16,
+    "allPreviewHashesPresent": true,
+    "distributionNotApproved": true
+  },
+  "manifestFiles": [
+    "assets/manifests/VMC_MONITOR_CURVED_34_02_LOD0.json",
+    "assets/manifests/VMC_MONITOR_CURVED_34_02_LOD1.json",
+    "assets/manifests/VMC_MONITOR_CURVED_34_02_LOD2.json"
+  ],
+  "limitations": [
+    "Approximate procedural comparison only; no approved physical survey or confirmed SKU was available.",
+    "Visual acceptance must come from an independent comparison of the real renders; technical PASS is not visual approval.",
+    "The package is offline only and must not be copied to public or wired into runtime without a later explicit gate."
+  ]
+}

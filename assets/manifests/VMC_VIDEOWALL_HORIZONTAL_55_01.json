@@ -1,0 +1,68 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_VIDEOWALL_HORIZONTAL_55_01",
+  "source": {
+    "author": "VMC Spatial Studio; original asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01.blend",
+      "blender/scripts/build_videowall_horizontal_55_01.py",
+      "blender/scripts/build_videowall_horizontal_55_01_lods.py",
+      "blender/scripts/render_videowall_horizontal_55_01_review.py",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_atlas_2048x1024.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v01.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v02.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v03.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v04.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v05.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v06.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v07.png",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_v08.png",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD0.working.glb",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_validation.json",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_lods_validation.json",
+      "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_FRONT.png",
+      "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_SIDE.png",
+      "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_REAR.png",
+      "blender/previews/VMC_VIDEOWALL_HORIZONTAL_55_01/VMC_VIDEOWALL_HORIZONTAL_55_01_PBR_ARRAY_4X2.png",
+      "output/playwright/integrated-audit/videowall-horizontal-55-01-contact-sheet.jpg",
+      "output/playwright/integrated-audit/videowall-horizontal-55-01-golden-webgl-ab.png",
+      "tooling/sandbox/videowall-golden/index.html",
+      "tooling/sandbox/videowall-golden/main.js"
+    ],
+    "modifications": [
+      "Authored from scratch in Blender at 1 unit = 1 metre as a horizontal 16:9 55-inch-class display.",
+      "Added a manufactured outer casing, inset glass, rear service panel, ventilation, cable recess, VESA-style wall bracket and status indicator.",
+      "Established -Y Blender / +Z glTF front orientation and a wall-contact-centre pivot.",
+      "I3 preserves the approved 16:9 casing, bezel, screen envelope and dielectric shader while replacing only dashboard content and the previously provisional mount.",
+      "Rebuilt the VESA mount as a four-fixation wall plate with two vertical rails, top hooks, bottom locks and rear interface pads, making the load path legible in the rear view.",
+      "Generated eight unique, coordinated 1024x576 operational dashboard variants locally; they contain dense non-textual hierarchy and no copied words, photographs or logos.",
+      "Packed the eight coordinated dashboard variants into one 2048x1024 atlas for shared-material batching across the display array.",
+      "Generated four real Blender PBR review views plus a preview-only linked 4x2 array with 4 mm casing seams, individual bezels and no geometry collision.",
+      "I3 passed the builder visual gate at 4.60/5 and the independent final visual gate at 4.44/5; the visual method is frozen.",
+      "Authored physical LOD1 and LOD2 derivatives plus an offline grouped 4x2 WebGL golden; all runtime, public and room integration remains blocked.",
+      "No private photograph, logo or third-party/proprietary geometry is embedded."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original redistributable asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "14aff6d3cbc9324b97b2b3fa7647b00911c0ad277428109a28bb2d75b09d5d13",
+    "triangles": 7428,
+    "drawCalls": 5,
+    "maxTextureEdgePx": 2048
+  }
+}

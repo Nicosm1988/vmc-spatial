@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2",
+  "recordedAt": "2026-08-09T10:03:00Z",
+  "classification": "DEMO / NO VERIFICADO",
+  "scope": "Integrated exact 176-chair room-distance A/B",
+  "status": "APPROVED_ROOM_DISTANCE",
+  "independentReview": {
+    "status": "PASS",
+    "overallScore": 4.32,
+    "minimumCategoryScore": 4.0,
+    "categoryScores": {
+      "silhouetteAndOrientation": 4.3,
+      "scaleAndPlacement": 4.4,
+      "materialRead": 4.0,
+      "populationContinuity": 4.7,
+      "proceduralEquivalence": 4.2
+    },
+    "evidence": {
+      "comparison": "output/playwright/integrated-audit/chair-i3-lod2-runtime-ab.jpg",
+      "comparisonSha256": "cbe161185714618bb8427cd46dd8879e8029a13bbd79e1dba358883e872df1a8"
+    }
+  },
+  "distancePolicy": {
+    "nearFallbackMaxM": 4.5,
+    "roomDistanceMinM": 5.5,
+    "deadbandM": 1.0,
+    "insideDeadband": "retain previous per-placement state",
+    "invalidDistanceOrLoadFailure": "procedural near fallback",
+    "transitionLimit": "one exact renderer per canonical root; no double-render overlap"
+  },
+  "runtime": {
+    "evidenceUrlQueryAtCapture": "?diagnostics=1&chairAsset=hybrid-i3-lod2&videowallAsset=horizontal-55-01-lod2",
+    "browser": "HeadlessChrome/151.0.0.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewportCssPx": [1280, 720],
+    "dpr": 1,
+    "quality": "balanced",
+    "consoleErrors": 0,
+    "diagnostics": {
+      "activeVariant": "hybrid-i3-lod2-approved",
+      "loadState": "loaded",
+      "placements": 176,
+      "semanticBatches": 4,
+      "pivot": "floor projection of gas-column centre",
+      "gltfFront": "+Z",
+      "approvalScope": "room-distance-only"
+    }
+  },
+  "asset": {
+    "file": "public/assets/approved/models/vmc-chair-hybrid-hardsurface-01-i3-lod2.glb",
+    "sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+    "trianglesPerInstance": 894,
+    "semanticBatches": 4,
+    "roomMaterialAdaptation": {
+      "suspensionBinaryMaskRendered": false,
+      "uniformOpacity": 0.72,
+      "normalMapRetained": true,
+      "reason": "Avoid bright binary-mask stippling over desks after room-distance minification."
+    }
+  },
+  "equalCameraWorkstationFocus": {
+    "fallback": {
+      "renderer": "procedural chair",
+      "calls": 87,
+      "visibleTriangles": 240215,
+      "capture": "output/playwright/integrated-audit/chair-procedural-workstation-focus.png",
+      "captureSha256": "3077c9cf8f62b73e1b56d8e96a48338572b17fa421c7de13d470fc801d6bd8cb"
+    },
+    "candidate": {
+      "renderer": "I3 LOD2; 176 roots; four semantic InstancedMesh batches",
+      "calls": 84,
+      "visibleTriangles": 222263,
+      "capture": "output/playwright/integrated-audit/chair-i3-lod2-workstation-opacity072.png",
+      "captureSha256": "37741ec5706b4030a4999830ccbe1a2e3c490886e9eaa3721c79aa9a150518a7"
+    },
+    "deltaCandidateMinusFallback": {
+      "calls": -3,
+      "visibleTriangles": -17952
+    },
+    "candidateHeadroomTriangles": 27737,
+    "globalVisibleTriangleBudget": 250000,
+    "comparison": "output/playwright/integrated-audit/chair-i3-lod2-runtime-ab.jpg",
+    "comparisonSha256": "cbe161185714618bb8427cd46dd8879e8029a13bbd79e1dba358883e872df1a8"
+  },
+  "technicalGate": {
+    "passed": true,
+    "checks": [
+      "176 canonical owners and roots retained",
+      "floor pivot and +Z facing loaded in the shared interior",
+      "four semantic instanced batches",
+      "visible triangles and draw calls below the global budget",
+      "zero browser console errors"
+    ]
+  },
+  "limitations": [
+    "Approval applies only at or beyond the room-distance entry threshold.",
+    "Every nearer canonical root uses the existing procedural chair.",
+    "The 176 roots, ownership, position and orientation remain canonical and are not authored by this asset.",
+    "SwiftShader validates deterministic browser integration, not target-device frame time.",
+    "The scene remains DEMO / NO VERIFICADO and no measured architectural fidelity is asserted."
+  ]
+}

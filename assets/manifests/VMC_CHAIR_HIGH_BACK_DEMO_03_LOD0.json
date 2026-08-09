@@ -1,0 +1,72 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0",
+  "source": {
+    "author": "VMC Spatial Studio; original procedural DEMO asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_HIGH_BACK_DEMO_03.blend",
+      "blender/scripts/generate_chair_high_back_demo_03.py",
+      "blender/exports/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0.working.glb",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD0_CLAY_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD1_CLAY_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_PBR_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_PBR_THREE_QUARTER.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_HIGH_BACK_DEMO_03_LOD2_CLAY_THREE_QUARTER.png"
+    ],
+    "modifications": [
+      "Authored from scratch by a deterministic Blender script at 1 unit = 1 metre.",
+      "Generic unbranded high-back chair; no logos, manufacturer mesh or manufacturer texture embedded.",
+      "Restricted user photos and quarantined assets are not read, imported or referenced by the generator.",
+      "Approximate visual proportions only; measurements and SKU remain DEMO / NO VERIFICADO.",
+      "Iteration 03: shorter, fuller ergonomic seat with a moderate waterfall and a continuous visible lumbar S curve.",
+      "Iteration 03: single-piece matte perimeter sweep removes crown ears; tapered waist transitions smoothly into the shoulders.",
+      "Iteration 03: integrated curved arm supports replace floating rods/collars; the rear Y-spine is approximately 30 percent finer and follows the back curve.",
+      "Iteration 03: reduced-radius organic five-spoke base with small dual casters on LOD0/LOD1.",
+      "Original 128 px power-of-two woven cutout generated in Blender; glTF uses alpha MASK with cutoff 0.45 and never alpha BLEND.",
+      "LOD 0 consolidated into four semantic PBR materials for future instancing review.",
+      "Runtime adaptation contract: reuse chairSeats position and rotation, set complete-chair root scale to [1,1,1], and ignore legacy seat-box scale [0.5,0.09,0.48].",
+      "Independent visual review scored iteration 03 at 2.4/5 and returned FREEZE_METHOD; the asset is rejected as golden and remains offline.",
+      "Further work must use an authorized commercial asset or manual measured Blender modelling; iteration 04 is prohibited."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original procedural DEMO asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "3a8c1cf322079c2f2074f618ae1079ac19703f28f9e8729497ecb1ab065c382d",
+    "triangles": 3040,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 128
+  }
+}

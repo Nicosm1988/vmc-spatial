@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I4",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "classification": "DEMO / NO VERIFICADO",
+  "distributionApproved": false,
+  "runtimeIntegrated": false,
+  "technicalGate": {
+    "passed": true,
+    "scope": "isolated real-browser WebGL identity, decoding, material, bounds, capture and dynamic-LOD checks only",
+    "checks": {
+      "webgl2": true,
+      "meshoptDecoded": true,
+      "canonicalAnchors176": true,
+      "fourSemanticBatchesPerI4Lod": true,
+      "lod0Triangles12368": true,
+      "lod1Triangles3920": true,
+      "floorContactWithin1mm": true,
+      "i3EnvelopeWithin10mm": true,
+      "suspensionOpaqueNoMaskOrBlend": true,
+      "suspensionNormalMappedWithTangents": true,
+      "allNormalMappedPrimitivesHaveTangents": true,
+      "charcoalDielectricFrame": true,
+      "restrainedDarkSatinMechanicalMetal": true,
+      "dynamicFieldProjectionWithinBudgets": true,
+      "runtimeErrorsZeroAllModes": true,
+      "consoleErrorsZeroAllModes": true,
+      "distributionAndRuntimeFlagsFalse": true
+    }
+  },
+  "visualGate": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "independentReviewer": false,
+    "scores": null,
+    "assetApprovalGranted": false,
+    "note": "The captures are evidence for the next reviewer, not a self-awarded visual approval."
+  },
+  "harness": {
+    "file": "output/playwright/integrated-audit/chair-hybrid-i4-golden.html",
+    "sha256": "1235f9c940e21fd68bb60bd89f125ed042f8f53700f24459ed9c499bcfa6d4cf",
+    "bytes": 22820,
+    "viewportCssPx": [1440, 1000],
+    "urlBase": "http://127.0.0.1:4399/output/playwright/integrated-audit/chair-hybrid-i4-golden.html",
+    "consoleErrors": 0,
+    "runtimeErrors": 0,
+    "nonBlockingBrowserWarnings": "SwiftShader emitted GPU-stall/readPixels performance warnings while Playwright captured pixels; no application, loader, shader, GLB or console error was emitted."
+  },
+  "environment": {
+    "browser": "HeadlessChrome/151.0.0.0",
+    "webglVersion": 2,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0, SwiftShader Device (Subzero), SwiftShader driver)",
+    "devicePixelRatio": 1,
+    "color": "sRGB output + ACESFilmic tone mapping",
+    "privateEvidenceSentToBrowserOrExternalService": false
+  },
+  "glbIdentity": {
+    "LOD0": {
+      "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD0.working.glb",
+      "sha256": "3cd4b801d2d130b13be33e98149eae4d0da9374ec9b37b2b34e7db49abf18aba",
+      "bytes": 149912,
+      "triangles": 12368,
+      "drawCalls": 4,
+      "semanticMeshes": 4
+    },
+    "LOD1": {
+      "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I4_LOD1.working.glb",
+      "sha256": "305c3f58528ef86aafbb436c558da169558676fe0620791247eb2381f35cf132",
+      "bytes": 81864,
+      "triangles": 3920,
+      "drawCalls": 4,
+      "semanticMeshes": 4
+    }
+  },
+  "i3Continuity": {
+    "LOD0": {
+      "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.working.glb",
+      "sha256": "14c5a135880b0cd7d30900593cf6a84aac228e18e390414ca928e8921cb15669",
+      "triangles": 12716,
+      "use": "same-light/same-camera A/B only"
+    },
+    "LOD2": {
+      "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+      "sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+      "triangles": 894,
+      "use": "172 room-distance instances in the isolated dynamic field"
+    }
+  },
+  "decodedBoundsLod0M": {
+    "method": "THREE.Box3.setFromObject after GLTFLoader Meshopt decoding",
+    "min": [-0.3348650429479394, 0.0, -0.28794754671358264],
+    "max": [0.3348650280467782, 1.243675708770752, 0.35049542307487164],
+    "size": [0.6697300709947176, 1.243675708770752, 0.6384429697884543],
+    "floorContactErrorM": 0.0,
+    "i4MinusI3EnvelopeM": [-0.001633929005282364, -0.002261291229248119, 0.00008696978845423864],
+    "pivot": "floor projection of gas-column centre",
+    "front": "+Z glTF"
+  },
+  "materialAudit": {
+    "framePolymer": {
+      "baseColorLinear": [0.012000000104308128, 0.017000000923871994, 0.023000000044703484],
+      "metalness": 0.0,
+      "roughness": 0.6399999856948853,
+      "reading": "charcoal-black matte dielectric polymer"
+    },
+    "mechanicalMetal": {
+      "baseColorLinear": [0.024000000208616257, 0.03200000151991844, 0.04399999976158142],
+      "metalness": 0.6200000047683716,
+      "roughness": 0.47999998927116394,
+      "reading": "limited dark satin mechanical metal"
+    },
+    "rubber": {
+      "metalness": 0.0,
+      "roughness": 0.800000011920929
+    },
+    "suspension": {
+      "metalness": 0.0,
+      "roughness": 0.7599999904632568,
+      "alphaMode": "OPAQUE",
+      "transparent": false,
+      "alphaTest": 0.0,
+      "baseTexturePx": [256, 256],
+      "normalTexturePx": [256, 256],
+      "tangentAttribute": true,
+      "binaryAlphaOrSmokedTransparency": false
+    }
+  },
+  "dynamic176": {
+    "counts": {
+      "I4_LOD0": 1,
+      "I4_LOD1": 3,
+      "I3_LOD2": 172
+    },
+    "canonicalAnchors": 176,
+    "isolatedChairTrianglesRendered": 177896,
+    "isolatedChairDrawCalls": 12,
+    "isolatedHarnessRender": {
+      "calls": 14,
+      "triangles": 178210,
+      "deskInstances": 26
+    },
+    "baselineI3IntegratedVisibleTriangles": 222263,
+    "baselineI3IntegratedCalls": 84,
+    "projectedIntegratedVisibleTriangles": 242815,
+    "projectedIntegratedCalls": 92,
+    "triangleBudget": 250000,
+    "drawCallBudget": 200,
+    "triangleHeadroom": 7185,
+    "estimateOnlyUntilSeparatelyApprovedRuntimeIntegration": true
+  },
+  "captures": {
+    "closeupLod0": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-closeup-lod0.png",
+      "sha256": "49222dda83399d80819cdd82e7d5cfbc17773c0974a1446788f1cf3198b2a63e",
+      "bytes": 207301,
+      "sizePx": [1440, 1000],
+      "mode": "closeup",
+      "technicalPassed": true,
+      "renderCalls": 5,
+      "renderTriangles": 12370
+    },
+    "casterLod0": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-caster-lod0.png",
+      "sha256": "72cff415639487c178799059f6940785bbacf29ebdeee5825be547cdd477a383",
+      "bytes": 173405,
+      "sizePx": [1440, 1000],
+      "mode": "caster",
+      "technicalPassed": true,
+      "renderCalls": 5,
+      "renderTriangles": 12370
+    },
+    "backLod0": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-back-lod0.png",
+      "sha256": "250d0dcf40c55e366de98f6e2cd4343a7270627ac44f539f7a49038054ded503",
+      "bytes": 214915,
+      "sizePx": [1440, 1000],
+      "mode": "back",
+      "technicalPassed": true,
+      "renderCalls": 5,
+      "renderTriangles": 12370
+    },
+    "fieldDynamic": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-field-dynamic.png",
+      "sha256": "861a7c43c1d3c1029070e74ec5ffe2af5368318d98b2de4578cb33b5b104bfea",
+      "bytes": 146551,
+      "sizePx": [1440, 1000],
+      "mode": "field",
+      "technicalPassed": true,
+      "renderCalls": 14,
+      "renderTriangles": 178210
+    },
+    "abI3VsI4": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i4/chair-i4-webgl-ab-i3-vs-i4.png",
+      "sha256": "973277389116d2b27ddcae8b241d6315aff05fb433523bc0968f79e7edbc2969",
+      "bytes": 266914,
+      "sizePx": [1440, 1000],
+      "mode": "ab",
+      "technicalPassed": true,
+      "renderCalls": 9,
+      "renderTriangles": 25086
+    }
+  },
+  "limitations": [
+    "Technical browser evidence is self-generated; independent visual review remains mandatory and may reject the asset.",
+    "The 176-chair result is an isolated dynamic-LOD harness plus an integrated-cost projection, not a runtime integration or target-device approval.",
+    "KTX2 remains deferred; two 256 px PNGs keep universal fallback until a measured benchmark justifies a compatibility change.",
+    "Generic unbranded DEMO hypothesis only; no manufacturer, SKU, physical-fidelity or official-brand claim.",
+    "No runtime, public, AssetRegistry, default, placement, distribution, push or deployment file was written or approved."
+  ]
+}

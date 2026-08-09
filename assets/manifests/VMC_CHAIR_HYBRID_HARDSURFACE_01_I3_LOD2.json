@@ -1,0 +1,58 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2",
+  "source": {
+    "author": "VMC Spatial Studio; original project asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3.blend",
+      "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_PBR_LODS.blend",
+      "blender/scripts/build_chair_hybrid_hardsurface_01_i3_pbr_lods.py",
+      "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_weave_base_alpha_256.png",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_weave_normal_256.png",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_micro_normal_128.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_PBR_FRONT_3Q.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_PBR_REAR.png",
+      "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_integrated_ab.json",
+      "tools/build-room-distance-runtime-assets.mjs",
+      "src/scene/interior/roomDistanceLod.ts",
+      "public/assets/approved/models/vmc-chair-hybrid-hardsurface-01-i3-lod2.glb",
+      "output/playwright/integrated-audit/chair-hybrid-i3-webgl-field-lod2.png"
+    ],
+    "modifications": [
+      "Independent final I3 clay gate PASS 4.23/5; minimum category 4.1.",
+      "LOD0 vertex positions and faces are frozen; only UV/color attributes and PBR materials were added.",
+      "LOD2 remains a generic unbranded DEMO / NO VERIFICADO asset.",
+      "Frame/Y differentiation uses COLOR_0 inside one polymer batch, preserving four semantic draw calls.",
+      "Suspension weave and surface microdetail are original deterministic procedural textures; no photograph or private reference is embedded.",
+      "Dielectrics use metalness 0; exposed mechanical metal uses a plausible metallic workflow.",
+      "LOD1/LOD2 use measured symmetric decimation only; no geometry is added or redesigned.",
+      "The independent integrated room-distance review passed at 4.32/5 with a 4.0 minimum category for the exact 176-chair field.",
+      "Equal-camera A/B measured 84 calls and 222,263 visible triangles, improving by three calls and 17,952 triangles over the procedural field.",
+      "The distance policy enters LOD2 at 5.5 metres and returns to procedural geometry at 4.5 metres, providing a one-metre hysteresis deadband.",
+      "All nearer viewing and any load/validation failure remains on the procedural chair.",
+      "The three original procedural maps are at most 256 px; KTX2 is intentionally omitted because the tiny maps do not justify added transcode and compatibility cost."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original DEMO asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": true,
+    "approvedBy": "Independent integrated 176-chair room-distance review plus repository-owner rebuild authorization",
+    "approvedAt": "2026-08-09T10:30:00Z"
+  },
+  "technical": {
+    "sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+    "triangles": 894,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 256
+  }
+}

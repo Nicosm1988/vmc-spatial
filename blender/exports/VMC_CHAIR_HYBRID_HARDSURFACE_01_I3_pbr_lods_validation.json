@@ -1,0 +1,1675 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3",
+  "status": "DEMO / NO VERIFICADO",
+  "stage": "OFFLINE PBR + LOD + WEBGL GOLDEN CANDIDATE",
+  "independentClayGate": {
+    "status": "PASS",
+    "score": 4.23,
+    "minimumCategory": 4.1,
+    "geometryFrozen": true,
+    "furtherGeometryIteration": false
+  },
+  "provenance": {
+    "sourceBlend": "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3.blend",
+    "sourceBlendSha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c",
+    "pbrSourceBlend": "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_PBR_LODS.blend",
+    "pbrSourceBlendSha256": "e0af2e69370e4246d454e297608a163f8372549efb13f7d661d4c5e84310e8f0",
+    "script": "blender/scripts/build_chair_hybrid_hardsurface_01_i3_pbr_lods.py",
+    "scriptSha256": "4804800104bba2998951f1c7dcb1b32f2f5aafdf07d46d84a883f51e2cd578ee",
+    "author": "VMC Spatial Studio",
+    "license": "LicenseRef-VMC-Project-Original",
+    "restrictedDirectoriesRead": false,
+    "privateReferenceReadOrEmbedded": false,
+    "externalModelOrTextureRead": false
+  },
+  "frozenSource": {
+    "topology": {
+      "meshObjects": 4,
+      "vertices": 6482,
+      "triangles": 12716,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "degenerateFaces": 0,
+      "passed": true
+    },
+    "boundsBlenderM": {
+      "min": [
+        -0.335682,
+        -0.349,
+        2.6e-05
+      ],
+      "max": [
+        0.335682,
+        0.289356,
+        1.245963
+      ],
+      "size": [
+        0.671364,
+        0.638356,
+        1.245937
+      ]
+    }
+  },
+  "materials": {
+    "semanticBatchCount": 4,
+    "names": {
+      "frame": "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+      "suspension": "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+      "metal": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+      "rubber": "MAT_VMC_CHAIR_I3_RUBBER"
+    },
+    "perceptualRoles": {
+      "frame": "dark satin engineering polymer; dielectric metalness 0",
+      "ySpine": "darker blue-black COLOR_0 inside frame batch; dielectric metalness 0",
+      "suspension": "alpha-masked woven membrane with tangent normal; dielectric metalness 0",
+      "metal": "exposed mechanical dark metal; metallic 0.82",
+      "rubber": "matte high-roughness caster/pad rubber; dielectric metalness 0"
+    },
+    "geometryAddedForActuatorsOrFixings": false,
+    "microdetailOnly": true
+  },
+  "textures": [
+    {
+      "role": "weaveBaseAlpha",
+      "file": "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_weave_base_alpha_256.png",
+      "sha256": "491dd2e85ce5f80a56aad1628a98634f92b4d0d2337eb4d4be82501d052fe5a4",
+      "bytes": 41261,
+      "sizePx": 256,
+      "colorSpace": "sRGB",
+      "originalProcedural": true
+    },
+    {
+      "role": "weaveNormal",
+      "file": "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_weave_normal_256.png",
+      "sha256": "f3e97b56fcdc4167501af51cb2ecd1afaf7e6f94c0a767fb6d0af9c75b4a6390",
+      "bytes": 1854,
+      "sizePx": 256,
+      "colorSpace": "Non-Color",
+      "originalProcedural": true
+    },
+    {
+      "role": "microNormal",
+      "file": "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_micro_normal_128.png",
+      "sha256": "9be4f963a866e9fc528b6a7cd765a92a66f6cc1dac97d3c22affdc52bea0e1bf",
+      "bytes": 711,
+      "sizePx": 128,
+      "colorSpace": "Non-Color",
+      "originalProcedural": true
+    }
+  ],
+  "assets": {
+    "LOD0": {
+      "assetId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0",
+      "lod": 0,
+      "source": {
+        "topology": {
+          "meshObjects": 4,
+          "vertices": 6482,
+          "triangles": 12716,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "looseVertices": 0,
+          "degenerateFaces": 0,
+          "passed": true
+        },
+        "boundsBlenderM": {
+          "min": [
+            -0.335682,
+            -0.349,
+            2.6e-05
+          ],
+          "max": [
+            0.335682,
+            0.289356,
+            1.245963
+          ],
+          "size": [
+            0.671364,
+            0.638356,
+            1.245937
+          ]
+        },
+        "materials": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "nodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_SUSPENSION_MEMBRANE"
+        ],
+        "decimation": {
+          "frame": {
+            "before": 8132,
+            "target": 8132,
+            "after": 8132,
+            "ratio": 1.0
+          },
+          "suspension": {
+            "before": 1832,
+            "target": 1832,
+            "after": 1832,
+            "ratio": 1.0
+          },
+          "metal": {
+            "before": 1456,
+            "target": 1456,
+            "after": 1456,
+            "ratio": 1.0
+          },
+          "rubber": {
+            "before": 1296,
+            "target": 1296,
+            "after": 1296,
+            "ratio": 1.0
+          }
+        },
+        "floorNormalization": {
+          "axis": "Blender +Z / glTF +Y",
+          "toleranceM": 0.001,
+          "floorBeforeM": 2.6e-05,
+          "uniformShiftM": 0.0,
+          "floorAfterM": 2.6e-05,
+          "topologyChanged": false,
+          "shapeDimensionsChanged": false
+        },
+        "frameColorAudit": {
+          "attribute": "Color",
+          "polymerSrgb": [
+            0.155,
+            0.175,
+            0.205,
+            1.0
+          ],
+          "ySpineSrgb": [
+            0.05,
+            0.066,
+            0.088,
+            1.0
+          ],
+          "ySpineVertices": 232,
+          "method": "single frame batch with COLOR_0 differentiation; no fifth material/draw call"
+        },
+        "suspensionUvAudit": {
+          "layer": "UVMap",
+          "mapping": "deterministic chair-space weave projection; repeat sampler",
+          "topologyChanged": false
+        }
+      },
+      "config": {
+        "lod": 0,
+        "roleTriangleTargets": null,
+        "budgetTrianglesInclusive": 13000,
+        "usage": "hero / close-up; at most a few simultaneous chairs"
+      },
+      "glb": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.working.glb",
+        "bytes": 196732,
+        "sha256": "14c5a135880b0cd7d30900593cf6a84aac228e18e390414ca928e8921cb15669",
+        "triangles": 12716,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.46000000834465027,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+            "metallicFactor": 0.8199999928474426,
+            "roughnessFactor": 0.3100000023841858,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8199999928474426,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8399999737739563,
+            "alphaMode": "MASK",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "materialNames": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_SUSPENSION_MEMBRANE"
+        ],
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0",
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_lod": 0,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_geometry_frozen_lod0": true,
+          "vmc_distribution_approved": false,
+          "vmc_source_blend_sha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c"
+        },
+        "extensionsUsed": [
+          "EXT_meshopt_compression"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "images": [
+          {
+            "name": "vmc_chair_i3_micro_normal_128",
+            "mimeType": "image/png",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "vmc_chair_i3_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i3_weave_base_alpha_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "imageCount": 3,
+        "maxTextureEdgePx": 256,
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_FRAME_POLYMER_Y_MESH": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_SUSPENSION_MEMBRANE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.335682,
+            2.6e-05,
+            -0.289356
+          ],
+          "max": [
+            0.335682,
+            1.245963,
+            0.349
+          ],
+          "size": [
+            0.671364,
+            1.245937,
+            0.638356
+          ]
+        },
+        "meshNodeTransformsApplied": true
+      },
+      "plainAudit": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i3-compression/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.plain.glb",
+        "bytes": 445104,
+        "sha256": "1a630a377e46fb305286c0b44dc1da777079e7be758246f2e43fb29b42fdc84b",
+        "triangles": 12716,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.46000000834465027,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+            "metallicFactor": 0.8199999928474426,
+            "roughnessFactor": 0.3100000023841858,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8199999928474426,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8399999737739563,
+            "alphaMode": "MASK",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "materialNames": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_SUSPENSION_MEMBRANE"
+        ],
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0",
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_lod": 0,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_geometry_frozen_lod0": true,
+          "vmc_distribution_approved": false,
+          "vmc_source_blend_sha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "images": [
+          {
+            "name": "vmc_chair_i3_micro_normal_128",
+            "mimeType": "image/png",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "vmc_chair_i3_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i3_weave_base_alpha_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "imageCount": 3,
+        "maxTextureEdgePx": 256,
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_FRAME_POLYMER_Y_MESH": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_SUSPENSION_MEMBRANE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.335682,
+            2.6e-05,
+            -0.289356
+          ],
+          "max": [
+            0.335682,
+            1.245963,
+            0.349
+          ],
+          "size": [
+            0.671364,
+            1.245937,
+            0.638356
+          ]
+        },
+        "meshNodeTransformsApplied": true
+      },
+      "compression": {
+        "plainBytes": 445104,
+        "meshoptBytes": 196732,
+        "savedBytes": 248372,
+        "meshoptToPlainRatio": 0.44199,
+        "measuredBeforeChoosingCompression": true
+      },
+      "gltfValidate": {
+        "command": "npx gltf-transform validate blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.working.glb",
+        "exitCode": 0,
+        "passed": true,
+        "output": "ERROR\n ────────────────────────────────────────────\ninfo: No errors found.\n\n\n\n WARNING\n ────────────────────────────────────────────\n\u001b[90m┌────────────────────────────────────────\u001b[39m\u001b[90m┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┬──────────\u001b[39m\u001b[90m┬─────────────────────────────────┐\u001b[39m\n\u001b[90m│\u001b[39m\u001b[31m code                                   \u001b[39m\u001b[90m│\u001b[39m\u001b[31m message                                                                                                                                                   \u001b[39m\u001b[90m│\u001b[39m\u001b[31m severity \u001b[39m\u001b[90m│\u001b[39m\u001b[31m pointer                         \u001b[39m\u001b[90m│\u001b[39m\n\u001b[90m├────────────────────────────────────────\u001b[39m\u001b[90m┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼─────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m MESH_PRIMITIVE_GENERATED_TANGENT_SPACE \u001b[90m│\u001b[39m Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. \u001b[90m│\u001b[39m 1        \u001b[90m│\u001b[39m /meshes/0/primitives/0/material \u001b[90m│\u001b[39m\n\u001b[90m├────────────────────────────────────────\u001b[39m\u001b[90m┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼─────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m MESH_PRIMITIVE_GENERATED_TANGENT_SPACE \u001b[90m│\u001b[39m Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. \u001b[90m│\u001b[39m 1        \u001b[90m│\u001b[39m /meshes/1/primitives/0/material \u001b[90m│\u001b[39m\n\u001b[90m├────────────────────────────────────────\u001b[39m\u001b[90m┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼─────────────────────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m MESH_PRIMITIVE_GENERATED_TANGENT_SPACE \u001b[90m│\u001b[39m Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. \u001b[90m│\u001b[39m 1        \u001b[90m│\u001b[39m /meshes/2/primitives/0/material \u001b[90m│\u001b[39m\n\u001b[90m└────────────────────────────────────────\u001b[39m\u001b[90m┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴─────────────────────────────────┘\u001b[39m\n\n\n\n INFO\n ────────────────────────────────────────────\n\u001b[90m┌───────────────────────\u001b[39m\u001b[90m┬──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┬──────────\u001b[39m\u001b[90m┬───────────────────┐\u001b[39m\n\u001b[90m│\u001b[39m\u001b[31m code                  \u001b[39m\u001b[90m│\u001b[39m\u001b[31m message                                                                                          \u001b[39m\u001b[90m│\u001b[39m\u001b[31m severity \u001b[39m\u001b[90m│\u001b[39m\u001b[31m pointer           \u001b[39m\u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼───────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNSUPPORTED_EXTENSION \u001b[90m│\u001b[39m Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'. \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /extensionsUsed/0 \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴───────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "manifest": "assets/manifests/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.json",
+      "boundsDeltaFromLod0": {
+        "vectorsM": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "maximumAbsM": 0.0,
+        "maximumSizeDeltaM": 0.0,
+        "comparison": "world-space min/max envelope; size delta reported separately"
+      },
+      "projectedAt176Instances": {
+        "triangles": 2238016,
+        "instancedDrawCalls": 4,
+        "naiveDrawCallsWithoutInstancing": 704
+      }
+    },
+    "LOD1": {
+      "assetId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1",
+      "lod": 1,
+      "source": {
+        "topology": {
+          "meshObjects": 4,
+          "vertices": 1307,
+          "triangles": 2366,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "looseVertices": 0,
+          "degenerateFaces": 0,
+          "passed": true
+        },
+        "boundsBlenderM": {
+          "min": [
+            -0.335613,
+            -0.350231,
+            0.0
+          ],
+          "max": [
+            0.335032,
+            0.290557,
+            1.246953
+          ],
+          "size": [
+            0.670645,
+            0.640788,
+            1.246953
+          ]
+        },
+        "materials": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "nodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_SUSPENSION_MEMBRANE"
+        ],
+        "decimation": {
+          "frame": {
+            "before": 8132,
+            "target": 1500,
+            "after": 1498,
+            "ratio": 0.1844565
+          },
+          "suspension": {
+            "before": 1832,
+            "target": 360,
+            "after": 360,
+            "ratio": 0.1965066
+          },
+          "metal": {
+            "before": 1456,
+            "target": 260,
+            "after": 258,
+            "ratio": 0.1785714
+          },
+          "rubber": {
+            "before": 1296,
+            "target": 250,
+            "after": 250,
+            "ratio": 0.1929012
+          }
+        },
+        "floorNormalization": {
+          "axis": "Blender +Z / glTF +Y",
+          "toleranceM": 0.001,
+          "floorBeforeM": -0.001351,
+          "uniformShiftM": 0.001351,
+          "floorAfterM": 0.0,
+          "topologyChanged": false,
+          "shapeDimensionsChanged": false
+        },
+        "frameColorAudit": {
+          "attribute": "Color",
+          "polymerSrgb": [
+            0.155,
+            0.175,
+            0.205,
+            1.0
+          ],
+          "ySpineSrgb": [
+            0.05,
+            0.066,
+            0.088,
+            1.0
+          ],
+          "ySpineVertices": 24,
+          "method": "single frame batch with COLOR_0 differentiation; no fifth material/draw call"
+        },
+        "suspensionUvAudit": {
+          "layer": "UVMap",
+          "mapping": "deterministic chair-space weave projection; repeat sampler",
+          "topologyChanged": false
+        }
+      },
+      "config": {
+        "lod": 1,
+        "roleTriangleTargets": {
+          "frame": 1500,
+          "suspension": 360,
+          "metal": 260,
+          "rubber": 250
+        },
+        "budgetTrianglesInclusive": 2450,
+        "usage": "near/mid review subset; never the complete 176-chair field"
+      },
+      "glb": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1.working.glb",
+        "bytes": 103544,
+        "sha256": "67c21ba451232d74974998ebd6761bd6dfdb8a1470ea166abc3b6a7d0252647c",
+        "triangles": 2366,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.46000000834465027,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+            "metallicFactor": 0.8199999928474426,
+            "roughnessFactor": 0.3100000023841858,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8199999928474426,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8399999737739563,
+            "alphaMode": "MASK",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "materialNames": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_SUSPENSION_MEMBRANE"
+        ],
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1",
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_lod": 1,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_geometry_frozen_lod0": true,
+          "vmc_distribution_approved": false,
+          "vmc_source_blend_sha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c"
+        },
+        "extensionsUsed": [
+          "EXT_meshopt_compression"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "images": [
+          {
+            "name": "vmc_chair_i3_micro_normal_128",
+            "mimeType": "image/png",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "vmc_chair_i3_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i3_weave_base_alpha_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "imageCount": 3,
+        "maxTextureEdgePx": 256,
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_FRAME_POLYMER_Y_MESH": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_SUSPENSION_MEMBRANE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.335613,
+            0,
+            -0.290557
+          ],
+          "max": [
+            0.335032,
+            1.246953,
+            0.350231
+          ],
+          "size": [
+            0.670645,
+            1.246953,
+            0.640788
+          ]
+        },
+        "meshNodeTransformsApplied": true
+      },
+      "plainAudit": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i3-compression/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1.plain.glb",
+        "bytes": 169144,
+        "sha256": "3d6a39e3dfac2a1a356ed6d43b6bcb81462195ffb4d226468a59afe020fc1f8f",
+        "triangles": 2366,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.46000000834465027,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+            "metallicFactor": 0.8199999928474426,
+            "roughnessFactor": 0.3100000023841858,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8199999928474426,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8399999737739563,
+            "alphaMode": "MASK",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "materialNames": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_SUSPENSION_MEMBRANE"
+        ],
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1",
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_lod": 1,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_geometry_frozen_lod0": true,
+          "vmc_distribution_approved": false,
+          "vmc_source_blend_sha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "images": [
+          {
+            "name": "vmc_chair_i3_micro_normal_128",
+            "mimeType": "image/png",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "vmc_chair_i3_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i3_weave_base_alpha_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "imageCount": 3,
+        "maxTextureEdgePx": 256,
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_FRAME_POLYMER_Y_MESH": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1_SUSPENSION_MEMBRANE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.335613,
+            0,
+            -0.290557
+          ],
+          "max": [
+            0.335032,
+            1.246953,
+            0.350231
+          ],
+          "size": [
+            0.670645,
+            1.246953,
+            0.640788
+          ]
+        },
+        "meshNodeTransformsApplied": true
+      },
+      "compression": {
+        "plainBytes": 169144,
+        "meshoptBytes": 103544,
+        "savedBytes": 65600,
+        "meshoptToPlainRatio": 0.61216,
+        "measuredBeforeChoosingCompression": true
+      },
+      "gltfValidate": {
+        "command": "npx gltf-transform validate blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1.working.glb",
+        "exitCode": 0,
+        "passed": true,
+        "output": "ERROR\n ────────────────────────────────────────────\ninfo: No errors found.\n\n\n\n WARNING\n ────────────────────────────────────────────\ninfo: No warnings found.\n\n\n\n INFO\n ────────────────────────────────────────────\n\u001b[90m┌───────────────────────\u001b[39m\u001b[90m┬──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┬──────────\u001b[39m\u001b[90m┬───────────────────┐\u001b[39m\n\u001b[90m│\u001b[39m\u001b[31m code                  \u001b[39m\u001b[90m│\u001b[39m\u001b[31m message                                                                                          \u001b[39m\u001b[90m│\u001b[39m\u001b[31m severity \u001b[39m\u001b[90m│\u001b[39m\u001b[31m pointer           \u001b[39m\u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼───────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNSUPPORTED_EXTENSION \u001b[90m│\u001b[39m Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'. \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /extensionsUsed/0 \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴───────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "manifest": "assets/manifests/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1.json",
+      "boundsDeltaFromLod0": {
+        "vectorsM": {
+          "min": [
+            6.9e-05,
+            -2.6e-05,
+            -0.001201
+          ],
+          "max": [
+            -0.00065,
+            0.00099,
+            0.001231
+          ],
+          "size": [
+            -0.000719,
+            0.001016,
+            0.002432
+          ]
+        },
+        "maximumAbsM": 0.001231,
+        "maximumSizeDeltaM": 0.002432,
+        "comparison": "world-space min/max envelope; size delta reported separately"
+      },
+      "projectedAt176Instances": {
+        "triangles": 416416,
+        "instancedDrawCalls": 4,
+        "naiveDrawCallsWithoutInstancing": 704
+      }
+    },
+    "LOD2": {
+      "assetId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2",
+      "lod": 2,
+      "source": {
+        "topology": {
+          "meshObjects": 4,
+          "vertices": 571,
+          "triangles": 894,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "looseVertices": 0,
+          "degenerateFaces": 0,
+          "passed": true
+        },
+        "boundsBlenderM": {
+          "min": [
+            -0.333972,
+            -0.349227,
+            0.0
+          ],
+          "max": [
+            0.330898,
+            0.290557,
+            1.247834
+          ],
+          "size": [
+            0.66487,
+            0.639784,
+            1.247834
+          ]
+        },
+        "materials": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "nodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_SUSPENSION_MEMBRANE"
+        ],
+        "decimation": {
+          "frame": {
+            "before": 8132,
+            "target": 455,
+            "after": 452,
+            "ratio": 0.0559518
+          },
+          "suspension": {
+            "before": 1832,
+            "target": 145,
+            "after": 144,
+            "ratio": 0.0791485
+          },
+          "metal": {
+            "before": 1456,
+            "target": 180,
+            "after": 180,
+            "ratio": 0.1236264
+          },
+          "rubber": {
+            "before": 1296,
+            "target": 120,
+            "after": 118,
+            "ratio": 0.0925926
+          }
+        },
+        "floorNormalization": {
+          "axis": "Blender +Z / glTF +Y",
+          "toleranceM": 0.001,
+          "floorBeforeM": -0.002233,
+          "uniformShiftM": 0.002233,
+          "floorAfterM": 0.0,
+          "topologyChanged": false,
+          "shapeDimensionsChanged": false
+        },
+        "frameColorAudit": {
+          "attribute": "Color",
+          "polymerSrgb": [
+            0.155,
+            0.175,
+            0.205,
+            1.0
+          ],
+          "ySpineSrgb": [
+            0.05,
+            0.066,
+            0.088,
+            1.0
+          ],
+          "ySpineVertices": 12,
+          "method": "single frame batch with COLOR_0 differentiation; no fifth material/draw call"
+        },
+        "suspensionUvAudit": {
+          "layer": "UVMap",
+          "mapping": "deterministic chair-space weave projection; repeat sampler",
+          "topologyChanged": false
+        }
+      },
+      "config": {
+        "lod": 2,
+        "roleTriangleTargets": {
+          "frame": 455,
+          "suspension": 145,
+          "metal": 180,
+          "rubber": 120
+        },
+        "budgetTrianglesInclusive": 900,
+        "usage": "representative 176-chair field / default distance candidate"
+      },
+      "glb": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+        "bytes": 78764,
+        "sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+        "triangles": 894,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.46000000834465027,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+            "metallicFactor": 0.8199999928474426,
+            "roughnessFactor": 0.3100000023841858,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8199999928474426,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8399999737739563,
+            "alphaMode": "MASK",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "materialNames": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_SUSPENSION_MEMBRANE"
+        ],
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2",
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_lod": 2,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_geometry_frozen_lod0": true,
+          "vmc_distribution_approved": false,
+          "vmc_source_blend_sha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c"
+        },
+        "extensionsUsed": [
+          "EXT_meshopt_compression"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "images": [
+          {
+            "name": "vmc_chair_i3_micro_normal_128",
+            "mimeType": "image/png",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "vmc_chair_i3_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i3_weave_base_alpha_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "imageCount": 3,
+        "maxTextureEdgePx": 256,
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_FRAME_POLYMER_Y_MESH": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_SUSPENSION_MEMBRANE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.333972,
+            0,
+            -0.290557
+          ],
+          "max": [
+            0.330898,
+            1.247834,
+            0.349227
+          ],
+          "size": [
+            0.66487,
+            1.247834,
+            0.639784
+          ]
+        },
+        "meshNodeTransformsApplied": true
+      },
+      "plainAudit": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i3-compression/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.plain.glb",
+        "bytes": 106468,
+        "sha256": "12d8725405e39d6661d7015e50f632949b812f7d1df8817f9a0a840b465149f7",
+        "triangles": 894,
+        "drawCalls": 4,
+        "meshes": 4,
+        "materials": [
+          {
+            "name": "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.46000000834465027,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+            "metallicFactor": 0.8199999928474426,
+            "roughnessFactor": 0.3100000023841858,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_RUBBER",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8199999928474426,
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "hasBaseColorTexture": false,
+            "hasNormalTexture": true
+          },
+          {
+            "name": "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8399999737739563,
+            "alphaMode": "MASK",
+            "doubleSided": false,
+            "hasBaseColorTexture": true,
+            "hasNormalTexture": true
+          }
+        ],
+        "materialNames": [
+          "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+          "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+          "MAT_VMC_CHAIR_I3_RUBBER",
+          "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE"
+        ],
+        "meshNodeNames": [
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_FRAME_POLYMER_Y",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_MECHANICAL_METAL",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_RUBBER",
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_SUSPENSION_MEMBRANE"
+        ],
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_asset_id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2",
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_lod": 2,
+          "vmc_units": "metres",
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_origin": "floor projection of gas-column centre",
+          "vmc_root_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "vmc_geometry_frozen_lod0": true,
+          "vmc_distribution_approved": false,
+          "vmc_source_blend_sha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "images": [
+          {
+            "name": "vmc_chair_i3_micro_normal_128",
+            "mimeType": "image/png",
+            "width": 128,
+            "height": 128
+          },
+          {
+            "name": "vmc_chair_i3_weave_normal_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          },
+          {
+            "name": "vmc_chair_i3_weave_base_alpha_256",
+            "mimeType": "image/png",
+            "width": 256,
+            "height": 256
+          }
+        ],
+        "imageCount": 3,
+        "maxTextureEdgePx": 256,
+        "attributesByMesh": {
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_FRAME_POLYMER_Y_MESH": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_MECHANICAL_METAL_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_RUBBER_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_SUSPENSION_MEMBRANE_MESH": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ]
+        },
+        "boundsGltfM": {
+          "min": [
+            -0.333972,
+            0,
+            -0.290557
+          ],
+          "max": [
+            0.330898,
+            1.247834,
+            0.349227
+          ],
+          "size": [
+            0.66487,
+            1.247834,
+            0.639784
+          ]
+        },
+        "meshNodeTransformsApplied": true
+      },
+      "compression": {
+        "plainBytes": 106468,
+        "meshoptBytes": 78764,
+        "savedBytes": 27704,
+        "meshoptToPlainRatio": 0.73979,
+        "measuredBeforeChoosingCompression": true
+      },
+      "gltfValidate": {
+        "command": "npx gltf-transform validate blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+        "exitCode": 0,
+        "passed": true,
+        "output": "ERROR\n ────────────────────────────────────────────\ninfo: No errors found.\n\n\n\n WARNING\n ────────────────────────────────────────────\ninfo: No warnings found.\n\n\n\n INFO\n ────────────────────────────────────────────\n\u001b[90m┌───────────────────────\u001b[39m\u001b[90m┬──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┬──────────\u001b[39m\u001b[90m┬───────────────────┐\u001b[39m\n\u001b[90m│\u001b[39m\u001b[31m code                  \u001b[39m\u001b[90m│\u001b[39m\u001b[31m message                                                                                          \u001b[39m\u001b[90m│\u001b[39m\u001b[31m severity \u001b[39m\u001b[90m│\u001b[39m\u001b[31m pointer           \u001b[39m\u001b[90m│\u001b[39m\n\u001b[90m├───────────────────────\u001b[39m\u001b[90m┼──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┼──────────\u001b[39m\u001b[90m┼───────────────────┤\u001b[39m\n\u001b[90m│\u001b[39m UNSUPPORTED_EXTENSION \u001b[90m│\u001b[39m Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'. \u001b[90m│\u001b[39m 2        \u001b[90m│\u001b[39m /extensionsUsed/0 \u001b[90m│\u001b[39m\n\u001b[90m└───────────────────────\u001b[39m\u001b[90m┴──────────────────────────────────────────────────────────────────────────────────────────────────\u001b[39m\u001b[90m┴──────────\u001b[39m\u001b[90m┴───────────────────┘\u001b[39m\n\n\n\n HINT\n ────────────────────────────────────────────\ninfo: No hints found."
+      },
+      "manifest": "assets/manifests/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.json",
+      "boundsDeltaFromLod0": {
+        "vectorsM": {
+          "min": [
+            0.00171,
+            -2.6e-05,
+            -0.001201
+          ],
+          "max": [
+            -0.004784,
+            0.001871,
+            0.000227
+          ],
+          "size": [
+            -0.006494,
+            0.001897,
+            0.001428
+          ]
+        },
+        "maximumAbsM": 0.004784,
+        "maximumSizeDeltaM": 0.006494,
+        "comparison": "world-space min/max envelope; size delta reported separately"
+      },
+      "projectedAt176Instances": {
+        "triangles": 157344,
+        "instancedDrawCalls": 4,
+        "naiveDrawCallsWithoutInstancing": 704
+      }
+    }
+  },
+  "previews": {
+    "lod0_front": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_FRONT.png",
+      "sha256": "1417c108b32b560b1681ce7ef8bd21e2153715cde6857feea9acbb63c04cc5f3",
+      "bytes": 1369233
+    },
+    "lod0_side": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_SIDE.png",
+      "sha256": "8d7b52c549582ef2fbbc68eecdbb7d37281989d743d88313841531fcc9f8f8f7",
+      "bytes": 1256814
+    },
+    "lod0_front_3q": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_FRONT_3Q.png",
+      "sha256": "65e193e7349fedc6634b313782c77f2c4010bf7ad2609f240bc86470aeefb46f",
+      "bytes": 1352211
+    },
+    "lod0_rear": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_REAR.png",
+      "sha256": "52bf34b54932f7da750f06e3e54d9bd5f7dba2b1afa4efbdc85649c0236ce371",
+      "bytes": 1423279
+    },
+    "lod2_front_3q": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_PBR_FRONT_3Q.png",
+      "sha256": "b3144f500456e4d5bd0c6bcdab30e9de2904dec07c398f60d746885e14f3629f",
+      "bytes": 1417034
+    },
+    "lod2_rear": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2_PBR_REAR.png",
+      "sha256": "217463faf9e9908136a55af46aebe6a413a0079e77b4230ff94d0d0c1b1e3dc9",
+      "bytes": 1505376
+    }
+  },
+  "projection": {
+    "instanceCount": 176,
+    "lod2ChairTriangles": 157344,
+    "currentIntegratedBaselineTriangles": 190363,
+    "replacedBaselineChairTrianglesPerInstance": 640,
+    "estimatedIntegratedTrianglesWithI3Lod2": 235067,
+    "globalBudgetTriangles": 250000,
+    "estimatedHeadroomTriangles": 14933,
+    "estimateOnlyUntilRuntimeIntegration": true
+  },
+  "lodRecommendation": {
+    "LOD0": "hero inspection and isolated close-up only; do not field 176 instances",
+    "LOD1": "near/mid subset with distance hysteresis; cap simultaneous visibility after measured runtime test",
+    "LOD2": "recommended candidate for the 176-chair field; keep twin casters and four instanced semantic batches",
+    "requiredRuntimeFollowUp": "measure actual calls/tris/frame time after a separately approved opt-in integration"
+  },
+  "webglGolden": {
+    "schemaVersion": 1,
+    "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3",
+    "status": "PASS",
+    "passed": true,
+    "recordedAt": "2026-08-09T06:04:46-03:00",
+    "classification": "DEMO / NO VERIFICADO",
+    "distributionApproved": false,
+    "scope": "Offline golden only; no public asset, AssetRegistry, runtime, placement or integration write",
+    "harness": {
+      "file": "output/playwright/integrated-audit/chair-hybrid-i3-golden.html",
+      "runner": "Playwright CLI skill wrapper",
+      "viewportCssPx": [
+        1440,
+        1000
+      ],
+      "captureScale": "device",
+      "webglVersion": 2,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "meshoptDecoded": true,
+      "consoleErrors": 0,
+      "consoleWarningsCountedAsFailures": false,
+      "consoleNote": "Only Chromium/SwiftShader readPixels performance diagnostics were observed; final error-level console query returned zero messages."
+    },
+    "glbIdentity": {
+      "LOD0": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.working.glb",
+        "sha256": "14c5a135880b0cd7d30900593cf6a84aac228e18e390414ca928e8921cb15669",
+        "triangles": 12716,
+        "semanticBatches": 4
+      },
+      "LOD1": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD1.working.glb",
+        "sha256": "67c21ba451232d74974998ebd6761bd6dfdb8a1470ea166abc3b6a7d0252647c",
+        "triangles": 2366,
+        "semanticBatches": 4
+      },
+      "LOD2": {
+        "file": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2.working.glb",
+        "sha256": "dd5b998ae4643675e1c625066b456614fd887f7e3834474e4f8b0c259a3e2130",
+        "triangles": 894,
+        "semanticBatches": 4
+      }
+    },
+    "validation": {
+      "gltfValidatorExitCodes": {
+        "LOD0": 0,
+        "LOD1": 0,
+        "LOD2": 0
+      },
+      "lod0Warnings": [
+        "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE on frame/polymer/Y-spine, exposed metal and rubber primitives: frozen LOD0 geometry has normal maps but no exported TANGENT accessor."
+      ],
+      "runtimeGeneratedTangentSpaceObserved": true,
+      "note": "Three.js generated derivative tangent space successfully in the real WebGL2 golden. LOD0 was not triangulated or otherwise changed to silence the warning because its approved geometry and silhouette are frozen."
+    },
+    "captures": {
+      "closeupLod0": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-closeup-lod0.png",
+        "sha256": "e50e3d962483b127c6c5800bae600d1b338bb8cff149bf064e99a6ebb2a608ff",
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "drawCalls": 5,
+        "renderedTriangles": 12718,
+        "chairTriangles": 12716,
+        "checks": {
+          "frontSeatEdgeHasContinuousRoundedHighlight": true,
+          "carrierHasNoVisibleZFighting": true,
+          "frameSuspensionYSpineMetalAndRubberArePerceptuallyDistinct": true
+        }
+      },
+      "fieldLod2": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-field-lod2.png",
+        "sha256": "9a6f72910d66027f8280ca790bdd252ec5f6f034c11176f6ee88ac16dbcd8ce5",
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "actualChairAnchors": 176,
+        "semanticInstancedDrawCalls": 4,
+        "totalDrawCallsWithDeskContextAndGround": 6,
+        "chairTriangles": 157344,
+        "renderedTrianglesWith26DeskTopsAndGround": 157658,
+        "checks": {
+          "allCurrentLayoutAnchorsUsed": true,
+          "fourSemanticInstancedBatches": true,
+          "fieldSilhouetteReadable": true
+        }
+      },
+      "castersLod2": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-casters-lod2.png",
+        "sha256": "e4be5397382fd63b8465beda3a3ed14aefa2863c777a2076c36590553063803c",
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "drawCalls": 5,
+        "renderedTriangles": 896,
+        "checks": {
+          "fiveCasterStationsSurvive": true,
+          "pairedTwinWheelSilhouetteSurvives": true,
+          "fieldOnlyAngularSimplificationAccepted": true
+        }
+      },
+      "abProceduralVsI3": {
+        "file": "output/playwright/integrated-audit/chair-hybrid-i3-webgl-ab-procedural-vs-i3.png",
+        "sha256": "3761674df28fb89d6675dd7301602b2445dd5bae64ea6fb96c521ef7811a8fec",
+        "sizePx": [
+          1440,
+          1000
+        ],
+        "actualProceduralSource": "src/scene/interior/proceduralFurniture.ts#createGoldenChairGeometries",
+        "proceduralTriangles": 996,
+        "i3Triangles": 12716,
+        "drawCallsWithGround": 13,
+        "checks": {
+          "sameCameraLightingAndGround": true,
+          "bothCandidatesVisible": true,
+          "i3PreservesApprovedHybridSilhouette": true
+        }
+      }
+    },
+    "materials": {
+      "dielectricMetalnessZero": [
+        "MAT_VMC_CHAIR_I3_FRAME_POLYMER_Y",
+        "MAT_VMC_CHAIR_I3_SUSPENSION_WEAVE",
+        "MAT_VMC_CHAIR_I3_RUBBER"
+      ],
+      "mechanicalMetal": {
+        "name": "MAT_VMC_CHAIR_I3_MECHANICAL_METAL",
+        "metalness": 0.82,
+        "roughness": 0.31
+      },
+      "suspension": {
+        "alphaMode": "MASK",
+        "alphaTest": 0.5,
+        "normalTexture": true,
+        "closedShellBackfaceCulling": true
+      }
+    },
+    "recommendation": {
+      "LOD0": "Hero/close-up only; never use for the complete 176-chair field.",
+      "LOD1": "Near/mid subset with hysteresis and a measured simultaneous-visibility cap.",
+      "LOD2": "Recommended default for the complete 176-chair field: 894 tris, four instanced semantic batches, twin casters preserved.",
+      "projection": {
+        "estimatedIntegratedTriangles": 235067,
+        "globalBudgetTriangles": 250000,
+        "estimatedHeadroomTriangles": 14933,
+        "estimateOnlyUntilApprovedRuntimeIntegration": true
+      }
+    },
+    "limitations": [
+      "SwiftShader validates deterministic WebGL2 loading and render structure, not target-device GPU frame time.",
+      "glTF Validator exits 0 for all LODs; LOD0 reports generated tangent-space warnings for three normal-mapped primitives. The real WebGL2 golden confirms runtime-generated tangent space, and frozen LOD0 geometry was not altered merely to silence the warning.",
+      "LOD2 caster facets are intentionally visible only in the diagnostic macro; LOD2 is approved for field distance, not close-up.",
+      "No runtime integration or public distribution is approved by this gate."
+    ],
+    "gateFile": "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_webgl_gate.json",
+    "gateFileSha256": "9053f1f6a37588717e24cb44ec609953aa8a5f6622ed8d659bd293f98ecf08e0"
+  },
+  "runtime": {
+    "integrated": false,
+    "publicAssetWritten": false,
+    "assetRegistryChanged": false,
+    "placementsChanged": false,
+    "distributionApproved": false
+  },
+  "packageChecks": {
+    "independentFinalI3GatePassed": true,
+    "lod0FrozenTriangleIdentity": true,
+    "lod0FrozenVertexIdentity": true,
+    "allTopologyClean": true,
+    "fourSemanticBatchesAllLods": true,
+    "semanticMaterialsConsistent": true,
+    "frameColorAttributeAllLods": true,
+    "dielectricsMetalnessZero": true,
+    "exposedMetalPlausible": true,
+    "suspensionAlphaMaskAndNormal": true,
+    "texturesWithin2K": true,
+    "meshoptMeasuredAndPresent": true,
+    "gltfValidateAllPass": true,
+    "lodBudgetsPass": true,
+    "lod2AtMost900Triangles": true,
+    "boundsConsistentWithin5mm": true,
+    "floorOriginConsistentWithin1mm": true,
+    "distributionFalseAllManifests": true,
+    "noPublicRegistryRuntimeOrPlacementWrite": true,
+    "privateReferenceNotReadOrEmbedded": true,
+    "realBrowserGoldenPassed": true
+  },
+  "failedChecks": [],
+  "offlineTechnicalGatePassed": true,
+  "technicalGatePassed": true,
+  "assetGatePassed": false
+}

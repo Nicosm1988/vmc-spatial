@@ -1,0 +1,54 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_DESK_1600_MODULAR_02_LOD2",
+  "source": {
+    "author": "VMC Spatial Studio; original deterministic Blender asset",
+    "url": "https://github.com/Nicosm1988/vmc-spatial",
+    "acquiredAt": "2026-08-09T09:01:02Z",
+    "files": [
+      "blender/scripts/build_desk_1600_modular_02.py",
+      "blender/scripts/build_desk_1600_modular_02_lod2.py",
+      "blender/source/VMC_DESK_1600_MODULAR_02_I1.blend",
+      "blender/source/VMC_DESK_1600_MODULAR_02_LOD2.blend",
+      "blender/exports/VMC_DESK_1600_MODULAR_02_LOD2.working.glb",
+      "blender/exports/VMC_DESK_1600_MODULAR_02_LOD2_validation.json",
+      "blender/exports/VMC_DESK_1600_MODULAR_02_room_webgl_gate.json",
+      "blender/exports/VMC_DESK_1600_MODULAR_02_LOD2_full_floor_ab.json",
+      "public/assets/experimental/models/vmc-desk-1600-modular-02-lod2.experimental.glb",
+      "output/playwright/integrated-audit/desk-lod0-room-golden-webgl.png",
+      "output/playwright/integrated-audit/desk-lod2-room-golden-webgl.png",
+      "output/playwright/integrated-audit/desk-lod0-vs-lod2-webgl-diff.png",
+      "output/playwright/integrated-audit/desk02-fallback-full-floor-default-monitor.png",
+      "output/playwright/integrated-audit/desk02-lod2-full-floor-default-monitor.png"
+    ],
+    "modifications": [
+      "Authored from scratch at one Blender unit per metre; no external mesh, photograph, logo or manufacturer texture is embedded.",
+      "The reviewed source blend is protected by SHA-256 aa3f52d2919dcacb7601ad6d496dcbc423f707ef476fcb02b45391128c74b307.",
+      "LOD2 preserves the exact 1.6 x 0.8 metre floor-centred envelope in four semantic batches at 204 triangles.",
+      "An equal-camera real-WebGL six-instance gate measured 1,224 asset triangles and 4 asset calls with a clean application console.",
+      "Independent room-distance review passed at 4.48/5; LOD0 remains required for close inspection.",
+      "Runtime experimentation extracts only frame and laminate. Shared divider spans, handed pedestals and drawer fronts remain owned by the canonical 130-workstation layout.",
+      "The full-floor A/B loaded all 130 roots cleanly but reached 258,887 visible triangles, 8,887 over budget, so global default promotion failed.",
+      "The candidate remains exact-query evidence only; a future near/frustum-visible subset requires a new gate."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": "https://github.com/Nicosm1988/vmc-spatial/blob/main/ASSET_POLICY.md",
+    "attribution": "VMC Spatial Studio; original redistributable asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "3c9b04b16aaad12877d7cdf53bfb78ac8a892a9e7d1f6f0c207e932bd83ae8d1",
+    "triangles": 204,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}

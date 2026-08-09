@@ -1,0 +1,174 @@
+{
+  "artifacts": {
+    "glb_exported": false,
+    "previews": [
+      "blender/previews/VMC_TOWER_CONTROL5_CAGE_01_C4_CITY_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL5_CAGE_01_C4_RIVER_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL5_CAGE_01_C4_OBLIQUE_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL5_CAGE_01_C4_ELEVATED_CLEAN.png"
+    ],
+    "runtime_touched": false,
+    "source_blend": "blender/source/VMC_TOWER_CONTROL5_CAGE_01.blend"
+  },
+  "asset_id": "VMC_TOWER_CONTROL5_CAGE_01",
+  "classification": "CONTROL 5 CAGE 01 / GCBA DATUM + DEMO / NO VERIFICADO",
+  "gates": {
+    "detail_gate": "BLOCKED_CAGE_ONLY",
+    "distribution": "BLOCKED_NOT_APPROVED",
+    "geometry_integrity": "PASS",
+    "height_datum": "PASS",
+    "pbr_gate": "BLOCKED_CAGE_ONLY",
+    "runtime_promotion": "BLOCKED",
+    "single_envelope_continuity": "PASS",
+    "visual_gate": "FAIL_PENDING_INDEPENDENT_REVIEW",
+    "width_landmarks": "PASS_DEMO_UNVERIFIED"
+  },
+  "generated_utc": "2026-08-09",
+  "geometry": {
+    "cage_sections": [
+      {
+        "scale_x": 0.994,
+        "scale_y": 0.996,
+        "shift_x": -0.04,
+        "shift_y": 0.0,
+        "z_m": 0.35
+      },
+      {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "z_m": 8.1
+      },
+      {
+        "scale_x": 1.003,
+        "scale_y": 1.002,
+        "shift_x": 0.05,
+        "shift_y": -0.02,
+        "z_m": 32.0
+      },
+      {
+        "scale_x": 1.007,
+        "scale_y": 1.003,
+        "shift_x": 0.12,
+        "shift_y": -0.04,
+        "z_m": 64.0
+      },
+      {
+        "scale_x": 1.011,
+        "scale_y": 1.005,
+        "shift_x": 0.22,
+        "shift_y": -0.05,
+        "z_m": 96.0
+      },
+      {
+        "scale_x": 1.014,
+        "scale_y": 1.007,
+        "shift_x": 0.3,
+        "shift_y": -0.06,
+        "z_m": 115.9
+      },
+      {
+        "scale_x": 1.017,
+        "scale_y": 1.009,
+        "shift_x": 0.38,
+        "shift_y": -0.07,
+        "z_m": 132.0
+      }
+    ],
+    "connected_components": 1,
+    "continuity": {
+      "city_river_facade_shared_edges": 14,
+      "city_roof_riser_shared_edges": 1,
+      "connected_components": 1,
+      "non_manifold_edges": 0,
+      "overlapping_complete_solids": false,
+      "river_roof_riser_shared_edges": 1,
+      "single_exterior_skin": true
+    },
+    "degenerate_faces": 0,
+    "face_set_shared_edge_adjacency": {
+      "BOTTOM_CAP <-> CITY_FACADE": 14,
+      "BOTTOM_CAP <-> RIVER_FACADE": 18,
+      "CITY_FACADE <-> CITY_ROOF": 14,
+      "CITY_FACADE <-> CROWN_RISER": 2,
+      "CITY_FACADE <-> RIVER_FACADE": 14,
+      "CITY_ROOF <-> CROWN_RISER": 1,
+      "CROWN_RISER <-> RIVER_ROOF": 1,
+      "RIVER_FACADE <-> RIVER_ROOF": 18
+    },
+    "face_sets": {
+      "BOTTOM_CAP": 30,
+      "CITY_FACADE": 98,
+      "CITY_ROOF": 13,
+      "CROWN_RISER": 1,
+      "RIVER_FACADE": 126,
+      "RIVER_ROOF": 17
+    },
+    "garden_landmark_only": {
+      "bottom_m_demo": 115.9,
+      "landmark_count": 4,
+      "physical_cavity_built": false,
+      "rendered": false,
+      "target_width_ratio": 0.54,
+      "top_m_demo": 139.667
+    },
+    "heights_m": {
+      "city_at_riser": 145.2,
+      "city_maximum": 159.5,
+      "official_maximum_difference": 16.9,
+      "river_at_riser": 134.8,
+      "river_maximum": 142.6
+    },
+    "mesh_object_count_runtime_candidate": 1,
+    "method": "single camera-matched GCBA-union-derived manifold skin; dual reading only through facade face sets and connected CITY roof / riser / RIVER roof",
+    "non_manifold_edges": 0,
+    "polygons": 285,
+    "projected_widths": {
+      "cameras": {
+        "C4_CITY": {
+          "envelope_width_m": 46.492
+        },
+        "C4_ELEVATED": {
+          "envelope_width_m": 67.512
+        },
+        "C4_OBLIQUE": {
+          "envelope_width_m": 66.597
+        },
+        "C4_RIVER": {
+          "envelope_width_m": 46.597
+        }
+      },
+      "method": "z=96 m cage profile projected on fixed camera horizontal image-right axis"
+    },
+    "triangles": 512,
+    "units": "1 Blender unit = 1 meter",
+    "up_axis": "Z",
+    "uv_layers": 1,
+    "vertices": 258,
+    "widths_m": {
+      "combined_x_envelope": 58.694,
+      "combined_y_envelope": 45.626,
+      "river_chord": 37.6,
+      "river_sagitta": 2.0,
+      "river_sagitta_to_chord_ratio": 0.053191,
+      "urban_chord": 39.486
+    }
+  },
+  "known_risks": [
+    "The unified cage silhouette and crown embrace still require independent four-camera review.",
+    "The compact envelope, shoulders and crown riser are camera-matched DEMO hypotheses, not surveyed geometry.",
+    "Winter garden, base, pergola and facade modulation are intentionally absent from this cage gate.",
+    "No PBR, GLB, runtime integration, brand mark or deployment is authorized."
+  ],
+  "source": {
+    "attribution": "Geometr\u00eda base de posici\u00f3n, envelope y alturas derivada de Tejido Urbano, GCBA, CC BY 2.5 AR. Control5 es una adaptaci\u00f3n DEMO no verificada.",
+    "blocked_geometry_used": false,
+    "dataset_url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "datum_file": "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+    "datum_sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a",
+    "license": "CC-BY-2.5-AR",
+    "private_reference_used": false,
+    "public_multiview_notice": "references/public/torre-ypf/control4/ATTRIBUTION.md"
+  }
+}

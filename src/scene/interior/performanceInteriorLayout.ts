@@ -28,11 +28,20 @@ export interface PerformanceInteriorLayout {
   videoWallScreens: PerformanceInstance[]
   entryDoorFrames: PerformanceInstance[]
   entryDoorLeaves: PerformanceInstance[]
+  entryDoorSensors: PerformanceInstance[]
   heroScreenFrames: PerformanceInstance[]
   heroScreens: PerformanceInstance[]
+  heroScreenBackdrops: PerformanceInstance[]
+  heroScreenPlinths: PerformanceInstance[]
+  heroPlanterPots: PerformanceInstance[]
+  heroPlantLeaves: PerformanceInstance[]
+  deskDividers: PerformanceInstance[]
   tableTops: PerformanceInstance[]
-  individualDesks: PerformanceInstance[]
   tableBases: PerformanceInstance[]
+  storagePedestals: PerformanceInstance[]
+  storageDrawerFronts: PerformanceInstance[]
+  keyboardBodies: PerformanceInstance[]
+  mouseBodies: PerformanceInstance[]
   tableLegs: PerformanceInstance[]
   roundTableTops: PerformanceInstance[]
   roundPedestals: PerformanceInstance[]
@@ -48,19 +57,34 @@ export interface PerformanceInteriorLayout {
   monitorStems: PerformanceInstance[]
   monitorBases: PerformanceInstance[]
   officeGlass: PerformanceInstance[]
+  structuralColumns: PerformanceInstance[]
   ceilingPanels: PerformanceInstance[]
   ceilingLights: PerformanceInstance[]
+  ceilingVents: PerformanceInstance[]
 }
 
 export const PRESENTATION_ENVELOPE_ID = 'demo-presentation-envelope'
 export const PRESENTATION_CEILING_ID = 'demo-technical-ceiling'
 export const PRESENTATION_ENTRY_ID = 'demo-core-entry'
 export const PRESENTATION_HERO_SCREEN_ID = 'demo-entry-hero-screen'
+export const CORE_WALL_JOIN_OVERLAP_M = 0.08
+export const ENTRY_DOOR_POCKET_CLEARANCE_M = 0.08
 
 const WINDOW_SEGMENTS = 30
 const DEFAULT_DESK_WIDTH = 1.6
 const DEFAULT_DESK_DEPTH = 0.86
 const DESK_SPINE = 0.06
+const PEDESTAL_HAND_OFFSET_RATIO = 0.185
+const MOUSE_HAND_OFFSET_RATIO = 0.28
+
+// Render-only clearance correction for the procedural DEMO layout. Keeping the
+// full bench rigid preserves every workstation relationship while separating
+// the two near-parallel chair rows by 180 mm. The source VmcDocument remains
+// immutable and the adjustment stays explicit until surveyed coordinates are
+// approved.
+const BENCH_CLEARANCE_NUDGES_M: Readonly<Record<string, readonly [number, number]>> = {
+  cl11: [0.14235509017657444, 0.11015910448446532],
+}
 
 function getMetricMeters(doc: VmcDocument, element: string, defaultValue: number): number {
   if (!doc.relevamiento) return defaultValue
@@ -84,10 +108,10 @@ const COLORS = {
   monitorStand: '#181a20',
   office: '#a9deff',
   roundTable: '#2a3350',
-  shade: '#d8d3c7',
-  shadeCassette: '#9ca3aa',
-  table: '#f2f2ee',
-  tableBase: '#e6e6e2',
+  shade: '#aaa69d',
+  shadeCassette: '#858b90',
+  table: '#deded9',
+  tableBase: '#d7d7d2',
   videoBezel: '#03050a',
   videoScreen: '#ffffff',
   videoShell: '#d8cdbf',
@@ -108,11 +132,20 @@ function emptyLayout(): PerformanceInteriorLayout {
     videoWallScreens: [],
     entryDoorFrames: [],
     entryDoorLeaves: [],
+    entryDoorSensors: [],
     heroScreenFrames: [],
     heroScreens: [],
+    heroScreenBackdrops: [],
+    heroScreenPlinths: [],
+    heroPlanterPots: [],
+    heroPlantLeaves: [],
+    deskDividers: [],
     tableTops: [],
-    individualDesks: [],
     tableBases: [],
+    storagePedestals: [],
+    storageDrawerFronts: [],
+    keyboardBodies: [],
+    mouseBodies: [],
     tableLegs: [],
     roundTableTops: [],
     roundPedestals: [],
@@ -128,8 +161,10 @@ function emptyLayout(): PerformanceInteriorLayout {
     monitorStems: [],
     monitorBases: [],
     officeGlass: [],
+    structuralColumns: [],
     ceilingPanels: [],
     ceilingLights: [],
+    ceilingVents: [],
   }
 }
 
@@ -154,6 +189,16 @@ function instance(
 
 function zoneColor(zone: Zone, insight: InsightKey) {
   return insight === 'none' ? zone.color : heat(INSIGHTS[insight].value(zone))
+}
+
+function applyBenchClearanceNudge(zone: Zone): Zone {
+  const nudge = BENCH_CLEARANCE_NUDGES_M[zone.id]
+  if (!nudge) return zone
+  return {
+    ...zone,
+    cx: zone.cx + nudge[0] * 1000,
+    cy: zone.cy + nudge[1] * 1000,
+  }
 }
 
 /** Mirrors a Three.js Y rotation on the horizontal x/z plane. */
@@ -369,6 +414,51 @@ export interface ResolvedVideoWallArchitecture {
   readonly entry: ResolvedVideoWallStructure | null
 }
 
+export interface ResolvedEntryDoorDimensions {
+  readonly wallHeight: number
+  readonly doorHeight: number
+  readonly openingWidth: number
+  readonly sideReturnWidth: number
+  readonly leafWidth: number
+}
+
+/**
+ * Keeps enough solid wall on both sides of the opening to receive a complete
+ * leaf. This makes the double door a physically legible lateral slider rather
+ * than two panels that disappear beyond the end of the core wall.
+ */
+export function resolveEntryDoorDimensions(edgeLength: number): ResolvedEntryDoorDimensions {
+  const wallHeight = 3.1
+  const doorHeight = 2.48
+  const openingWidth = Math.max(
+    0.4,
+    Math.min(2.2, edgeLength / 2 - ENTRY_DOOR_POCKET_CLEARANCE_M, edgeLength - 0.6),
+  )
+  const sideReturnWidth = (edgeLength - openingWidth) / 2
+  return {
+    wallHeight,
+    doorHeight,
+    openingWidth,
+    sideReturnWidth,
+    leafWidth: openingWidth / 2,
+  }
+}
+
+/** Resolves the same lateral travel used by the animated runtime door. */
+export function resolveSlidingDoorLeafPosition(
+  leaf: Pick<PerformanceInstance, 'position' | 'rotation' | 'scale'>,
+  side: -1 | 1,
+  openness: number,
+): Vec3 {
+  const rotationY = leaf.rotation[1]
+  const travel = leaf.scale[0] * THREE.MathUtils.clamp(openness, 0, 1) * side
+  return [
+    leaf.position[0] + Math.cos(rotationY) * travel,
+    leaf.position[1],
+    leaf.position[2] - Math.sin(rotationY) * travel,
+  ]
+}
+
 function coreEdges(doc: VmcDocument): CoreEdge[] {
   return doc.core.map((point, index) => {
     const next = doc.core[(index + 1) % doc.core.length]!
@@ -462,24 +552,13 @@ function addEntryArchitecture(
   doorEdge: ResolvedVideoWallStructure,
 ) {
   const rotationY = doorEdge.rotationY
-  const wallHeight = 3.1
-  const doorHeight = 2.48
-  const openingWidth = Math.min(2.2, doorEdge.length - 0.6)
-  const sideReturnWidth = (doorEdge.length - openingWidth) / 2
-  const leafWidth = openingWidth / 2
+  const { wallHeight, doorHeight, openingWidth, sideReturnWidth, leafWidth } =
+    resolveEntryDoorDimensions(doorEdge.length)
 
   const addFrame = (role: string, index: number, localX: number, y: number, scale: Vec3) => {
     const [x, z] = worldFromLocal(doorEdge.centerX, doorEdge.centerZ, rotationY, localX, 0)
     layout.entryDoorFrames.push(
-      instance(
-        PRESENTATION_ENTRY_ID,
-        role,
-        index,
-        [x, y, z],
-        [0, rotationY, 0],
-        scale,
-        COLORS.videoShell,
-      ),
+      instance(PRESENTATION_ENTRY_ID, role, index, [x, y, z], [0, rotationY, 0], scale, '#8d6848'),
     )
   }
 
@@ -498,8 +577,6 @@ function addEntryArchitecture(
     doorHeight,
     0.18,
   ])
-  addFrame('door-track', 0, 0, 0.035, [openingWidth, 0.035, 0.15])
-
   ;[-1, 1].forEach((side, index) => {
     const localX = side * (leafWidth / 2)
     const [x, z] = worldFromLocal(doorEdge.centerX, doorEdge.centerZ, rotationY, localX, 0.035)
@@ -510,24 +587,55 @@ function addEntryArchitecture(
         index,
         [x, doorHeight / 2, z],
         [0, rotationY, 0],
-        [leafWidth - 0.025, doorHeight - 0.06, 0.055],
+        [leafWidth, doorHeight - 0.06, 0.055],
         '#9fc9d8',
       ),
     )
   })
 
+  const [sensorX, sensorZ] = worldFromLocal(doorEdge.centerX, doorEdge.centerZ, rotationY, 0, -0.13)
+  layout.entryDoorSensors.push(
+    instance(
+      PRESENTATION_ENTRY_ID,
+      'sliding-door-presence-sensor',
+      0,
+      [sensorX, doorHeight + 0.12, sensorZ],
+      [0, rotationY, 0],
+      [0.72, 0.13, 0.14],
+      '#7b8287',
+    ),
+  )
+
   const outwardX = Math.sin(rotationY)
   const outwardZ = Math.cos(rotationY)
   const heroX = doorEdge.centerX + outwardX * 8
   const heroZ = doorEdge.centerZ + outwardZ * 8
+  // Match the clear door area while retaining the horizontal 16:9 display
+  // language used everywhere else in the room.
+  const heroAspect = 16 / 9
+  const heroScreenHeight = Math.sqrt((openingWidth * (doorHeight - 0.06)) / heroAspect)
+  const heroScreenWidth = heroScreenHeight * heroAspect
+  const heroCenterY = 1.47
+  const [backdropX, backdropZ] = worldFromLocal(heroX, heroZ, rotationY, 0, 0.13)
+  layout.heroScreenBackdrops.push(
+    instance(
+      PRESENTATION_HERO_SCREEN_ID,
+      'hero-screen-architectural-backdrop',
+      0,
+      [backdropX, wallHeight / 2, backdropZ],
+      [0, rotationY + Math.PI, 0],
+      [heroScreenWidth + 0.56, wallHeight, 0.22],
+      '#20262d',
+    ),
+  )
   layout.heroScreenFrames.push(
     instance(
       PRESENTATION_HERO_SCREEN_ID,
       'hero-screen-frame',
       0,
-      [heroX, 1.42, heroZ],
+      [heroX, heroCenterY, heroZ],
       [0, rotationY + Math.PI, 0],
-      [4.34, 2.54, 0.14],
+      [heroScreenWidth + 0.18, heroScreenHeight + 0.18, 0.16],
       COLORS.monitorFrame,
     ),
   )
@@ -536,12 +644,49 @@ function addEntryArchitecture(
       PRESENTATION_HERO_SCREEN_ID,
       'hero-screen',
       0,
-      [heroX - outwardX * 0.078, 1.42, heroZ - outwardZ * 0.078],
+      [heroX - outwardX * 0.088, heroCenterY, heroZ - outwardZ * 0.088],
       [0, rotationY + Math.PI, 0],
-      [4.16, 2.34, 0.018],
+      [heroScreenWidth, heroScreenHeight, 0.018],
       COLORS.videoScreen,
     ),
   )
+
+  ;[-1, 1].forEach((side, planterIndex) => {
+    const localX = side * 2.05
+    const [potX, potZ] = worldFromLocal(heroX, heroZ, rotationY, localX, -0.25)
+    layout.heroPlanterPots.push(
+      instance(
+        PRESENTATION_HERO_SCREEN_ID,
+        'hero-screen-planter-pot',
+        planterIndex,
+        [potX, 0.27, potZ],
+        [0, rotationY, 0],
+        [0.46, 0.54, 0.46],
+        '#151a1f',
+      ),
+    )
+    for (let leafIndex = 0; leafIndex < 5; leafIndex += 1) {
+      const angle = (leafIndex / 5) * Math.PI * 2 + side * 0.34
+      const [leafX, leafZ] = worldFromLocal(
+        potX,
+        potZ,
+        rotationY,
+        Math.cos(angle) * (0.08 + leafIndex * 0.018),
+        Math.sin(angle) * 0.1,
+      )
+      layout.heroPlantLeaves.push(
+        instance(
+          PRESENTATION_HERO_SCREEN_ID,
+          'hero-screen-planter-leaf',
+          planterIndex * 5 + leafIndex,
+          [leafX, 0.58 + leafIndex * 0.095, leafZ],
+          [angle * 0.12, rotationY + angle, side * (0.28 + leafIndex * 0.04)],
+          [0.16, 0.42 + leafIndex * 0.045, 0.08],
+          leafIndex % 2 === 0 ? '#294b38' : '#375d43',
+        ),
+      )
+    }
+  })
 }
 
 function addVideoWalls(layout: PerformanceInteriorLayout, doc: VmcDocument) {
@@ -555,6 +700,9 @@ function addVideoWalls(layout: PerformanceInteriorLayout, doc: VmcDocument) {
     if (!edge) return
 
     const length = edge.length
+    // A small render-only overlap seals the angled core joins. The authored
+    // millimetre endpoints remain untouched and shared by plan/editor/runtime.
+    const sealedLength = length + CORE_WALL_JOIN_OVERLAP_M
     const rotationY = edge.rotationY
     layout.videoWallShells.push(
       instance(
@@ -563,7 +711,7 @@ function addVideoWalls(layout: PerformanceInteriorLayout, doc: VmcDocument) {
         0,
         [edge.centerX, 1.55, edge.centerZ],
         [0, rotationY, 0],
-        [length, 3.1, 0.14],
+        [sealedLength, 3.1, 0.14],
         COLORS.videoShell,
       ),
     )
@@ -580,7 +728,7 @@ function addVideoWalls(layout: PerformanceInteriorLayout, doc: VmcDocument) {
           trimIndex,
           [x, trim.y, z],
           [0, rotationY, 0],
-          [length, 0.16, 0.02],
+          [sealedLength, 0.16, 0.02],
           COLORS.videoTrim,
         ),
       )
@@ -878,6 +1026,7 @@ function addBench(
   const benchLength = pairs * deskWidth
   const zoneRotationY = -(zone.rot ?? 0)
   const screenColor = insight === 'none' ? '#ffffff' : zoneColor(zone, insight)
+  const dividerColor = Math.round(zone.cx / 1000) % 2 === 0 ? '#9ca17c' : '#b1a57a'
 
   addAtZoneLocal(
     layout.accentPads,
@@ -888,6 +1037,16 @@ function addBench(
     [0, 0.03, 0],
     [benchLength + 0.6, 0.05, 3.3],
     screenColor,
+  )
+  addAtZoneLocal(
+    layout.deskDividers,
+    zone,
+    'bench-acoustic-divider',
+    0,
+    zoneRotationY,
+    [0, 0.97, 0],
+    [benchLength - 0.12, 0.38, 0.045],
+    dividerColor,
   )
   ;[-1, 1].forEach((side, sideIndex) => {
     addAtZoneLocal(
@@ -907,7 +1066,7 @@ function addBench(
       sideIndex,
       zoneRotationY,
       [0, 0.37, side * deskRowZ],
-      [benchLength * 0.96, 0.72, deskDepth * 0.5],
+      [benchLength, 0.72, deskDepth * 0.88],
       COLORS.tableBase,
     )
   })
@@ -926,15 +1085,56 @@ function addBench(
       -1,
       screenColor,
     )
-    addChair(
-      layout,
-      zone,
-      negativeIndex,
-      zoneRotationY,
-      x,
-      -(deskRowZ + deskDepth / 2 + 0.45),
-      0,
-    )
+    ;[-1, 1].forEach((side, sideIndex) => {
+      const workstationIndex = pairIndex * 2 + sideIndex
+      const workSurfaceZ = side * (deskRowZ + 0.17)
+      // Both opposing rows retain the same user-relative handedness: mouse on
+      // the right and pedestal on the left when seated facing the monitor.
+      const pedestalX = x + side * deskWidth * PEDESTAL_HAND_OFFSET_RATIO
+      addAtZoneLocal(
+        layout.storagePedestals,
+        zone,
+        'bench-storage-pedestal',
+        workstationIndex,
+        zoneRotationY,
+        [pedestalX, 0.34, side * deskRowZ],
+        [0.42, 0.64, Math.min(0.58, deskDepth * 0.72)],
+        '#c8c8c5',
+      )
+      for (let drawer = 0; drawer < 3; drawer += 1) {
+        addAtZoneLocal(
+          layout.storageDrawerFronts,
+          zone,
+          'bench-storage-drawer-front',
+          workstationIndex * 3 + drawer,
+          zoneRotationY,
+          [pedestalX, 0.17 + drawer * 0.19, side * (deskRowZ + 0.3)],
+          [0.36, 0.16, 0.025],
+          '#b7b8b6',
+        )
+      }
+      addAtZoneLocal(
+        layout.keyboardBodies,
+        zone,
+        'workstation-keyboard',
+        workstationIndex,
+        zoneRotationY,
+        [x, 0.79, workSurfaceZ],
+        [0.35, 0.025, 0.13],
+        '#171a1d',
+      )
+      addAtZoneLocal(
+        layout.mouseBodies,
+        zone,
+        'workstation-mouse',
+        workstationIndex,
+        zoneRotationY,
+        [x - side * deskWidth * MOUSE_HAND_OFFSET_RATIO, 0.795, workSurfaceZ],
+        [0.065, 0.035, 0.095],
+        '#1c2024',
+      )
+    })
+    addChair(layout, zone, negativeIndex, zoneRotationY, x, -(deskRowZ + deskDepth / 2 + 0.45), 0)
     addMonitor(
       layout,
       zone,
@@ -953,30 +1153,6 @@ function addBench(
       x,
       deskRowZ + deskDepth / 2 + 0.45,
       Math.PI,
-    )
-    
-    // Add individual desks
-    addAtZoneLocal(
-      layout.individualDesks,
-      zone,
-      'individual-desk',
-      negativeIndex,
-      zoneRotationY,
-      [x, 0.74, -deskRowZ],
-      [deskWidth, 0.74, deskDepth],
-      COLORS.table,
-      0
-    )
-    addAtZoneLocal(
-      layout.individualDesks,
-      zone,
-      'individual-desk',
-      positiveIndex,
-      zoneRotationY,
-      [x, 0.74, deskRowZ],
-      [deskWidth, 0.74, deskDepth],
-      COLORS.table,
-      Math.PI
     )
   }
 }
@@ -1165,25 +1341,18 @@ function addOffice(layout: PerformanceInteriorLayout, zone: Zone, insight: Insig
       [1.6, 0.05, 0.85],
       COLORS.table,
     )
-    addAtZoneLocal(
-      layout.individualDesks,
-      zone,
-      'individual-desk',
-      0,
-      zoneRotationY,
-      [0, 0.74, 0.1],
-      [1.6, 0.74, 0.85],
-      COLORS.table,
-      Math.PI
-    )
     addMonitor(layout, zone, 0, zoneRotationY, 0, 0.1, 1, screenColor)
     addChair(layout, zone, 0, zoneRotationY, 0, 0.85, Math.PI)
   }
 }
 
 function addTechnicalCeiling(layout: PerformanceInteriorLayout, doc: VmcDocument) {
-  const stepMm = 2400
-  const halfPanelMm = 1160
+  // The reference ceiling reads as a dense suspended-tile grid with long,
+  // flush linear luminaires. The former 2.4 m modules made the room feel like
+  // a scale model; 1.2 m modules retain one instanced draw while restoring a
+  // credible human-size cadence.
+  const stepMm = 1200
+  const halfPanelMm = 580
   const minX = Math.min(...doc.plate.map((point) => point.x))
   const maxX = Math.max(...doc.plate.map((point) => point.x))
   const minY = Math.min(...doc.plate.map((point) => point.y))
@@ -1191,6 +1360,7 @@ function addTechnicalCeiling(layout: PerformanceInteriorLayout, doc: VmcDocument
   const elevation = mmToMeters(doc.alturaLibre)
   let panelIndex = 0
   let lightIndex = 0
+  let ventIndex = 0
 
   for (let y = minY + stepMm / 2, row = 0; y <= maxY - stepMm / 2; y += stepMm, row += 1) {
     for (let x = minX + stepMm / 2, column = 0; x <= maxX - stepMm / 2; x += stepMm, column += 1) {
@@ -1207,30 +1377,72 @@ function addTechnicalCeiling(layout: PerformanceInteriorLayout, doc: VmcDocument
           PRESENTATION_CEILING_ID,
           'ceiling-panel',
           panelIndex,
-          [mmToMeters(x), elevation - 0.055, mmToMeters(y)],
+          [mmToMeters(x), elevation - 0.02, mmToMeters(y)],
           [0, 0, 0],
-          [2.32, 0.045, 2.32],
-          (row + column) % 2 === 0 ? COLORS.ceiling : '#c9cac7',
+          [1.16, 0.035, 1.16],
+          (row + column) % 2 === 0 ? COLORS.ceiling : '#d2d3d0',
         ),
       )
       panelIndex += 1
 
-      if ((row * 3 + column) % 5 === 0) {
+      if ((row * 3 + column) % 11 === 0) {
         layout.ceilingLights.push(
           instance(
             PRESENTATION_CEILING_ID,
             'ceiling-light',
             lightIndex,
-            [mmToMeters(x), elevation - 0.082, mmToMeters(y)],
+            [mmToMeters(x), elevation - 0.047, mmToMeters(y)],
             [0, 0, 0],
-            [1.18, 0.025, 0.34],
+            [1.05, 0.018, 0.18],
             COLORS.ceilingLight,
           ),
         )
         lightIndex += 1
+      } else if ((row * 5 + column * 3) % 37 === 0) {
+        layout.ceilingVents.push(
+          instance(
+            PRESENTATION_CEILING_ID,
+            'ceiling-return-air-vent',
+            ventIndex,
+            [mmToMeters(x), elevation - 0.048, mmToMeters(y)],
+            [0, 0, 0],
+            [0.5, 0.018, 0.5],
+            '#687078',
+          ),
+        )
+        ventIndex += 1
       }
     }
   }
+}
+
+function addStructuralColumns(layout: PerformanceInteriorLayout, doc: VmcDocument) {
+  // Repeated exposed round columns are a strong scale cue in the reference
+  // photos. These three locations sit in the circulation bands around the core
+  // and stay clear of the authored workstation centres and meeting office.
+  const candidates: ReadonlyArray<readonly [number, number]> = [
+    [0.2, 0.5],
+    [0.5, 0.2],
+    [0.5, 0.8],
+  ]
+  const height = mmToMeters(doc.alturaLibre)
+
+  candidates.forEach(([xRatio, zRatio], index) => {
+    const xMm = doc.ancho * xRatio
+    const zMm = doc.alto * zRatio
+    if (!pointInPolygon(xMm, zMm, doc.plate) || pointInPolygon(xMm, zMm, doc.core)) return
+    layout.structuralColumns.push(
+      instance(
+        PRESENTATION_ENVELOPE_ID,
+        'structural-round-column',
+        index,
+        [mmToMeters(xMm), height / 2, mmToMeters(zMm)],
+        [0, 0, 0],
+        [0.86, height, 0.86],
+        '#9b9b97',
+      ),
+    )
+  })
 }
 
 /**
@@ -1248,11 +1460,13 @@ export function buildPerformanceInteriorLayout(
 
   addEnvelope(layout, doc)
   addVideoWalls(layout, doc)
+  addStructuralColumns(layout, doc)
   addTechnicalCeiling(layout, doc)
 
   doc.zonas.forEach((zone) => {
-    if (zone.kind === 'bench') addBench(layout, zone, insight, deskWidth, deskDepth)
-    else if (zone.kind === 'circular') addRoundTable(layout, zone)
+    if (zone.kind === 'bench') {
+      addBench(layout, applyBenchClearanceNudge(zone), insight, deskWidth, deskDepth)
+    } else if (zone.kind === 'circular') addRoundTable(layout, zone)
     else if (zone.kind === 'comedor') addDiningTable(layout, zone)
     else if (zone.kind === 'oficina') addOffice(layout, zone, insight)
   })

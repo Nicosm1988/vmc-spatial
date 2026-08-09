@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_PLANT_MODERN_POT_CC0_01",
+  "status": "APPROVED_RUNTIME_INTEGRATED",
+  "source": {
+    "name": "Potted Plant 02",
+    "author": "Rico Cilliers",
+    "url": "https://polyhaven.com/a/potted_plant_02",
+    "license": "CC0-1.0",
+    "sourceGltfSha256": "c533dcce0d1aa4379eb7db04601a04983f8df2422b28578de922655a416e64a9"
+  },
+  "transformations": [
+    "Retained authorized foliage geometry and materials.",
+    "Removed the rustic terracotta pot.",
+    "Added original tapered charcoal ceramic planter and rim.",
+    "Replaced hidden high-density source dirt and pot maps with an original low-density soil cap and dark soil material.",
+    "Packed source textures into the Blender file."
+  ],
+  "geometry": {
+    "trianglesBeforeRuntimeOptimization": 12750,
+    "meshObjects": 3,
+    "semanticMeshNames": [
+      "VMC_PLANT_MODERN_POT_CC0_01_FOLIAGE",
+      "VMC_PLANT_MODERN_POT_CC0_01_SOIL",
+      "VMC_PLANT_MODERN_POT_CC0_01_PLANTER"
+    ],
+    "boundsMetres": {
+      "min": [
+        -0.39666,
+        -0.223658,
+        0
+      ],
+      "max": [
+        0.304497,
+        0.420313,
+        0.841232
+      ],
+      "dimensions": [
+        0.701157,
+        0.64397,
+        0.841232
+      ]
+    },
+    "floorPivot": true
+  },
+  "files": {
+    "blend": "blender/source/VMC_PLANT_MODERN_POT_CC0_01.blend",
+    "blendSha256": "0673c4c177ddfa212bfef9b640bd346a82c4f1ccc5a786ea1bbf1f7e3876008b",
+    "workingGlb": "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD0.working.glb",
+    "workingGlbSha256": "8e7271c4aadf1ce3cb9eac25b836d4b243494ac316db3a109906b5c8f8a58220"
+  },
+  "gate": "PASS: license, independent visual review, LOD budgets and real WebGL A/B are complete.",
+  "optimizer": "@gltf-transform/cli 4.4.2; Meshopt high; WebP 512 px",
+  "visualGate": {
+    "status": "PASS_TO_LOD",
+    "score": 4.3,
+    "scope": "Normal room shots only; not an extreme macro hero asset."
+  },
+  "lodReports": [
+    {
+      "id": "VMC_PLANT_MODERN_POT_CC0_01_LOD0",
+      "file": "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD0.optimized.glb",
+      "bytes": 184504,
+      "sha256": "5f5e136ec7e59a921a4a0ba93a76d7c22f49954aa7ab71505a29600d20a2229d",
+      "triangles": 12750,
+      "drawCalls": 3,
+      "textures": 3,
+      "maxTextureEdgePx": 512,
+      "meshoptRequired": true,
+      "webpRequired": true,
+      "simplifyRatio": 1,
+      "simplifyError": 0.0001,
+      "budget": {
+        "maxTrianglesExclusive": 15000,
+        "maxBytesExclusive": 350000,
+        "drawCallsExact": 3
+      },
+      "pass": true
+    },
+    {
+      "id": "VMC_PLANT_MODERN_POT_CC0_01_LOD1",
+      "file": "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD1.optimized.glb",
+      "bytes": 154012,
+      "sha256": "8dc8dfbdb6643412618387ddad284513377cee51f4d6b7394ff57857544a9283",
+      "triangles": 8484,
+      "drawCalls": 3,
+      "textures": 3,
+      "maxTextureEdgePx": 512,
+      "meshoptRequired": true,
+      "webpRequired": true,
+      "simplifyRatio": 0.65,
+      "simplifyError": 0.003,
+      "budget": {
+        "maxTrianglesExclusive": 9000,
+        "maxBytesExclusive": 260000,
+        "drawCallsExact": 3
+      },
+      "pass": true
+    },
+    {
+      "id": "VMC_PLANT_MODERN_POT_CC0_01_LOD2",
+      "file": "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD2.optimized.glb",
+      "bytes": 121660,
+      "sha256": "4e763c9f10b03cfe95ad6b5bc3e7ca124d702803b9466feed4776993708084fd",
+      "triangles": 4463,
+      "drawCalls": 3,
+      "textures": 3,
+      "maxTextureEdgePx": 512,
+      "meshoptRequired": true,
+      "webpRequired": true,
+      "simplifyRatio": 0.32,
+      "simplifyError": 0.008,
+      "budget": {
+        "maxTrianglesExclusive": 5000,
+        "maxBytesExclusive": 190000,
+        "drawCallsExact": 3
+      },
+      "pass": true
+    }
+  ],
+  "runtimeBenchmark": {
+    "status": "PASS",
+    "route": "Sala demostrativa · Piso 16",
+    "viewport": [
+      1440,
+      900
+    ],
+    "quality": "cinematic",
+    "instances": 2,
+    "baseline": {
+      "calls": 106,
+      "triangles": 416107,
+      "textures": 46
+    },
+    "approvedLod2": {
+      "calls": 107,
+      "triangles": 424741,
+      "textures": 49
+    },
+    "delta": {
+      "calls": 1,
+      "triangles": 8634,
+      "textures": 3
+    },
+    "measuredFpsSample": 45.9,
+    "maxRecommendedInstances": 4
+  },
+  "publicOrRuntimeWritten": true,
+  "runtimeIntegrated": true,
+  "distributionApproved": true,
+  "runtimeAsset": {
+    "file": "public/assets/approved/models/vmc-plant-modern-pot-cc0-01-lod2.glb",
+    "sha256": "4e763c9f10b03cfe95ad6b5bc3e7ca124d702803b9466feed4776993708084fd"
+  }
+}

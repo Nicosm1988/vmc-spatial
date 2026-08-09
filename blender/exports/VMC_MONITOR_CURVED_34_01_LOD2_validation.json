@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_WORKSTATION_MODULAR_01",
+  "status": "DEMO / NO VERIFICADO",
+  "generator": {
+    "script": "blender/scripts/generate_workstation_modular.py",
+    "version": "1.1.0",
+    "blender": "5.2.0 LTS"
+  },
+  "source": {
+    "blend": "blender/source/VMC_WORKSTATION_MODULAR_01.blend",
+    "sha256": "477438ef2565aa07e943b1a3d6eb7680cafbee9b0597a48f34c957bcf51bbe59"
+  },
+  "orientation": {
+    "units": "metres",
+    "blenderFront": "-Y (visible screen side and user side)",
+    "gltfFront": "+Z (visible screen side and user side)",
+    "screenSurfaceNormalBlender": "area-weighted average must resolve to -Y",
+    "standBaseUserReachBlender": "two V-feet extend toward -Y",
+    "deskPivot": "floor centre of 1600x800 footprint",
+    "monitorPivot": "desk-contact centre of stand base",
+    "monitorMountOffsetBlender": [
+      0.0,
+      0.095,
+      0.75
+    ]
+  },
+  "dimensionsMetres": {
+    "deskNominal": [
+      1.6,
+      0.8,
+      0.75
+    ],
+    "dividerHeight": 0.38,
+    "monitorOuter": [
+      0.8114,
+      0.3607
+    ],
+    "monitorActive": [
+      0.79722,
+      0.33372
+    ],
+    "monitorCurveRadius": 1.8
+  },
+  "previews": {
+    "renderer": "Blender Eevee",
+    "resolution": [
+      1200,
+      800
+    ],
+    "monitorLod2Front": "blender/previews/VMC_MONITOR_CURVED_34_01_LOD2_FRONT.png",
+    "monitorLod2FrontSha256": "df959954f46019bbe8d4ed01da22495f3d05fbbdf345d2fb263d278411395690",
+    "monitorLod2Rear": "blender/previews/VMC_MONITOR_CURVED_34_01_LOD2_REAR.png",
+    "monitorLod2RearSha256": "22fd69a3f6115f193e6bf620e857ac3f8aa36ae488acc16969922abb0e02689f",
+    "monitorLod2Clay": "blender/previews/VMC_MONITOR_CURVED_34_01_LOD2_CLAY.png",
+    "monitorLod2ClaySha256": "1141bc31aba7ca64ae4d254f44e64ce8bc0d077ccdbb33858a9972b57971d260"
+  },
+  "assets": {
+    "VMC_MONITOR_CURVED_34_01_LOD2": {
+      "kind": "monitor",
+      "lod": 2,
+      "budgetTrianglesExclusive": 301,
+      "budgetTrianglesInclusive": 300,
+      "source": {
+        "triangles": 184,
+        "vertices": 118,
+        "meshObjects": 3,
+        "materials": [
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "transformsApplied": true,
+        "boundsBlender": {
+          "min": [
+            -0.4057,
+            -0.106034,
+            0.002
+          ],
+          "max": [
+            0.4057,
+            0.08,
+            0.45035
+          ],
+          "dimensions": [
+            0.8114,
+            0.186034,
+            0.44835
+          ]
+        },
+        "screenAverageNormalBlender": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "screenFacesUserBlender": true
+      },
+      "glb": {
+        "bytes": 10708,
+        "sha256": "db4a51d0929da3d7c1baf58f676439a87930988a4531b454fe0d3db94c675190",
+        "triangles": 184,
+        "drawCalls": 3,
+        "meshes": 3,
+        "nodes": 4,
+        "materials": [
+          "MAT_MONITOR_FRAME_BLACK_POLYMER",
+          "MAT_MONITOR_SCREEN_DARK_BLUE",
+          "MAT_MONITOR_STAND_DARK_METAL"
+        ],
+        "meshNodeNames": [
+          "VMC_MONITOR_CURVED_34_01_LOD2_MONITOR_FRAME_BLACK_POLYMER",
+          "VMC_MONITOR_CURVED_34_01_LOD2_MONITOR_SCREEN_DARK_BLUE",
+          "VMC_MONITOR_CURVED_34_01_LOD2_MONITOR_STAND_DARK_METAL"
+        ],
+        "images": 0,
+        "maxTextureEdgePx": 0,
+        "extensionsUsed": [
+          "EXT_meshopt_compression"
+        ],
+        "extensionsRequired": [
+          "EXT_meshopt_compression"
+        ],
+        "meshNodeTransformsApplied": true,
+        "rootNodeCount": 1,
+        "rootExtras": {
+          "vmc_status": "DEMO / NO VERIFICADO",
+          "vmc_units": "metres",
+          "vmc_lod": 2,
+          "vmc_front": "+Z glTF / -Y Blender",
+          "vmc_pivot": "desk-contact centre of stand base"
+        },
+        "boundsGltf": {
+          "min": [
+            -0.4057,
+            0.002,
+            -0.08
+          ],
+          "max": [
+            0.4057,
+            0.45035,
+            0.106034
+          ],
+          "dimensions": [
+            0.8114,
+            0.44835,
+            0.186034
+          ]
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "copyright": "Original procedural VMC Spatial Studio asset; DEMO / NO VERIFICADO"
+      },
+      "files": {
+        "glb": "blender/exports/VMC_MONITOR_CURVED_34_01_LOD2.working.glb",
+        "manifest": "assets/manifests/VMC_MONITOR_CURVED_34_01_LOD2.json"
+      },
+      "checks": {
+        "triangleBudget": true,
+        "sourceAndExportTrianglesMatch": true,
+        "noEmbeddedImages": true,
+        "meshNodeTransformsApplied": true,
+        "meshoptPresent": true,
+        "singleSemanticRoot": true,
+        "frontMetadata": true,
+        "pivotMetadata": true,
+        "monitorScreenFacesUser": true,
+        "exactlyThreeMeshes": true,
+        "exactlyThreeSemanticMaterials": true,
+        "exactSemanticMeshNames": true,
+        "sameBlenderBoundsAsLod1": true,
+        "sameGltfBoundsAsLod1": true,
+        "sameRootContractAsLod1": true,
+        "referenceLod1Still412Triangles": true,
+        "experimentalDistributionApproved": true,
+        "projectedFullFloorWithinRequestedCeiling": true
+      }
+    }
+  },
+  "fullFloorProjection": {
+    "monitorInstances": 130,
+    "measuredBalancedWithLod1": 260835,
+    "lod1TrianglesPerMonitor": 412,
+    "lod2TrianglesPerMonitor": 184,
+    "projectedBalancedWithLod2": 231195,
+    "requestedProjectionCeiling": 246275,
+    "globalTriangleTarget": 250000,
+    "projectedSavings": 29640,
+    "withinRequestedProjection": true,
+    "withinGlobalTarget": true
+  },
+  "packageChecks": {
+    "allAssetChecksPass": true,
+    "allBudgetsPass": true,
+    "allSourceExportCountsMatch": true,
+    "noEmbeddedImages": true,
+    "allMeshTransformsApplied": true,
+    "allOrientationContractsPass": true,
+    "meshoptPresent": true,
+    "lod2DistributionApproved": true,
+    "lod2ProjectedWithinRequestedCeiling": true
+  },
+  "manifestFiles": [
+    "assets/manifests/VMC_MONITOR_CURVED_34_01_LOD2.json"
+  ],
+  "limitations": [
+    "Approximate proportions only; no approved physical survey was available.",
+    "No chair is included in this package.",
+    "The LOD2 public copy is limited to an opt-in experimental A/B and is not approved for production."
+  ]
+}

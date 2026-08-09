@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_MONITOR_SUPER_ULTRAWIDE_49_01",
+  "iteration": "CLAY_01",
+  "status": "DEMO / NO VERIFICADO",
+  "gate": "SILHOUETTE_RATIO_CURVATURE_PENDING_INDEPENDENT_REVIEW",
+  "generator": {
+    "script": "blender/scripts/build_monitor_super_ultrawide_49_clay.py",
+    "blender": "5.2.0 LTS"
+  },
+  "source": {
+    "blend": "blender/source/VMC_MONITOR_SUPER_ULTRAWIDE_49_01_CLAY_01.blend",
+    "sha256": "1f1fed29a3c71da229b8d2265dd5f80728f3e77e7a19778e0a4d2a8ea966ac29"
+  },
+  "geometryIntent": {
+    "outerMetres": [
+      1.2,
+      0.378
+    ],
+    "activeMetres": [
+      1.176,
+      0.336
+    ],
+    "activeAspect": 3.5,
+    "curveRadiusMetres": 1.0,
+    "outerChordSagittaMetres": 0.2,
+    "sideBezelMetres": 0.012,
+    "averageVerticalBezelMetres": 0.021,
+    "shellDepthCenterToSideMetres": [
+      0.03,
+      0.046
+    ],
+    "support": "discreet central post and minimal rectangular base; no circular hub or Y feet"
+  },
+  "boundsBlender": {
+    "min": [
+      -0.6,
+      -0.197995,
+      0.0
+    ],
+    "max": [
+      0.6,
+      0.1125,
+      0.509
+    ],
+    "dimensions": [
+      1.2,
+      0.310495,
+      0.509
+    ]
+  },
+  "topology": {
+    "method": "Blender bmesh closed-manifold and degeneracy inspection",
+    "meshes": {
+      "VMC_MONITOR_SUPER_ULTRAWIDE_49_01_TAPERED_SIDE_SHELL": {
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      },
+      "VMC_MONITOR_SUPER_ULTRAWIDE_49_01_ACTIVE_SCREEN": {
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      },
+      "VMC_MONITOR_SUPER_ULTRAWIDE_49_01_RECTANGULAR_MOUNT_INTERFACE": {
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      },
+      "VMC_MONITOR_SUPER_ULTRAWIDE_49_01_DISCREET_POST": {
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      },
+      "VMC_MONITOR_SUPER_ULTRAWIDE_49_01_MINIMAL_RECTANGULAR_BASE": {
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "looseVertices": 0,
+        "degenerateFaces": 0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "contract": {
+    "units": "metres",
+    "blenderFront": "-Y visible screen side",
+    "futureGltfFront": "+Z visible screen side",
+    "pivot": "desk-contact centre of minimal rectangular base",
+    "monitorPlacementsUntouched": 130,
+    "runtimeOrPublicFilesChanged": false
+  },
+  "previews": {
+    "FRONT": {
+      "file": "blender/previews/VMC_MONITOR_SUPER_ULTRAWIDE_49_01_CLAY_01_FRONT.png",
+      "sha256": "7a3fda4378ac019cb4a305eea21e2dccf747752c141bf17287c54e6921af12f6",
+      "camera": {
+        "camera": [
+          0.0,
+          -2.95,
+          0.41
+        ],
+        "target": [
+          0.0,
+          -0.035,
+          0.285
+        ],
+        "lens": 70.0
+      }
+    },
+    "SIDE": {
+      "file": "blender/previews/VMC_MONITOR_SUPER_ULTRAWIDE_49_01_CLAY_01_SIDE.png",
+      "sha256": "2fddc2fa72fbc816075473bb076bb35385fdc36b10c22e9e68952fd219cd3fe9",
+      "camera": {
+        "camera": [
+          1.72,
+          -0.01,
+          0.42
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.28
+        ],
+        "lens": 72.0
+      }
+    },
+    "FRONT_3Q": {
+      "file": "blender/previews/VMC_MONITOR_SUPER_ULTRAWIDE_49_01_CLAY_01_FRONT_3Q.png",
+      "sha256": "72d2d2d29a7fdba9c7fef7125f72dcef2efd1b487322c59f6362cfc535f636b7",
+      "camera": {
+        "camera": [
+          1.3,
+          -0.68,
+          0.2
+        ],
+        "target": [
+          0.0,
+          -0.04,
+          0.32
+        ],
+        "lens": 30.0
+      }
+    },
+    "REAR_3Q": {
+      "file": "blender/previews/VMC_MONITOR_SUPER_ULTRAWIDE_49_01_CLAY_01_REAR_3Q.png",
+      "sha256": "cf1e4ed4b079a2f93553db33df8ca36b63ad06fbbce3676282ffae57e69f42c2",
+      "camera": {
+        "camera": [
+          -1.75,
+          2.15,
+          0.61
+        ],
+        "target": [
+          0.0,
+          0.01,
+          0.3
+        ],
+        "lens": 70.0
+      }
+    }
+  },
+  "packageChecks": {
+    "clayViewsExactlyFour": true,
+    "activeAspectWithinRequestedRange": true,
+    "outerWidthWithinRequestedRange": true,
+    "outerHeightWithinRequestedRange": true,
+    "curveRadiusWithinRequestedRange": true,
+    "sagittaVisible": true,
+    "topologyPass": true,
+    "noGlbOrManifestProduced": true,
+    "noRuntimeOrPublicChange": true,
+    "privateReferenceNotLoadedByGenerator": true
+  },
+  "nextGate": {
+    "requiredScore": 4.0,
+    "categories": [
+      "silhouette",
+      "active ratio",
+      "curvature"
+    ],
+    "ifPass": "authorize PBR plus LOD0/1/2 working package",
+    "ifFail": "revise clay silhouette only; do not export GLB"
+  },
+  "limitations": [
+    "Generic unbranded procedural hypothesis; no verified SKU or survey.",
+    "Clay stage only. PBR, LOD, GLB, manifest and runtime work are intentionally absent.",
+    "Reference-photo crop and overlay are separate ignored QA artefacts and are not embedded in the source."
+  ]
+}

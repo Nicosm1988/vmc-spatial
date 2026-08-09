@@ -1,0 +1,44 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_VIDEOWALL_HORIZONTAL_55_01_GOLDEN_4X2",
+  "source": {
+    "author": "VMC Spatial Studio; original asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_VIDEOWALL_HORIZONTAL_55_01_GOLDEN_4X2.blend",
+      "blender/scripts/build_videowall_horizontal_55_01_lods.py",
+      "blender/source_assets/generated/videowall_i3/vmc_videowall_dashboard_i3_atlas_2048x1024.png",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_GOLDEN_4X2.working.glb",
+      "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_lods_validation.json",
+      "tooling/sandbox/videowall-golden/index.html",
+      "tooling/sandbox/videowall-golden/main.js",
+      "output/playwright/integrated-audit/videowall-horizontal-55-01-golden-webgl-ab.png"
+    ],
+    "modifications": [
+      "Grouped eight physical LOD1 displays into a four-column by two-row offline golden with exact 4 mm casing-to-casing seams.",
+      "Joined each material group so the eight-display asset renders in five asset draw calls while preserving physical casings, bezels, screens, rear volumes and mount silhouettes.",
+      "Mapped eight unique coordinated dashboard UV regions into one shared 2048x1024 atlas.",
+      "Validated side-by-side against the placeholder in a real Three.js WebGL renderer; this golden is offline evidence only and is not approved for distribution or runtime integration."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original redistributable asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "3c5d774a96e4144c6bdbfe1536f8fb3c3e8626b58b3ee1aca96e3f63151fbe68",
+    "triangles": 7360,
+    "drawCalls": 5,
+    "maxTextureEdgePx": 2048
+  }
+}

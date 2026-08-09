@@ -1,9 +1,8 @@
 import {
   Bloom,
   EffectComposer,
+  FXAA,
   HueSaturation,
-  SMAA,
-  SSAO,
   ToneMapping,
   Vignette,
 } from '@react-three/postprocessing'
@@ -14,42 +13,34 @@ import { BlendFunction, ToneMappingMode } from 'postprocessing'
  * Uses WebGL via @react-three/postprocessing — no WebGPU dependency.
  *
  * Effects:
- * - SSAO: screen-space ambient occlusion for contact shadows and depth
  * - Bloom: subtle glow on emissive surfaces (screens, luminaires)
- * - Tone mapping: ACES Filmic for cinematic response curve
+ * - Tone mapping: the single ACES owner while the composer is mounted
  * - Color grading: subtle warmth for architectural realism
  * - Vignette: gentle darkening at edges for cinematic framing
- * - SMAA: sub-pixel morphological anti-aliasing
+ * - FXAA: depth-independent anti-aliasing
+ *
+ * SSAO is intentionally disabled in Phase 1. The previous effect expected a
+ * NormalPass that was not available and broke the entire composed frame. SMAA
+ * is also avoided here because this postprocessing release requests a depth
+ * blit for it even in color-edge mode, which is unstable on some WebGL2 paths.
  */
 export default function CinematicEffects({ night }: { night: boolean }) {
   return (
-    <EffectComposer multisampling={0}>
-      <SSAO
-        blendFunction={BlendFunction.MULTIPLY}
-        samples={21}
-        radius={0.12}
-        intensity={night ? 2.5 : 1.8}
-        luminanceInfluence={0.4}
-        bias={0.025}
-        worldDistanceThreshold={30}
-        worldDistanceFalloff={5}
-        worldProximityThreshold={0.4}
-        worldProximityFalloff={0.1}
-      />
+    <EffectComposer multisampling={0} enableNormalPass={false}>
       <Bloom
-        intensity={night ? 0.52 : 0.28}
-        luminanceThreshold={night ? 0.72 : 0.82}
-        luminanceSmoothing={0.15}
+        intensity={night ? 0.42 : 0.16}
+        luminanceThreshold={night ? 0.76 : 0.9}
+        luminanceSmoothing={0.12}
         mipmapBlur
       />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <HueSaturation
         blendFunction={BlendFunction.NORMAL}
         hue={0}
-        saturation={night ? 0.05 : 0.08}
+        saturation={night ? 0.03 : 0.015}
       />
-      <Vignette eskil={false} offset={0.25} darkness={night ? 0.52 : 0.38} />
-      <SMAA />
+      <Vignette eskil={false} offset={0.18} darkness={night ? 0.16 : 0.1} />
+      <FXAA />
     </EffectComposer>
   )
 }

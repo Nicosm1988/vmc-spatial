@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_PLANT_MODERN_POT_CC0_01_LOD3_ROOM_CANDIDATE",
+  "status": "OFFLINE_DISTANCE_LOD_PENDING_INDEPENDENT_VISUAL_AND_WEBGL_GATE",
+  "source": {
+    "file": "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD0.working.glb",
+    "sha256": "8e7271c4aadf1ce3cb9eac25b836d4b243494ac316db3a109906b5c8f8a58220"
+  },
+  "output": {
+    "file": "blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD3.room-candidate.glb",
+    "sha256": "5c264214bb9b4195a154407944b2e38b7b54d7c7861e6d2b6fb080163175f955",
+    "bytes": 108540,
+    "triangles": 2976,
+    "drawCalls": 3,
+    "textures": 3,
+    "maxTextureEdgePx": 512
+  },
+  "simplification": {
+    "ratio": 0.2,
+    "error": 0.012,
+    "compressor": "meshopt high"
+  },
+  "intendedUse": "Two room-distance hero-screen plants; never macro or asset close-up.",
+  "checks": {
+    "sourceHashGuard": true,
+    "trianglesAtMost3200": true,
+    "exactlyThreeDrawCalls": true,
+    "meshoptRequired": true,
+    "webpRequired": true,
+    "exactlyThreeWebpTextures": true,
+    "maxTextureEdgePxAtMost512": true,
+    "noPublicOrRuntimeWritten": true
+  },
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "requiredNextGate": [
+    "four-view LOD2 versus LOD3 review",
+    "real room-distance WebGL A/B with two instances",
+    "renderer total below 250000 triangles"
+  ]
+}

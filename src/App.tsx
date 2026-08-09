@@ -13,16 +13,23 @@ import type { CamApi } from './scene/cameraTypes'
 import { readDeviceHints, resolveQuality } from './scene/qualityProfiles'
 import { useExperienceStore } from './state/useExperienceStore'
 import ExperienceNav from './ui/ExperienceNav'
-import QualitySelector from './ui/QualitySelector'
 import SceneErrorBoundary from './ui/SceneErrorBoundary'
 import SceneLoadingOverlay from './ui/SceneLoadingOverlay'
 import TransitionStatus from './ui/TransitionStatus'
 import WebGLFallback from './ui/WebGLFallback'
 import { supportsWebGL } from './lib/webgl'
 import PresentationShell from './ui/PresentationShell'
-import ChairTestScene from './scene/presentation/ChairTestScene'
+import EditorShell from './ui/EditorShell'
+import type { SectionMode } from './scene/sceneSection'
+import {
+  createDefaultSceneVisibility,
+  toggleFloor16Isolation,
+  toggleSceneLayer,
+  type SceneLayerKey,
+} from './scene/sceneVisibility'
 
 const Scene3D = lazy(() => import('./components/Scene3D'))
+const ChairTestScene = lazy(() => import('./scene/presentation/ChairTestScene'))
 
 function normalizeWalls(document: VmcDocument): VmcDocument {
   const canonicalWallIds = new Set(Object.keys(VIDEO_WALL_CORE_EDGE))
@@ -132,11 +139,14 @@ export default function App() {
   const [roof, setRoof] = useState(true)
   const [snap, setSnap] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [showCameraControls, setShowCameraControls] = useState(false)
+  const [sectionMode, setSectionMode] = useState<SectionMode>('none')
+  const [sceneVisibility, setSceneVisibility] = useState(createDefaultSceneVisibility)
   const [webGLAvailable] = useState(supportsWebGL)
   const fileRef = useRef<HTMLInputElement | null>(null)
   const camApi = useRef<CamApi>({})
   const toastTimer = useRef<number | null>(null)
-  
+
   const isChairTest = new URLSearchParams(window.location.search).get('test') === 'chair'
 
   const stage = useExperienceStore((state) => state.stage)
@@ -146,7 +156,6 @@ export default function App() {
   const setResolvedQuality = useExperienceStore((state) => state.setResolvedQuality)
   const setReducedMotion = useExperienceStore((state) => state.setReducedMotion)
   const cancelTransition = useExperienceStore((state) => state.cancelTransition)
-  const enterInterior = useExperienceStore((state) => state.enterInterior)
 
   const editing = mode !== 'explorar'
   const showPanels = editing || view === '2d'
@@ -293,9 +302,13 @@ export default function App() {
 
   function setAppMode(nextMode: AppMode) {
     setMode(nextMode)
+    if (nextMode === 'explorar') {
+      setView('3d')
+      return
+    }
     if (nextMode === 'editar3d') {
       setView('3d')
-      if (stage !== 'interior') enterInterior()
+      return
     }
     if (nextMode === 'editar2d') {
       cancelTransition()
@@ -303,88 +316,71 @@ export default function App() {
     }
   }
 
+  function cycleSectionMode() {
+    setSectionMode((current) =>
+      current === 'none' ? 'horizontal' : current === 'horizontal' ? 'vertical' : 'none',
+    )
+  }
+
+  function toggleFloorIsolation() {
+    setSceneVisibility(toggleFloor16Isolation)
+  }
+
+  function toggleLayer(layer: SceneLayerKey) {
+    setSceneVisibility((current) => toggleSceneLayer(current, layer))
+  }
+
   function openPlan() {
     cancelTransition()
     setView('2d')
-    if (mode === 'editar3d') setMode('editar2d')
+    if (mode !== 'editar2d') setMode('editar2d')
   }
 
   if (isChairTest) {
-    return <ChairTestScene />
+    return (
+      <Suspense fallback={<div className="scene-loading-fallback">Cargando prueba 3D…</div>}>
+        <ChairTestScene />
+      </Suspense>
+    )
   }
 
   return (
     <div className={`app ${showPanels ? 'app--panels' : 'app--immersive'}`}>
       {mode === 'explorar' ? (
-        <PresentationShell onEnterEditor={() => setAppMode('editar3d')} />
+        <PresentationShell
+          onEnterEditor={() => setAppMode('editar3d')}
+          onOpenPlan={openPlan}
+          onReframe={() => camApi.current.reset?.()}
+          roof={roof}
+          onToggleRoof={() => setRoof((value) => !value)}
+          sectionMode={sectionMode}
+          onCycleSection={cycleSectionMode}
+          cameraControlsOpen={showCameraControls}
+          onToggleCameraControls={() => setShowCameraControls((value) => !value)}
+          sceneVisibility={sceneVisibility}
+          onToggleFloorIsolation={toggleFloorIsolation}
+          onToggleSceneLayer={toggleLayer}
+        />
       ) : (
-        <header className="topbar">
-          <div className="brand" aria-label="VMC Spatial Studio">
-            <span className="brand-mark" aria-hidden="true">
-              <i />
-              <i />
-            </span>
-            <span className="brand-copy">
-              <strong>VMC Spatial</strong>
-              <small>Studio · Piso 16</small>
-            </span>
-          </div>
-
-          <div className="topbar__center">
-            <div className="seg" aria-label="Modo de aplicación">
-              {(['explorar', 'editar2d', 'editar3d'] as AppMode[]).map((item) => (
-                <button
-                  key={item}
-                  className={mode === item ? 'active' : ''}
-                  onClick={() => setAppMode(item)}
-                >
-                  {item === 'explorar'
-                    ? 'Presentación'
-                    : item === 'editar2d'
-                      ? 'Editar 2D'
-                      : 'Editar 3D'}
-                </button>
-              ))}
-            </div>
-            <div className="seg view-switch" aria-label="Selector de vista">
-              <button className={view === '2d' ? 'active' : ''} onClick={openPlan}>
-                Plano
-              </button>
-              <button className={view === '3d' ? 'active' : ''} onClick={() => setView('3d')}>
-                Espacio 3D
-              </button>
-            </div>
-          </div>
-
-          <div className="topbar__actions">
-            {view === '3d' ? <QualitySelector /> : null}
-            <button className="icon-action" onClick={toggleNight} aria-label="Alternar día y noche">
-              {night ? 'Noche' : 'Día'}
-            </button>
-            {view === '3d' ? (
-              <button className={roof ? 'active' : ''} onClick={() => setRoof((value) => !value)}>
-                Techo
-              </button>
-            ) : null}
-            <details className="more-menu">
-              <summary>Archivo</summary>
-              <div>
-                <button onClick={() => exportJson(doc)}>Exportar JSON</button>
-                <button onClick={() => fileRef.current?.click()}>Importar JSON</button>
-                <button className="danger" onClick={resetPreset}>
-                  Restablecer
-                </button>
-              </div>
-            </details>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="application/json,.json"
-              hidden
-              onChange={onImportFile}
-            />
-          </div>
-        </header>
+        <EditorShell
+          mode={mode}
+          view={view}
+          roof={roof}
+          night={night}
+          sectionMode={sectionMode}
+          sceneVisibility={sceneVisibility}
+          fileRef={fileRef}
+          onSetMode={setAppMode}
+          onOpenPlan={openPlan}
+          onToggleNight={toggleNight}
+          onToggleRoof={() => setRoof((value) => !value)}
+          onCycleSection={cycleSectionMode}
+          onToggleFloorIsolation={toggleFloorIsolation}
+          onToggleSceneLayer={toggleLayer}
+          onExport={() => exportJson(doc)}
+          onImport={onImportFile}
+          onReset={resetPreset}
+        />
       )}
 
       {showPanels ? (
@@ -421,6 +417,8 @@ export default function App() {
                 techo={roof}
                 editing={editing}
                 snap={snap}
+                sectionMode={sectionMode}
+                sceneVisibility={sceneVisibility}
                 camApi={camApi}
                 onSelect={setSelectedId}
                 onMove={moveAny}
@@ -429,10 +427,20 @@ export default function App() {
           </SceneErrorBoundary>
         )}
 
-        {view === '3d' ? <CameraPanel camApi={camApi} /> : null}
+        {view === '3d' && (editing || showCameraControls) ? (
+          <CameraPanel
+            camApi={camApi}
+            onClose={editing ? undefined : () => setShowCameraControls(false)}
+          />
+        ) : null}
+        {view === '3d' ? (
+          <p className="scene-disclaimer" aria-label="Clasificación de la escena">
+            <span>DEMO · NO VERIFICADO</span>
+            Datos no validados · Reconstrucción conceptual
+          </p>
+        ) : null}
         {view === '2d' || stage === 'interior' ? <InsightsLegend insight={insight} /> : null}
         {view === '3d' ? <TransitionStatus /> : null}
-
 
         {editing ? (
           <div className="editing-hud">

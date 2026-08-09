@@ -63,6 +63,13 @@ describe('ExperienceNav', () => {
       useExperienceStore.setState({ stage: 'floor16', transition: null })
     })
 
+    await user.click(screen.getByRole('button', { name: 'Volver a la torre completa' }))
+    expect(useExperienceStore.getState().transition?.to).toBe('exterior')
+
+    act(() => {
+      useExperienceStore.setState({ stage: 'floor16', transition: null })
+    })
+
     await user.click(screen.getByRole('button', { name: 'Entrar a la sala' }))
     expect(useExperienceStore.getState().transition?.to).toBe('interior')
 
@@ -72,6 +79,6 @@ describe('ExperienceNav', () => {
 
     await user.click(screen.getByRole('button', { name: 'Volver a la torre completa' }))
     expect(useExperienceStore.getState().transition?.to).toBe('exterior')
-    expect(ensure3D).toHaveBeenCalledTimes(3)
+    expect(ensure3D).toHaveBeenCalledTimes(4)
   })
 })

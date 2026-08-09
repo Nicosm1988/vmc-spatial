@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_DESK_1600_MODULAR_02_LOD2",
+  "status": "TECHNICAL_FAIL_GLOBAL_FULL_FLOOR_BUDGET",
+  "scope": "Experimental frame+laminate extraction on all 130 canonical workstation roots; shared dividers, pedestals and drawer fronts remain procedural.",
+  "environment": {
+    "renderer": "Three.js WebGLRenderer",
+    "browser": "Chromium",
+    "viewportPx": [1440, 900],
+    "devicePixelRatio": 1,
+    "quality": "balanced",
+    "stage": "interior",
+    "reducedMotion": true,
+    "timingRepresentative": false,
+    "timingCaveat": "Software WebGL timing is excluded from performance claims."
+  },
+  "fallback": {
+    "query": "?diagnostics=1",
+    "calls": 95,
+    "triangles": 246215,
+    "geometries": 134,
+    "textures": 48,
+    "programs": 123,
+    "monitorVariant": "curved-34-03-lod2-approved",
+    "plantVariant": "VMC_PLANT_MODERN_POT_CC0_01_LOD3",
+    "screenshot": "output/playwright/integrated-audit/desk02-fallback-full-floor-default-monitor.png",
+    "screenshotSha256": "196c6ad4b913ed416a452e9068265913fc064fdebd639e56c4125a772d141205"
+  },
+  "candidate": {
+    "query": "?diagnostics=1&deskAsset=modular-02-lod2",
+    "loadState": "loaded",
+    "placements": 130,
+    "semanticBatches": 2,
+    "excludedOwnership": "canonical divider/pedestal/drawer layout",
+    "calls": 96,
+    "triangles": 258887,
+    "geometries": 143,
+    "textures": 48,
+    "programs": 123,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "screenshot": "output/playwright/integrated-audit/desk02-lod2-full-floor-default-monitor.png",
+    "screenshotSha256": "89fa9b20b221419b0249fa68e2af091a8c0e81c6890542c27dfd65a51a45bcb1"
+  },
+  "delta": {
+    "calls": 1,
+    "triangles": 12672,
+    "geometries": 9,
+    "textures": 0,
+    "programs": 0
+  },
+  "budgets": {
+    "maxVisibleTriangles": 250000,
+    "maxDrawCalls": 200,
+    "candidateTriangleOverage": 8887,
+    "candidateCallHeadroom": 104
+  },
+  "decision": {
+    "global130": "FAIL",
+    "defaultPromotion": false,
+    "roomDistanceAssetGate": "PASS_4.48_OUT_OF_5",
+    "allowedUse": "Keep exact-query experimental evidence only; a future near/frustum-visible subset may be re-tested.",
+    "prohibitedUse": "Do not mount frame+laminate on all 130 workstations in the default room."
+  }
+}

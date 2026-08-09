@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_MONITOR_CURVED_34_03_LOD2",
+  "status": "APPROVED_DEFAULT_ROOM_DISTANCE_RUNTIME_PASS",
+  "environment": {
+    "renderer": "Three.js WebGLRenderer",
+    "browser": "Chromium",
+    "viewportPx": [1440, 900],
+    "devicePixelRatio": 1,
+    "stage": "interior",
+    "quality": "balanced",
+    "reducedMotion": true,
+    "timingRepresentative": false
+  },
+  "runtime": {
+    "query": "?diagnostics=1",
+    "requestedVariant": "curved-34-03-lod2-approved",
+    "activeVariant": "curved-34-03-lod2-approved",
+    "loadState": "loaded",
+    "assetUrl": "/assets/approved/models/vmc-monitor-curved-34-03-lod2.glb",
+    "placements": 130,
+    "semanticBatches": 4,
+    "gltfFront": "+Z",
+    "calls": 95,
+    "triangles": 246215,
+    "geometries": 134,
+    "textures": 48,
+    "programs": 123,
+    "consoleErrors": 0,
+    "consoleWarnings": 0
+  },
+  "coexistingApprovedAssets": {
+    "plant": "VMC_PLANT_MODERN_POT_CC0_01_LOD3"
+  },
+  "budgets": {
+    "maxVisibleTriangles": 250000,
+    "triangleHeadroom": 3785,
+    "maxDrawCalls": 200,
+    "callHeadroom": 105
+  },
+  "evidence": {
+    "screenshot": "output/playwright/integrated-audit/monitor03-approved-default-balanced.png",
+    "screenshotSha256": "196c6ad4b913ed416a452e9068265913fc064fdebd639e56c4125a772d141205",
+    "independentFullFloorScore": 4.57,
+    "independentDecision": "PASS_ROOM_DISTANCE_DEFAULT"
+  },
+  "limitations": [
+    "Software WebGL timings are excluded.",
+    "LOD2 is not approved for close-up or an exact manufacturer SKU.",
+    "No production deploy is authorized by this runtime verification."
+  ]
+}

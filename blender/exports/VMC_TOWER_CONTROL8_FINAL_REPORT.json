@@ -1,0 +1,676 @@
+{
+  "artifact_id": "VMC_TOWER_CONTROL8_FINAL_REPORT",
+  "best_diagnostic_iteration_not_approved": 1,
+  "blocked_outputs": {
+    "brand_or_logo": true,
+    "deployment": true,
+    "glb_lods": true,
+    "independent_visual_approval": true,
+    "public_distribution": true,
+    "runtime": true,
+    "stage2_pbr": true
+  },
+  "classification": "TERMINAL CONTROL8 EVIDENCE / DEMO / NO VERIFICADO",
+  "comparison_to_control7_i3": {
+    "control7_i3_p95_max": {
+      "C4_CITY": [
+        3.791227,
+        8.084493
+      ],
+      "C4_ELEVATED": [
+        5.552671,
+        8.398147
+      ],
+      "C4_OBLIQUE": [
+        8.605158,
+        10.088025
+      ],
+      "C4_RIVER": [
+        6.821519,
+        10.352007
+      ]
+    },
+    "statement": "Control8 I1 reduces several river/oblique/elevated tails but cannot satisfy all four views simultaneously; no architectural approval follows."
+  },
+  "decision": "FINAL_ITERATION_FAIL_CLOSE_CONTROL8_REQUIRE_CAD_BIM_SURVEY_NO_STAGE2_PBR_GLB_RUNTIME",
+  "generated_utc": "2026-08-09",
+  "iterations": [
+    {
+      "artifacts": {
+        "blend": {
+          "bytes": 143443,
+          "path": "blender/source/VMC_TOWER_CONTROL8_OPTIMIZED_01.blend",
+          "sha256": "5530683c6075255ecfd1a6c5ac7f5a9d7dfe704db90f7574698e8cb0883d84f3"
+        },
+        "clean_previews": [
+          {
+            "bytes": 2497389,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_CITY_CLEAN.png",
+            "sha256": "193c5262fcc25600921a3df17ead466e0d2d242d068407dd2847fe534aea12ab"
+          },
+          {
+            "bytes": 2397174,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_RIVER_CLEAN.png",
+            "sha256": "9b62f3a34f16980ddad227cba9eb45f1c64868a20678fe7a781951f1500e641a"
+          },
+          {
+            "bytes": 2493983,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_OBLIQUE_CLEAN.png",
+            "sha256": "22412e34241e5ea75ebdc81f77f2f8bd94c32b5124e855f6c3a1b2262b717f0a"
+          },
+          {
+            "bytes": 2351158,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_ELEVATED_CLEAN.png",
+            "sha256": "c2aea8ade68e7d704a80107e54b6d9a8436b5181686bf181efcfbc7d0fcd7a0f"
+          }
+        ],
+        "overlays": [
+          {
+            "bytes": 708630,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_CITY_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "0f395b8099cee05296134da96a828d3c0d8c0365e2d42edeba202b437d007e31"
+          },
+          {
+            "bytes": 628840,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_RIVER_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "d9dad102d64e997c0d70a474e23c44a19fe360d7254f1b94578ba8f9ad1922f7"
+          },
+          {
+            "bytes": 782417,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_OBLIQUE_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "474b7b9a22848dac42c0ce7390d0746cfda3440ab5da67597458b0619a2bd2de"
+          },
+          {
+            "bytes": 463373,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_ELEVATED_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "043d013dafa8a8fbe0994261280b67956b1f70a75ba96d9a6ccddb487a04916a"
+          }
+        ],
+        "score": {
+          "bytes": 32277,
+          "path": "blender/exports/VMC_TOWER_CONTROL8_OPTIMIZED_01_metric_score.json",
+          "sha256": "dec807729d1dcd2a834360dd5be535d36472f9fbdbc7ff690da0278ee3cf808a"
+        },
+        "semantic_masks": {
+          "EXTERIOR_ALPHA": [
+            {
+              "bytes": 771588,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_CITY_SILHOUETTE_MASK.png",
+              "sha256": "f45918369a2acbe8245f040c214113d06d045f776790a20face756882fe85a91"
+            },
+            {
+              "bytes": 804084,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_RIVER_SILHOUETTE_MASK.png",
+              "sha256": "70b57eb37aa8123ef810640961f0ab551c8929fe22165b4d5e0e6293514518bf"
+            },
+            {
+              "bytes": 771955,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_OBLIQUE_SILHOUETTE_MASK.png",
+              "sha256": "72ece215d96ffae6188abacd42bdaa9cd85fcec6bf60f863eeadad74e5078534"
+            },
+            {
+              "bytes": 778663,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_ELEVATED_SILHOUETTE_MASK.png",
+              "sha256": "9e386119d3d362b8280c4db556b2b2c26df3b29c80c593418b174626cd97249b"
+            }
+          ],
+          "GARDEN": [
+            {
+              "bytes": 578496,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_CITY_GARDEN_MASK.png",
+              "sha256": "a95853628ef6121b562e52cb89975380af600796fff59a004e132c01690056c8"
+            },
+            {
+              "bytes": 581569,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_RIVER_GARDEN_MASK.png",
+              "sha256": "90d817a5000e32a378dc18fe30b37b9723ffc9d4e887e673d79edbc095c7e7bb"
+            },
+            {
+              "bytes": 581255,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_OBLIQUE_GARDEN_MASK.png",
+              "sha256": "1f24b7dd57fa4be31c4c48c70e46a2424c4cd251f95a92135daf05732e86de05"
+            },
+            {
+              "bytes": 580168,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_ELEVATED_GARDEN_MASK.png",
+              "sha256": "2ed6db63905c042d5bd79e58449ee32208fd0972bf8d2aad004a7b697a9352c9"
+            }
+          ],
+          "MASS_JOINT": [
+            {
+              "bytes": 727092,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_CITY_MASS_JOINT_MASK.png",
+              "sha256": "0704d999275d51713faaff3e64237dbbfbd6803246ad43ec87a3a055ed8cf816"
+            },
+            {
+              "bytes": 745023,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_RIVER_MASS_JOINT_MASK.png",
+              "sha256": "af6de2fff7483f7b02125cc405dbfcf3a335a8a194a2077697d378d420141db9"
+            },
+            {
+              "bytes": 734013,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_OBLIQUE_MASS_JOINT_MASK.png",
+              "sha256": "0df2ada02f88a2e90a3eb776bd3139ca9b4db715fa9bf31ed24d5904f6e54174"
+            },
+            {
+              "bytes": 738406,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_ELEVATED_MASS_JOINT_MASK.png",
+              "sha256": "2e984c15d5fb1322e6e969c15161f15449b1bd2bb0c67290f46aeb5e898a0c1c"
+            }
+          ],
+          "RIVER_ROOF": [
+            {
+              "bytes": 571888,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_CITY_RIVER_ROOF_MASK.png",
+              "sha256": "da891cf3ab5c9c2a3ea4addc6dfd4a6fc4a818c6583f1d985d2b042d82581493"
+            },
+            {
+              "bytes": 563883,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_RIVER_RIVER_ROOF_MASK.png",
+              "sha256": "78402d943eb5068a70e0c88ad2a03c6fe889c92936faa0415f8dbbd24d26d8d7"
+            },
+            {
+              "bytes": 575720,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_OBLIQUE_RIVER_ROOF_MASK.png",
+              "sha256": "6968f55b434603eebfde7c8c15b2d160db89965604f320682840b1f350641e92"
+            },
+            {
+              "bytes": 567126,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_01_C4_ELEVATED_RIVER_ROOF_MASK.png",
+              "sha256": "2d6149eb8e70b8a7b9f865468f2bb2b9ab4fc0fb973d02e98b67d4ec8d21bec4"
+            }
+          ]
+        },
+        "validation": {
+          "bytes": 15574,
+          "path": "blender/exports/VMC_TOWER_CONTROL8_OPTIMIZED_01_validation.json",
+          "sha256": "982965fc9b53eca9413a8ecc98ed064997d1f51c59ba1a57061f49601417cb2f"
+        }
+      },
+      "asset_id": "VMC_TOWER_CONTROL8_OPTIMIZED_01",
+      "decision": "ITERATION_01_FAIL_METRIC_RECALIBRATE",
+      "geometry": {
+        "envelope": {
+          "closed_volume_m3": 353164.584493,
+          "connected_components": 1,
+          "degenerate_faces": 0,
+          "non_manifold_edges": 0,
+          "polygons": 1321,
+          "triangles": 2510,
+          "vertices": 1257
+        },
+        "physical_facade_reveals": true,
+        "physical_garden_levels": 6,
+        "physical_river_roof_deck": true
+      },
+      "iteration": 1,
+      "metrics_percent_public_height": {
+        "C4_CITY": {
+          "maximum": 8.100198,
+          "p95": 5.394792,
+          "pass": false
+        },
+        "C4_ELEVATED": {
+          "maximum": 8.752841,
+          "p95": 3.992077,
+          "pass": false
+        },
+        "C4_OBLIQUE": {
+          "maximum": 8.530121,
+          "p95": 6.288595,
+          "pass": false
+        },
+        "C4_RIVER": {
+          "maximum": 10.363487,
+          "p95": 3.664192,
+          "pass": false
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "artifacts": {
+        "blend": {
+          "bytes": 143536,
+          "path": "blender/source/VMC_TOWER_CONTROL8_OPTIMIZED_02.blend",
+          "sha256": "e87036359845deca9a0863987806daf4f444762de4ddaaebd30363e72164274f"
+        },
+        "clean_previews": [
+          {
+            "bytes": 2497426,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_CLEAN.png",
+            "sha256": "fc5f706eca5fbbb64bf89124163288693bcd186adc91374969e97a4a0a400bf2"
+          },
+          {
+            "bytes": 2396631,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_CLEAN.png",
+            "sha256": "671ddf58027442f2c516b6e8a54d0aff1d777251d7f547aeecd0e587dc31ecfa"
+          },
+          {
+            "bytes": 2494206,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_CLEAN.png",
+            "sha256": "e3be30814b942f4363e8b511cc0f62262e15c18e0efe5bae695b8d5da7f5edc2"
+          },
+          {
+            "bytes": 2350978,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_CLEAN.png",
+            "sha256": "29e46ad54fff88e9f013320b02f51466044243dcfacc5df8111b1f53957d42e4"
+          }
+        ],
+        "overlays": [
+          {
+            "bytes": 708641,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "399b3674d2e684b7498dee80116de7582987bd841127f6a8afa0e153decfdd06"
+          },
+          {
+            "bytes": 629167,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "5a52d16be3d287479c93c54e9cd781ad31f6fd050d28050397924e31660de31d"
+          },
+          {
+            "bytes": 782254,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "781568ac5b17bf5dfdfea5ac0c2b3934d59af9b92204f550d7de68c427fcc8c5"
+          },
+          {
+            "bytes": 463447,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "e2a67db9abf7118f8f25beea00e724d8101eb860b7a9bfc141b77c86b5de86a9"
+          }
+        ],
+        "score": {
+          "bytes": 32270,
+          "path": "blender/exports/VMC_TOWER_CONTROL8_OPTIMIZED_02_metric_score.json",
+          "sha256": "8cfdc4038e0be83e7dee0c6b6d1b29a140ebd781807d31c9ad8762a640f6c5a5"
+        },
+        "semantic_masks": {
+          "EXTERIOR_ALPHA": [
+            {
+              "bytes": 772026,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_SILHOUETTE_MASK.png",
+              "sha256": "70463807d739d957cf827a5fbb79f66f0a5056ed5441c2832e4184ab18656dea"
+            },
+            {
+              "bytes": 803809,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_SILHOUETTE_MASK.png",
+              "sha256": "bd26f0bf7b5772e6e5b40d4b2db4151963a54b88258da4240fbe7da9489acecb"
+            },
+            {
+              "bytes": 771798,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_SILHOUETTE_MASK.png",
+              "sha256": "218c0dbdc7271a20cc4813bffa5ad4c7fc5999c85d422a109ddb31682f4af62f"
+            },
+            {
+              "bytes": 779197,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_SILHOUETTE_MASK.png",
+              "sha256": "39deaaf4c8baddbb9eb08812f5841b05d1f3ed20d0303628e14b0d029aaed576"
+            }
+          ],
+          "GARDEN": [
+            {
+              "bytes": 578390,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_GARDEN_MASK.png",
+              "sha256": "5e5927fe45cfdb40f95449f2e1698d74b6a4da510707f3dc087a3072b731842a"
+            },
+            {
+              "bytes": 581445,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_GARDEN_MASK.png",
+              "sha256": "e8996e282e55d4e39a5805bfb9cb2d6aca352ffb5ba38ccccac9fa1ec5505ac1"
+            },
+            {
+              "bytes": 581151,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_GARDEN_MASK.png",
+              "sha256": "ef2388d4f9e3779a27742d8b653123847ef3a8af96df4c7640e0bf4c3f51da99"
+            },
+            {
+              "bytes": 580209,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_GARDEN_MASK.png",
+              "sha256": "cc7a2a6d93cf8b1cc14c6b44f7dfa7e8c7ffa80d259c7c3ed110e3866a9bdac0"
+            }
+          ],
+          "MASS_JOINT": [
+            {
+              "bytes": 727251,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_MASS_JOINT_MASK.png",
+              "sha256": "c832b9876670fbd971b3c329cdb0ed43ba2f413086cba2793b19986712020cc7"
+            },
+            {
+              "bytes": 745397,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_MASS_JOINT_MASK.png",
+              "sha256": "2a0fd89ef44c4e8f927a7a52edc0dc217ad16d261652c80c1af29a592d9a39dd"
+            },
+            {
+              "bytes": 734037,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_MASS_JOINT_MASK.png",
+              "sha256": "85ace8799f5a2662dc14310d24aca6612802f8c2a0a26ef63d610c446dcf9e9d"
+            },
+            {
+              "bytes": 737989,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_MASS_JOINT_MASK.png",
+              "sha256": "49b830c22d2de6d6ea0e8fd5d0c464eb22475c8068e5a7a2154b557da68530d7"
+            }
+          ],
+          "RIVER_ROOF": [
+            {
+              "bytes": 571366,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_CITY_RIVER_ROOF_MASK.png",
+              "sha256": "0ab7e4e375e09c5621b009c719adf2e547c8203c72dd1af82e5a45a3e7ff8030"
+            },
+            {
+              "bytes": 571275,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_RIVER_RIVER_ROOF_MASK.png",
+              "sha256": "60f03b08bf0cf0b14dbe5b3b3faf5b6301902baff1f238e7bfa86779595693f8"
+            },
+            {
+              "bytes": 576553,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_OBLIQUE_RIVER_ROOF_MASK.png",
+              "sha256": "82347334b04aa04783a26e16b49d84be146a9567423c257750216a195ae54796"
+            },
+            {
+              "bytes": 570456,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_02_C4_ELEVATED_RIVER_ROOF_MASK.png",
+              "sha256": "ff0b3951828344e2ac9cc3f4e3b53e3eb8f6c1399d00c082077eff5b43c0d8f7"
+            }
+          ]
+        },
+        "validation": {
+          "bytes": 15572,
+          "path": "blender/exports/VMC_TOWER_CONTROL8_OPTIMIZED_02_validation.json",
+          "sha256": "5637ba3afd668aa9b686567cd911677fb266443444a8d0164b87ad3dc44b6661"
+        }
+      },
+      "asset_id": "VMC_TOWER_CONTROL8_OPTIMIZED_02",
+      "decision": "ITERATION_02_FAIL_METRIC_RECALIBRATE",
+      "geometry": {
+        "envelope": {
+          "closed_volume_m3": 346750.126557,
+          "connected_components": 1,
+          "degenerate_faces": 0,
+          "non_manifold_edges": 0,
+          "polygons": 1321,
+          "triangles": 2510,
+          "vertices": 1257
+        },
+        "physical_facade_reveals": true,
+        "physical_garden_levels": 6,
+        "physical_river_roof_deck": true
+      },
+      "iteration": 2,
+      "metrics_percent_public_height": {
+        "C4_CITY": {
+          "maximum": 8.213563,
+          "p95": 5.442989,
+          "pass": false
+        },
+        "C4_ELEVATED": {
+          "maximum": 8.60404,
+          "p95": 4.60195,
+          "pass": false
+        },
+        "C4_OBLIQUE": {
+          "maximum": 8.975922,
+          "p95": 6.409326,
+          "pass": false
+        },
+        "C4_RIVER": {
+          "maximum": 10.293439,
+          "p95": 3.664418,
+          "pass": false
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "artifacts": {
+        "blend": {
+          "bytes": 143575,
+          "path": "blender/source/VMC_TOWER_CONTROL8_OPTIMIZED_03.blend",
+          "sha256": "d254ebc5f27bb204e1f678a9b440b63ca05bac2984071eb5231d33c625fdb24a"
+        },
+        "clean_previews": [
+          {
+            "bytes": 2497402,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_CITY_CLEAN.png",
+            "sha256": "1b0cf9df23e02768e96b83900aa11624cf4ee2abcd5a04fe33976905927170fc"
+          },
+          {
+            "bytes": 2396272,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_RIVER_CLEAN.png",
+            "sha256": "e282c72006bfd9bdc564a788e1f6c3bcd61f37217f77a4a527204953f0b9d6fa"
+          },
+          {
+            "bytes": 2494299,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_OBLIQUE_CLEAN.png",
+            "sha256": "be7a9fa1cd4820d611ad30d2d144bbc816ce91b72ace4f5f96a8b56a11a7f7c7"
+          },
+          {
+            "bytes": 2351894,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_ELEVATED_CLEAN.png",
+            "sha256": "b038152fd288466fd6288ab765c309aee48d09e0934f08c0c937c4860b723e66"
+          }
+        ],
+        "overlays": [
+          {
+            "bytes": 708497,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_CITY_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "a04c041bac66114caf3de1e086c6decd8727d71f5c5e691fe47d2ceee6d253a2"
+          },
+          {
+            "bytes": 629249,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_RIVER_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "5204bbc725da80cd459b6cc0fbdf64072fdbfc79b51ce2a293cbbf88cc72e72f"
+          },
+          {
+            "bytes": 782433,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_OBLIQUE_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "fac55fc1f81abb26fb30612e064a1b3c207139f6c6360673c49c67d9924304c4"
+          },
+          {
+            "bytes": 463637,
+            "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_ELEVATED_CONTROL8_FIXED_OVERLAY.jpg",
+            "sha256": "250fc7b64c36ba3b28d0cd35a9d6da88c1228f105d341fd00cad11a1886c7f4e"
+          }
+        ],
+        "score": {
+          "bytes": 32318,
+          "path": "blender/exports/VMC_TOWER_CONTROL8_OPTIMIZED_03_metric_score.json",
+          "sha256": "c8a43818ff030159a9791d0095d9897f8638f0de1ad8a699d8e5112604864d44"
+        },
+        "semantic_masks": {
+          "EXTERIOR_ALPHA": [
+            {
+              "bytes": 772026,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_CITY_SILHOUETTE_MASK.png",
+              "sha256": "9a7c67602a6d8f25742f1e7ae3230e7156f95d3d5c43f9025fcdce957a4b932f"
+            },
+            {
+              "bytes": 803809,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_RIVER_SILHOUETTE_MASK.png",
+              "sha256": "502e9e737814c8bd9fdec5253bb85adb6b39a4c3156338385ce5fde157cc5bc1"
+            },
+            {
+              "bytes": 771798,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_OBLIQUE_SILHOUETTE_MASK.png",
+              "sha256": "2ee296fb2edde362eed5f79fb7a973bc1077928a07f36825aece32dec1d21a8a"
+            },
+            {
+              "bytes": 779126,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_ELEVATED_SILHOUETTE_MASK.png",
+              "sha256": "bbbb3367373d50ff39cb71359d5dcc7722416764a6839fcb08368178f10d823d"
+            }
+          ],
+          "GARDEN": [
+            {
+              "bytes": 578917,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_CITY_GARDEN_MASK.png",
+              "sha256": "110f0dd780e38a9c8bd4d5f4304d42b084e30e9e9f7e8e7e2ddefd352d310d65"
+            },
+            {
+              "bytes": 581738,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_RIVER_GARDEN_MASK.png",
+              "sha256": "cc04e89ba2e3b6a5fc3b13660cf699001753bc5d80cf078111c82387fe3a3f49"
+            },
+            {
+              "bytes": 581212,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_OBLIQUE_GARDEN_MASK.png",
+              "sha256": "774dd92bca31b1f35429cfe7731f55c0b658cadc81427c2dc928747dde3ea6e2"
+            },
+            {
+              "bytes": 579921,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_ELEVATED_GARDEN_MASK.png",
+              "sha256": "f18c20e439b72fc52327a0b7a78de359f32acc5f3b74a5c0fdd90df556cbfc57"
+            }
+          ],
+          "MASS_JOINT": [
+            {
+              "bytes": 727294,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_CITY_MASS_JOINT_MASK.png",
+              "sha256": "46d938d795fdb0ab2a3d2252373caf2599dec50528bb91298304c682461e1a7b"
+            },
+            {
+              "bytes": 743959,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_RIVER_MASS_JOINT_MASK.png",
+              "sha256": "3c03fda0566da65de32a11852f4a4198b1a5bfda2a74feb2590123906145aa5b"
+            },
+            {
+              "bytes": 733973,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_OBLIQUE_MASS_JOINT_MASK.png",
+              "sha256": "d16d9adbd7cdd76d9c030653740cb26e115279b5783688c284394f9b7c8cda9e"
+            },
+            {
+              "bytes": 738276,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_ELEVATED_MASS_JOINT_MASK.png",
+              "sha256": "a442cb003bbdd568b02c0a08571b3674e2d9ed6043b81b6cf8f093a728de988c"
+            }
+          ],
+          "RIVER_ROOF": [
+            {
+              "bytes": 571366,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_CITY_RIVER_ROOF_MASK.png",
+              "sha256": "a8f847163f0bbc0062c894ccec460f53c9139603a8e962def7a04ed2c8646390"
+            },
+            {
+              "bytes": 571275,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_RIVER_RIVER_ROOF_MASK.png",
+              "sha256": "0ae80b676512852f897421adfbc1e6769adfc5927c429c73a669acfba237e2a1"
+            },
+            {
+              "bytes": 576553,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_OBLIQUE_RIVER_ROOF_MASK.png",
+              "sha256": "3a22f6c1d45d923836e629ab7c9c21b2719f96d4af4a45986b7bcf16652b67f2"
+            },
+            {
+              "bytes": 570456,
+              "path": "blender/previews/VMC_TOWER_CONTROL8_OPTIMIZED_03_C4_ELEVATED_RIVER_ROOF_MASK.png",
+              "sha256": "92bba5c590acd065041ed9c8ea04cf4cae6351895307bfcb7e1c89bf66863a18"
+            }
+          ]
+        },
+        "validation": {
+          "bytes": 15650,
+          "path": "blender/exports/VMC_TOWER_CONTROL8_OPTIMIZED_03_validation.json",
+          "sha256": "950118587a23779e5690fb85cb9aa1fbfa8c5e926ceeb193160126dc5ac1128b"
+        }
+      },
+      "asset_id": "VMC_TOWER_CONTROL8_OPTIMIZED_03",
+      "decision": "FINAL_ITERATION_FAIL_CLOSE_CONTROL8_REQUIRE_CAD_BIM_SURVEY_NO_STAGE2_PBR_GLB_RUNTIME",
+      "geometry": {
+        "envelope": {
+          "closed_volume_m3": 346485.407495,
+          "connected_components": 1,
+          "degenerate_faces": 0,
+          "non_manifold_edges": 0,
+          "polygons": 1321,
+          "triangles": 2510,
+          "vertices": 1257
+        },
+        "physical_facade_reveals": true,
+        "physical_garden_levels": 6,
+        "physical_river_roof_deck": true
+      },
+      "iteration": 3,
+      "metrics_percent_public_height": {
+        "C4_CITY": {
+          "maximum": 8.213563,
+          "p95": 5.275164,
+          "pass": false
+        },
+        "C4_ELEVATED": {
+          "maximum": 8.60404,
+          "p95": 4.612903,
+          "pass": false
+        },
+        "C4_OBLIQUE": {
+          "maximum": 8.975922,
+          "p95": 8.148252,
+          "pass": false
+        },
+        "C4_RIVER": {
+          "maximum": 10.293439,
+          "p95": 3.664418,
+          "pass": false
+        }
+      },
+      "status": "FAIL"
+    }
+  ],
+  "method": {
+    "acceptance": "real Blender 1600x1600 CLEAN and four dedicated semantic masks per view",
+    "break_from_control7": "joint numerical multi-view prefit; not a fourth manual Control7 deformation",
+    "frozen_contract": "Control7 axis/camera/datum/exclusions/equal-source metric unchanged",
+    "prefit": "deterministic bounded Halton exploration + coordinate pattern search, 192px to 384px",
+    "threshold_per_view": {
+      "maximum_percent_height_le": 6.0,
+      "p95_percent_height_le": 3.0
+    },
+    "validated_candidate_limit": 3
+  },
+  "reproducibility": {
+    "commands": [
+      "python3 blender/scripts/optimize_tower_control8_multiview.py --low-samples 120 --semantic-samples 60",
+      "blender --background --factory-startup --python blender/scripts/build_tower_control8_optimized.py -- --iteration 1",
+      "python3 blender/scripts/score_tower_control8_candidate.py --iteration 1",
+      "repeat builder/scorer for iterations 2 and 3",
+      "python3 -m unittest blender.tests.test_control7_metric_preflight blender.tests.test_control7_analytic_gate blender.tests.test_control8_numerical_gate"
+    ],
+    "prefit": {
+      "bytes": 24257,
+      "path": "blender/exports/VMC_TOWER_CONTROL8_NUMERICAL_PREFIT.json",
+      "sha256": "5052340693a7d1de45c46d1477410193122119cccb82f44180828b559821119a"
+    },
+    "scripts": [
+      {
+        "bytes": 25776,
+        "path": "blender/scripts/optimize_tower_control8_multiview.py",
+        "sha256": "e9c7aaed7e92dc3cd37c3fb7bbd7ef685e481468338e82876fa65981b6002ace"
+      },
+      {
+        "bytes": 16037,
+        "path": "blender/scripts/build_tower_control8_optimized.py",
+        "sha256": "8149dbdc510645407111d20929f349a413ee364ba0948445492a33b60fb1837f"
+      },
+      {
+        "bytes": 11276,
+        "path": "blender/scripts/score_tower_control8_candidate.py",
+        "sha256": "8c0fd1e60d411535dbd28cb7dbc8bb9fc16441bf51426c4fd16f5713ac9388c7"
+      },
+      {
+        "bytes": 4777,
+        "path": "blender/tests/test_control8_numerical_gate.py",
+        "sha256": "d8c6fb146009d38193109c38cb5d01f38046b32a2f526a72d2a3cb47ad20cf01"
+      }
+    ]
+  },
+  "schema": "vmc.tower.control8.final-report.v1",
+  "status": "FAIL_CLOSED",
+  "terminal_blocker": {
+    "forbidden_inference": "Do not distort the mass, invent false shoulders/canopies, or relax the frozen gate to manufacture a pass.",
+    "reason": "The bounded physically plausible envelope cannot fit the sparse uncalibrated public traces within the 3/6 percent tail gate across all four views.",
+    "required_evidence": [
+      "authorized architectural CAD/BIM with explicit redistribution/use scope",
+      "or an authorized measured survey / point cloud that reaches the tower and fixes hidden plan/roof geometry",
+      "plus calibrated camera metadata or a formally reviewed semantic-trace compatibility update"
+    ]
+  }
+}

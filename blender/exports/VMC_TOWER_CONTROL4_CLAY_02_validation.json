@@ -1,0 +1,248 @@
+{
+  "artifacts": {
+    "glb_exported": false,
+    "previews": [
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_02_C4_CITY_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_02_C4_RIVER_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_02_C4_OBLIQUE_CLEAN.png",
+      "blender/previews/VMC_TOWER_CONTROL4_CLAY_02_C4_ELEVATED_CLEAN.png"
+    ],
+    "runtime_touched": false,
+    "source_blend": "blender/source/VMC_TOWER_CONTROL4_CLAY_02.blend"
+  },
+  "asset_id": "VMC_TOWER_CONTROL4_CLAY_02",
+  "classification": "CONTROL 4 CLAY ITERATION 2 / GCBA DATUM + DEMO / NO VERIFICADO",
+  "gates": {
+    "distribution": "BLOCKED_NOT_APPROVED",
+    "geometry_integrity": "PASS",
+    "height_datum": "PASS",
+    "pbr_gate": "BLOCKED_CLAY_ONLY",
+    "performance_static_proxy": "PASS",
+    "runtime_promotion": "BLOCKED",
+    "six_level_garden_depth": "PASS",
+    "variable_section_method": "PASS",
+    "visual_gate": "FAIL_PENDING_INDEPENDENT_REVIEW"
+  },
+  "generated_utc": "2026-08-09",
+  "geometry": {
+    "city_height_m": 159.5,
+    "degenerate_faces": 0,
+    "floor_band_reference_count": 36,
+    "floor_pitch_m": 3.961111,
+    "height_difference_m": 16.9,
+    "material_count": 9,
+    "mesh_object_count_draw_call_proxy": 16,
+    "meshes_without_uv": [],
+    "method": "two interpenetrating variable-section profile lofts",
+    "non_manifold_edges": 0,
+    "official_datums": {
+      "1841514": {
+        "height_m": 142.6,
+        "smp": "98-005L-001"
+      },
+      "1841515": {
+        "height_m": 159.5,
+        "smp": "98-005L-002"
+      }
+    },
+    "per_mesh": {
+      "VMC_TOWER_CONTROL4_CLAY_02_CITY_36_BAND_PRESSURE": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 2036,
+        "triangles": 5864,
+        "uv_layers": 1,
+        "vertices": 3312
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_CITY_CROWN_CONTINUOUS_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 414,
+        "triangles": 828,
+        "uv_layers": 1,
+        "vertices": 552
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_CITY_CROWN_HIGH_WEST": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 38,
+        "triangles": 140,
+        "uv_layers": 1,
+        "vertices": 72
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_CITY_VARIABLE_SECTION_LOFT": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 238,
+        "triangles": 540,
+        "uv_layers": 1,
+        "vertices": 272
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_CITY_VERTICAL_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 1236,
+        "triangles": 2472,
+        "uv_layers": 1,
+        "vertices": 1648
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_GARDEN_FRONT_EDGE_FRAMES": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 60,
+        "triangles": 120,
+        "uv_layers": 1,
+        "vertices": 80
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_GARDEN_RECESSED_BACK_GRID": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 72,
+        "triangles": 144,
+        "uv_layers": 1,
+        "vertices": 96
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_GARDEN_SIX_DECKS": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 36,
+        "triangles": 72,
+        "uv_layers": 1,
+        "vertices": 48
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_LOBBY_CYLINDRICAL_SUPPORTS": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 280,
+        "triangles": 880,
+        "uv_layers": 1,
+        "vertices": 480
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_LOBBY_INTERPENETRATED_BASE": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 61,
+        "triangles": 220,
+        "uv_layers": 1,
+        "vertices": 114
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_PERGOLA_BEAMS_AND_COLUMNS": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 224,
+        "triangles": 608,
+        "uv_layers": 1,
+        "vertices": 352
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_RIVER_36_BAND_PRESSURE": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 736,
+        "triangles": 2560,
+        "uv_layers": 1,
+        "vertices": 1344
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_RIVER_CROWN_CONTINUOUS_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 234,
+        "triangles": 468,
+        "uv_layers": 1,
+        "vertices": 312
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_RIVER_CROWN_HIGH_EAST": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 23,
+        "triangles": 80,
+        "uv_layers": 1,
+        "vertices": 42
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_RIVER_VARIABLE_SECTION_LOFT": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 107,
+        "triangles": 248,
+        "uv_layers": 1,
+        "vertices": 126
+      },
+      "VMC_TOWER_CONTROL4_CLAY_02_RIVER_VERTICAL_MODULATION": {
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "polygons": 630,
+        "triangles": 1260,
+        "uv_layers": 1,
+        "vertices": 840
+      }
+    },
+    "profile_variation": {
+      "city": {
+        "area_variation_ratio": 0.05905,
+        "areas_m2": [
+          876.808,
+          884.717,
+          887.348,
+          897.947,
+          903.267,
+          916.572,
+          929.922
+        ],
+        "centroid_drift_m": 0.59,
+        "section_count": 7
+      },
+      "river": {
+        "area_variation_ratio": 0.04919,
+        "areas_m2": [
+          1422.837,
+          1437.1,
+          1449.982,
+          1464.319,
+          1478.681,
+          1494.548
+        ],
+        "centroid_drift_m": 0.477,
+        "section_count": 6
+      }
+    },
+    "river_height_m": 142.6,
+    "triangles": 16504,
+    "units": "1 Blender unit = 1 meter",
+    "up_axis": "Z",
+    "vertices": 9690,
+    "winter_garden": {
+      "bottom_m_demo": 115.9,
+      "depth_m_demo": 6.4,
+      "levels": 6,
+      "opening_edges": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "physical_void": true,
+      "top_m_demo": 139.667
+    }
+  },
+  "known_risks": [
+    "Secondary dimensions and exact facade modulation remain unverified.",
+    "The independent four-camera silhouette and landmark gate is not yet signed off.",
+    "The two watertight masses intentionally overlap; a future runtime union strategy must be benchmarked.",
+    "Clay previews do not validate glazing, steel, lighting, exposure or WebGL cost.",
+    "No GLB, manifest promotion, runtime integration, brand mark or production deployment is authorized."
+  ],
+  "source": {
+    "attribution": "Geometr\u00eda base de huella y altura derivada de Tejido Urbano, GCBA, CC BY 2.5 AR. Control4 es una adaptaci\u00f3n DEMO no verificada.",
+    "blocked_geometry_used": false,
+    "dataset_url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "datum_file": "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+    "datum_sha256": "4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a",
+    "license": "CC-BY-2.5-AR",
+    "private_reference_used": false,
+    "public_multiview_notice": "references/public/torre-ypf/control4/ATTRIBUTION.md"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_TOWER_GCBA_PBR_01_LOD0",
+  "source": {
+    "author": "DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura · Gobierno de la Ciudad Autónoma de Buenos Aires; offline PBR adaptation by VMC Spatial",
+    "url": "https://data.buenosaires.gob.ar/es/dataset/tejido-urbano",
+    "acquiredAt": "2026-08-09T01:16:35Z",
+    "files": [
+      "references/public/gcba/tejido-urbano-torre-extract-epsg32721.geojson",
+      "references/public/gcba/README.md",
+      "blender/scripts/build_tower_gcba_silhouette.py",
+      "blender/scripts/build_tower_gcba_pbr.py",
+      "tools/optimize-tower-gcba-pbr.mjs",
+      "blender/source/VMC_TOWER_GCBA_PBR_01.blend",
+      "blender/exports/VMC_TOWER_GCBA_PBR_01_LOD0.working.glb",
+      "blender/exports/VMC_TOWER_GCBA_PBR_01_validation.json",
+      "blender/previews/VMC_TOWER_GCBA_PBR_01_LOD0_PBR_CITY.png",
+      "blender/previews/VMC_TOWER_GCBA_PBR_01_LOD0_PBR_RIVER.png",
+      "blender/previews/VMC_TOWER_GCBA_PBR_01_LOD0_PBR_PERSPECTIVE.png",
+      "blender/previews/VMC_TOWER_GCBA_PBR_01_LOD0_CLAY_CONTROL.png"
+    ],
+    "modifications": [
+      "Used only the reviewed GCBA extract, SHA-256 4cde999474319fd7bd1efddaf76c1a8abe3adb52b2bd20b822ac98657b9ae80a; preserved feature 1841514 at 142.6 m and feature 1841515 at 159.5 m.",
+      "Preserved every source footprint vertex in the two primary envelope meshes. Stainless/aluminum facade details project 0.035 m beyond those exact envelopes as explicit construction detail.",
+      "Authored the LOD0 facade with the complete 36-band reference design: city-facing dielectric glass with stainless grid and river-facing reflective dielectric glass with aluminum bands. Material values are plausible interpretations, not surveyed finishes.",
+      "Cut one integrated 14 m-deep boolean recess in the city envelope, then kept the dark back wall, six thin floor datums and proxy vegetation between 8.45 m and 13.1 m behind the outer facade plane. Floors 26–31, width, depth, species and inventory remain DEMO / NO VERIFICADO.",
+      "Authored opposing smoothstep crown slopes while retaining the exact official maximum heights. Crown geometry remains DEMO / NO VERIFICADO.",
+      "Added a separate semantic VMC_TOWER_SIGN_YPF_DEMO_LOD0 node made from project-authored generic block strokes. It is not a bitmap, SVG, official logo, exact identity or approved trademark asset; placement and proportion remain DEMO / NO VERIFICADO.",
+      "No surrounding buildings, photograph, private reference, texture, CAD/BIM or copied public-reference asset is embedded.",
+      "Optimized with glTF Transform 4.4.2 and Meshopt high while preserving semantic groups. glTF validation reports zero errors and zero warnings; it emits informational notices because the bundled validator does not inspect EXT_meshopt_compression and sees its fallback buffer as unused.",
+      "Offline review status is PENDING / FAIL visual: this asset is not golden, not approved for distribution, not copied to public, not registered in AssetRegistry and not integrated into WebGL. Source blend SHA-256 ed1004d6b032707c88191a5699db3bbdb65a393edbecdcdcd7fa008cfb36710e."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "CC-BY-2.5-AR",
+    "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "attribution": "Geometría base de huella y altura derivada de ‘Tejido Urbano’, DG Antropología Urbana · Subsecretaría de Planeamiento · Ministerio de Infraestructura, Gobierno de la Ciudad Autónoma de Buenos Aires, CC BY 2.5 AR. Recortada, reproyectada y adaptada por VMC Spatial. Sin respaldo ni aprobación de GCBA, YPF, CRIBA, Pelli Clarke & Partners ni titulares de las referencias públicas."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "e836755e3ba08b67dd1be3ee611e07cab14ba976e198ae72d2431e254b90bb76",
+    "triangles": 14236,
+    "drawCalls": 14,
+    "maxTextureEdgePx": 0
+  }
+}

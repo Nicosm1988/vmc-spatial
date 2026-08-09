@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_SURFACE_SHELL_01",
+  "generatorVersion": "1.2.0",
+  "iteration": 3,
+  "status": "DEMO / NO VERIFICADO",
+  "method": {
+    "name": "single annular watertight surface shell plus separate tension membrane",
+    "singleSeatBackShell": true,
+    "surfacePatches": true,
+    "railOrTubeGeometryUsed": false,
+    "cappedRailEndsUsed": false,
+    "priorChairMeshReused": false
+  },
+  "provenance": {
+    "author": "VMC Spatial",
+    "license": "LicenseRef-VMC-Project-Original",
+    "externalModelsRead": false,
+    "externalTexturesRead": false,
+    "restrictedDirectoriesRead": false,
+    "brandOrLogoIncluded": false
+  },
+  "source": {
+    "file": "blender/source/VMC_CHAIR_SURFACE_SHELL_01.blend",
+    "sha256": "52c6a33c2cca1835164aa2dbc480057c70c4cb48333707e62aa5d35b25c435ba",
+    "script": "blender/scripts/generate_chair_surface_shell_01.py",
+    "scriptSha256": "50ef43491c7a8d5f62bf16bf969e23e5c06de06df9231b7b1626c20e84007cf5"
+  },
+  "units": {
+    "blenderUnitMetres": 1.0,
+    "upAxis": "+Z",
+    "forwardAxis": "-Y",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "originMeaning": "floor projection of gas-column centre"
+  },
+  "writtenEnvelopeReferenceM": {
+    "width": 0.709,
+    "depth": 0.68,
+    "height": 1.245,
+    "classification": "public written dimensions; shape remains DEMO / NO VERIFICADO"
+  },
+  "geometry": {
+    "boundsM": {
+      "min": [
+        -0.346,
+        -0.3585,
+        0.0
+      ],
+      "max": [
+        0.346,
+        0.29932,
+        1.245963
+      ],
+      "size": [
+        0.692,
+        0.65782,
+        1.245963
+      ]
+    },
+    "seatBackShellAudit": {
+      "meshObjects": 1,
+      "vertices": 2376,
+      "triangles": 4752,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "degenerateFaces": 0,
+      "passed": true,
+      "connectedComponents": 1,
+      "singleConnectedWatertightShell": true
+    },
+    "aggregateTopology": {
+      "meshObjects": 4,
+      "vertices": 5448,
+      "triangles": 10768,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "degenerateFaces": 0,
+      "passed": true
+    },
+    "drawCallEstimate": 4,
+    "budgetTrianglesInclusive": 12000,
+    "budgetPassed": true,
+    "originAuditPassed": true
+  },
+  "cameras": {
+    "FRONT": {
+      "position": [
+        0.0,
+        -2.58,
+        0.69
+      ],
+      "target": [
+        0.0,
+        0.01,
+        0.65
+      ],
+      "lensMm": 68.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "REAR": {
+      "position": [
+        0.0,
+        2.58,
+        0.71
+      ],
+      "target": [
+        0.0,
+        0.02,
+        0.655
+      ],
+      "lensMm": 68.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "SIDE": {
+      "position": [
+        2.55,
+        -0.01,
+        0.7
+      ],
+      "target": [
+        0.0,
+        0.015,
+        0.65
+      ],
+      "lensMm": 70.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    },
+    "THREE_QUARTER": {
+      "position": [
+        1.82,
+        -2.18,
+        0.845
+      ],
+      "target": [
+        0.0,
+        0.01,
+        0.65
+      ],
+      "lensMm": 72.0,
+      "clipNearM": 0.05,
+      "clipFarM": 20.0,
+      "resolutionPx": [
+        1200,
+        1200
+      ],
+      "rollDegrees": 0.0
+    }
+  },
+  "previews": {
+    "FRONT": {
+      "file": "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_FRONT.png",
+      "sha256": "e965eb788a5509203137c306cf8ebd1067b07f18d896d7774abb41ba28303fc4",
+      "bytes": 1306971,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    },
+    "REAR": {
+      "file": "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_REAR.png",
+      "sha256": "814310af7b74db058bfe235eb763ffca607cef6b5720625412aa2df853c03b93",
+      "bytes": 1378991,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    },
+    "SIDE": {
+      "file": "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_SIDE.png",
+      "sha256": "ab1e2a7ac4ead9ed22deeff8f43951015b68caaa45583c48488fe956bd5ef007",
+      "bytes": 1076361,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    },
+    "THREE_QUARTER": {
+      "file": "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_THREE_QUARTER.png",
+      "sha256": "79f62703e78ee4ab7215b849d923a510a030597b8fc4e03b363b47f1eb3973a3",
+      "bytes": 1290822,
+      "cleanClay": true,
+      "privateReferenceEmbedded": false,
+      "suspensionReviewProxy": "uniform neutral translucency; no texture or alpha lattice"
+    }
+  },
+  "silhouetteOverlay": {
+    "generated": false,
+    "reliable": false,
+    "reason": "No authorized orthographic reference with known camera intrinsics and scale is available; perspective overlay would create false precision."
+  },
+  "visualReview": {
+    "status": "FAIL_CLAY_GATE_FREEZE_METHOD",
+    "requiredMinimumEach": 4.0,
+    "requiredAverage": 4.2,
+    "scores": {
+      "silhouette": 4.2,
+      "proportion": 4.3,
+      "singleSurfaceShell": 4.5,
+      "membraneAndLumbar": 4.3,
+      "frameContinuity": 4.4,
+      "ySpine": 4.1,
+      "armSupports": 3.7,
+      "baseAndArticulation": 4.0,
+      "premiumRealism": 4.0,
+      "artifactFree": 4.0,
+      "average": 4.15
+    },
+    "glbOrLodExportAllowed": false,
+    "iterationsConsumed": 3,
+    "remainingIterations": 0,
+    "methodFrozen": true,
+    "blockingDefects": [
+      "The cast arm supports remain visually oversized triangular paddles in the side camera.",
+      "Arm-support realism is below 4 and the aggregate visual average remains below 4.2.",
+      "The shell, membrane and former cap/layer artifacts are resolved, but that does not waive the all-category gate."
+    ]
+  },
+  "runtime": {
+    "integrated": false,
+    "publicAssetWritten": false,
+    "layoutOrTransformsChanged": false,
+    "workingGlbWritten": false
+  },
+  "technicalGatePassed": true,
+  "assetGatePassed": false
+}

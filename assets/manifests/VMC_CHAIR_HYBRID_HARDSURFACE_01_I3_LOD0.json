@@ -1,0 +1,51 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0",
+  "source": {
+    "author": "VMC Spatial Studio; original project asset",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3.blend",
+      "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_PBR_LODS.blend",
+      "blender/scripts/build_chair_hybrid_hardsurface_01_i3_pbr_lods.py",
+      "blender/exports/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0.working.glb",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_weave_base_alpha_256.png",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_weave_normal_256.png",
+      "blender/source_assets/generated/chair_hybrid_hardsurface_01_i3/vmc_chair_i3_micro_normal_128.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_FRONT.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_SIDE.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_FRONT_3Q.png",
+      "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD0_PBR_REAR.png"
+    ],
+    "modifications": [
+      "Independent final I3 clay gate PASS 4.23/5; minimum category 4.1.",
+      "LOD0 vertex positions and faces are frozen; only UV/color attributes and PBR materials were added.",
+      "LOD0 remains a generic unbranded DEMO / NO VERIFICADO asset.",
+      "Frame/Y differentiation uses COLOR_0 inside one polymer batch, preserving four semantic draw calls.",
+      "Suspension weave and surface microdetail are original deterministic procedural textures; no photograph or private reference is embedded.",
+      "Dielectrics use metalness 0; exposed mechanical metal uses a plausible metallic workflow.",
+      "LOD1/LOD2 use measured symmetric decimation only; no geometry is added or redesigned.",
+      "Working GLB uses measured EXT_meshopt_compression and is not a distributable/public artifact."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial Studio; original DEMO asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "14c5a135880b0cd7d30900593cf6a84aac228e18e390414ca928e8921cb15669",
+    "triangles": 12716,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 256
+  }
+}

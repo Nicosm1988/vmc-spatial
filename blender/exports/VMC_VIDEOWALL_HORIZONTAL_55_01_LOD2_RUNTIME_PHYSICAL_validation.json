@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2",
+  "classification": "DEMO / NO VERIFICADO",
+  "derivative": "runtime physical-only room-distance copy",
+  "builder": "tools/build-room-distance-runtime-assets.mjs",
+  "source": {
+    "file": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2.working.glb",
+    "sha256": "73ce5905cfe43f9850cc0b3cbf4dd16a745640ee2818503214192f00b177f51c",
+    "meshes": 5,
+    "triangles": 84,
+    "images": 1
+  },
+  "runtime": {
+    "file": "public/assets/approved/models/vmc-videowall-horizontal-55-01-lod2-physical.glb",
+    "sha256": "3e1b98cf75c2bc9c2612b53c601a642e1732c4eedb5ffd0def37f6b2a4505607",
+    "bytes": 6796,
+    "meshes": 4,
+    "triangles": 72,
+    "materials": 4,
+    "textures": 0,
+    "images": 0,
+    "nodeNames": [
+      "VIDEOWALL_OUTER_CASING",
+      "VIDEOWALL_REAR_SILHOUETTE",
+      "VIDEOWALL_STATUS_INDICATOR",
+      "VIDEOWALL_WALL_BRACKET_LOD2"
+    ],
+    "materialNames": [
+      "MAT_VIDEOWALL_BRACKET_METAL",
+      "MAT_VIDEOWALL_INDICATOR",
+      "MAT_VIDEOWALL_REAR_MATTE",
+      "MAT_VIDEOWALL_SHELL_BLACK_POLYMER"
+    ],
+    "boundsM": {
+      "min": [-0.6075000166893005, -0.34599338698860826, -0.05001303229389063],
+      "max": [0.6075000166893005, 0.34599338698860826, 0.07099983387673008]
+    },
+    "extensionsUsed": [
+      "EXT_meshopt_compression",
+      "KHR_materials_clearcoat",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_ior",
+      "KHR_materials_specular",
+      "KHR_mesh_quantization"
+    ]
+  },
+  "removed": {
+    "node": "VIDEOWALL_ACTIVE_GLASS",
+    "reason": "Runtime dashboard planes already supply one active surface per canonical display; removing glass prevents a coplanar duplicate and removes the unused atlas."
+  },
+  "compression": {
+    "geometry": "EXT_meshopt_compression",
+    "texture": "none",
+    "ktx2Decision": "Not applicable: the physical derivative has zero textures and zero images."
+  },
+  "checks": {
+    "sourceHashLocked": true,
+    "physicalSemanticMeshesExactlyFour": true,
+    "trianglesExactly72": true,
+    "atlasAndImagesAbsent": true,
+    "meshoptPresent": true,
+    "wallContactBoundsPreserved": true
+  }
+}

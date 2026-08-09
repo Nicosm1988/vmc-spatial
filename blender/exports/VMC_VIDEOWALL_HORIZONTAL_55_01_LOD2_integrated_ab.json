@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "assetId": "VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2",
+  "recordedAt": "2026-08-09T10:03:00Z",
+  "classification": "DEMO / NO VERIFICADO",
+  "scope": "Integrated 98-module room-distance A/B",
+  "status": "APPROVED_ROOM_DISTANCE",
+  "independentReview": {
+    "status": "PASS",
+    "overallScore": 4.54,
+    "minimumCategoryScore": 4.2,
+    "categoryScores": {
+      "silhouetteAndOrientation": 4.7,
+      "scaleAndPlacement": 4.6,
+      "materialRead": 4.2,
+      "populationContinuity": 4.8,
+      "proceduralEquivalence": 4.4
+    },
+    "evidence": {
+      "dayBalancedCapture": "output/playwright/integrated-audit/chair-i3-videowall-lod2-focus.png",
+      "dayBalancedCaptureSha256": "ae02c1ac5d4ac6b8a14d947a3e16ca47f27b434fb169a28b0d6d366052dae88b",
+      "nightCinematicCapture": "output/playwright/integrated-audit/chair-i3-videowall-lod2-night-cinematic.png",
+      "nightCinematicCaptureSha256": "f02e7bbafe41c7a89f71fcd286a64468ae601dc62072edca834799213e784c2e"
+    }
+  },
+  "distancePolicy": {
+    "nearFallbackMaxM": 3.5,
+    "roomDistanceMinM": 4.5,
+    "deadbandM": 1.0,
+    "insideDeadband": "retain previous per-placement state",
+    "invalidDistanceOrLoadFailure": "procedural bezel and dashboard fallback",
+    "transitionLimit": "one exact physical/screen renderer per canonical module; no double-render overlap"
+  },
+  "runtime": {
+    "evidenceUrlQueryAtCapture": "?diagnostics=1&videowallAsset=horizontal-55-01-lod2",
+    "browser": "HeadlessChrome/151.0.0.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewportCssPx": [1280, 720],
+    "dpr": 1,
+    "quality": "balanced",
+    "consoleErrors": 0,
+    "diagnostics": {
+      "activeVariant": "horizontal-55-01-lod2-approved",
+      "loadState": "loaded",
+      "placements": 98,
+      "physicalSemanticBatches": 4,
+      "dashboardVariants": 8,
+      "exportedGlassRendered": false
+    }
+  },
+  "asset": {
+    "sourceFile": "blender/exports/VMC_VIDEOWALL_HORIZONTAL_55_01_LOD2.working.glb",
+    "sourceSha256": "73ce5905cfe43f9850cc0b3cbf4dd16a745640ee2818503214192f00b177f51c",
+    "runtimeFile": "public/assets/approved/models/vmc-videowall-horizontal-55-01-lod2-physical.glb",
+    "runtimeSha256": "3e1b98cf75c2bc9c2612b53c601a642e1732c4eedb5ffd0def37f6b2a4505607",
+    "runtimeMeshes": 4,
+    "runtimeTextures": 0,
+    "runtimeImages": 0,
+    "runtimePhysicalTrianglesPerModule": 72,
+    "runtimePhysicalBatches": 4,
+    "runtimeDashboardTrianglesPerModule": 2,
+    "runtimeDashboardBatches": 8
+  },
+  "equalCameraVideowallFocusWithProceduralChairs": {
+    "fallback": {
+      "renderer": "procedural bezel plus four dashboard batches",
+      "calls": 109,
+      "visibleTriangles": 242799,
+      "capture": "output/playwright/integrated-audit/videowall-procedural-focus.png",
+      "captureSha256": "e3750bcda066094af838ac496d9a527bf61ca13d6bfb3912daaca5a253cc199a"
+    },
+    "candidate": {
+      "renderer": "four physical GLB batches plus eight dashboard plane batches",
+      "calls": 116,
+      "visibleTriangles": 247699,
+      "capture": "output/playwright/integrated-audit/videowall-lod2-procedural-chair-focus.png",
+      "captureSha256": "e4423f299224fa4110794246285607cf5fdcd8074cc8e646dd5f4997b7677c70"
+    },
+    "deltaCandidateMinusFallback": {
+      "calls": 7,
+      "visibleTriangles": 4900
+    },
+    "candidateHeadroomTriangles": 2301,
+    "globalVisibleTriangleBudget": 250000
+  },
+  "combinedAcceptedCandidateProjection": {
+    "chair": "VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_LOD2",
+    "calls": 113,
+    "visibleTriangles": 229747,
+    "headroomTriangles": 20253,
+    "dayBalancedCapture": "output/playwright/integrated-audit/chair-i3-videowall-lod2-focus.png",
+    "dayBalancedCaptureSha256": "ae02c1ac5d4ac6b8a14d947a3e16ca47f27b434fb169a28b0d6d366052dae88b",
+    "nightCinematicCapture": "output/playwright/integrated-audit/chair-i3-videowall-lod2-night-cinematic.png",
+    "nightCinematicCaptureSha256": "f02e7bbafe41c7a89f71fcd286a64468ae601dc62072edca834799213e784c2e"
+  },
+  "technicalGate": {
+    "passed": true,
+    "checks": [
+      "98 canonical owners and horizontal 16:9 roots retained",
+      "wall-contact pivot and room-facing orientation loaded in the shared interior",
+      "exported glass omitted so no coplanar double surface is rendered",
+      "eight coordinated runtime dashboard variants",
+      "visible triangles and draw calls below the global budget",
+      "zero browser console errors"
+    ]
+  },
+  "limitations": [
+    "Approval applies only at or beyond the room-distance entry threshold.",
+    "Every nearer canonical module uses the existing procedural bezel and dashboard geometry.",
+    "The candidate leaves only 2,301 visible triangles of headroom when paired with the procedural chair; the combined chair I3 candidate restores 20,253 triangles.",
+    "SwiftShader validates deterministic browser integration, not target-device frame time.",
+    "The scene remains DEMO / NO VERIFICADO and no measured architectural fidelity is asserted."
+  ]
+}

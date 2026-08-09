@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import {
@@ -9,6 +9,7 @@ import {
 import type { ActiveScene, StableSceneStage } from '../domain/experience'
 import { useExperienceStore } from '../state/useExperienceStore'
 import type { CamApiRef, OrbitControlsHandle } from './cameraTypes'
+import { INTERIOR_FOCUS_POSES } from './cameraFocus'
 import {
   clampCameraFrameDeltaMs,
   resolveCameraRoute,
@@ -17,6 +18,9 @@ import {
   type CameraPathPose,
   type ResolvedCameraWaypoint,
 } from './cameraPath'
+import { canAutoOrbitCamera, resolveCameraFrameOwner } from './cameraOwnership'
+import { renderSceneToCanvas } from './captureFrame'
+import { HUMAN_COLLISION_CLEARANCE_M, resolveWalkTravelDistance } from './cameraCollision'
 
 interface CameraDirectorProps {
   center: [number, number, number]
@@ -43,6 +47,11 @@ interface ManualCameraTween {
   readonly durationMs: number
 }
 
+interface CameraControlsLock {
+  owner: 'guided-transition' | 'manual-tween'
+  readonly restoreEnabled: boolean
+}
+
 export interface CameraDiagnosticsSnapshot {
   readonly transitionId: number | null
   readonly routeId: string | null
@@ -62,6 +71,14 @@ interface CameraDiagnosticsWindow extends Window {
 }
 
 const PROGRESS_PUBLISH_INTERVAL_MS = 80
+const AUTO_ORBIT_INACTIVITY_MS = 2_500
+const AUTO_ORBIT_SPEED_RAD_PER_SECOND = 0.15
+const HUMAN_CAMERA_MIN_HEIGHT_M = 1.55
+const HUMAN_CAMERA_MAX_HEIGHT_M = 1.75
+const HUMAN_SCALE_MAX_HEIGHT_M = 4.2
+const EXTERIOR_PRESENTATION_FOV_DEG = 40
+const FLOOR_SPECIMEN_FOV_DEG = 34
+const WORLD_UP = new THREE.Vector3(0, 1, 0)
 
 function isWorldVisible(object: THREE.Object3D) {
   let current: THREE.Object3D | null = object
@@ -70,6 +87,21 @@ function isWorldVisible(object: THREE.Object3D) {
     current = current.parent
   }
   return true
+}
+
+function isHumanWalkBlocker(object: THREE.Object3D) {
+  if (!isWorldVisible(object)) return false
+  const name = object.name.toLowerCase()
+  if (
+    name.includes('carpet') ||
+    name.includes('floor') ||
+    name.includes('ceiling') ||
+    name.includes('zone-accents') ||
+    name.includes('hotspot')
+  ) {
+    return false
+  }
+  return object instanceof THREE.Mesh || object instanceof THREE.InstancedMesh
 }
 
 function getStableWaypoint(stage: StableSceneStage) {
@@ -85,9 +117,9 @@ function stablePose(
   const waypoint = getStableWaypoint(stage)
   if (!waypoint) {
     return {
-      position: new THREE.Vector3(center[0] - 150.4, 78.4, center[2] + 220),
-      lookAt: new THREE.Vector3(center[0], 17, center[2]),
-      fovDeg: 45,
+      position: new THREE.Vector3(center[0] - 150.4, center[1] + 78.4, center[2] + 220),
+      lookAt: new THREE.Vector3(center[0], center[1] + 17, center[2]),
+      fovDeg: EXTERIOR_PRESENTATION_FOV_DEG,
     }
   }
   return resolveCameraWaypoint(waypoint, center)
@@ -142,6 +174,9 @@ export default function CameraDirector({
   const enterInterior = useExperienceStore((state) => state.enterInterior)
   const active = useRef<ActiveTransition | null>(null)
   const manualTween = useRef<ManualCameraTween | null>(null)
+  const controlsLock = useRef<CameraControlsLock | null>(null)
+  const controlsInteracting = useRef(false)
+  const idleElapsedMs = useRef(0)
   const pressedKeys = useRef(new Set<string>())
   const lastTouch = useRef<{ time: number; x: number; y: number } | null>(null)
   const scratch = useRef({
@@ -186,9 +221,53 @@ export default function CameraDirector({
     )
   }
 
+  function lockControls(owner: CameraControlsLock['owner']) {
+    const controls = controlsRef.current
+    if (!controls) return
+    const current = controlsLock.current
+    if (current) {
+      current.owner = owner
+    } else {
+      controlsLock.current = { owner, restoreEnabled: controls.enabled }
+    }
+    controls.enabled = false
+  }
+
+  function unlockControls(owner: CameraControlsLock['owner']) {
+    const controls = controlsRef.current
+    const current = controlsLock.current
+    if (!controls || !current || current.owner !== owner) return
+    controls.enabled = current.restoreEnabled
+    controlsLock.current = null
+  }
+
+  function stopManualTween() {
+    if (!manualTween.current) return
+    manualTween.current = null
+    unlockControls('manual-tween')
+  }
+
+  function interruptProgrammaticMotion() {
+    stopManualTween()
+    idleElapsedMs.current = 0
+    if (useExperienceStore.getState().transition) {
+      cancelTransition()
+      unlockControls('guided-transition')
+    }
+  }
+
   function startManualTween(toPosition: THREE.Vector3, toTarget: THREE.Vector3, durationMs = 520) {
     const controls = controlsRef.current
     if (!controls) return
+    interruptProgrammaticMotion()
+    if (useExperienceStore.getState().reducedMotion) {
+      camera.position.copy(toPosition)
+      controls.target.copy(toTarget)
+      controls.update()
+      publishDiagnostics('idle', 1, null)
+      return
+    }
+    lockControls('manual-tween')
     manualTween.current = {
       fromPosition: camera.position.clone(),
       fromTarget: controls.target.clone(),
@@ -204,7 +283,8 @@ export default function CameraDirector({
     if (!controls) return
     const vectors = scratch.current
     camera.getWorldDirection(vectors.forward)
-    if (camera.position.y < 4.2) {
+    const localHeight = camera.position.y - center[1]
+    if (localHeight >= 0.5 && localHeight < HUMAN_SCALE_MAX_HEIGHT_M) {
       vectors.forward.y = 0
     }
     if (vectors.forward.lengthSq() < 0.0001) vectors.forward.set(0, 0, -1)
@@ -214,6 +294,23 @@ export default function CameraDirector({
       .copy(vectors.forward)
       .multiplyScalar(distance)
       .addScaledVector(vectors.right, strafe)
+    const humanScale = localHeight >= 0.5 && localHeight < HUMAN_SCALE_MAX_HEIGHT_M
+    if (humanScale && vectors.movement.lengthSq() > 0.0001) {
+      const requestedDistance = vectors.movement.length()
+      vectors.hitDirection.copy(vectors.movement).normalize()
+      vectors.raycaster.set(camera.position, vectors.hitDirection)
+      vectors.raycaster.near = 0.05
+      vectors.raycaster.far = requestedDistance + HUMAN_COLLISION_CLEARANCE_M
+      const nearestHit = vectors.raycaster
+        .intersectObjects(scene.children, true)
+        .find((intersection) => isHumanWalkBlocker(intersection.object))
+      const allowedDistance = resolveWalkTravelDistance(
+        requestedDistance,
+        nearestHit?.distance ?? null,
+      )
+      if (allowedDistance <= 0.01) return
+      vectors.movement.setLength(allowedDistance)
+    }
     startManualTween(
       camera.position.clone().add(vectors.movement),
       controls.target.clone().add(vectors.movement),
@@ -235,6 +332,8 @@ export default function CameraDirector({
       ((clientX - rect.left) / rect.width) * 2 - 1,
       -((clientY - rect.top) / rect.height) * 2 + 1,
     )
+    vectors.raycaster.near = 0
+    vectors.raycaster.far = Number.POSITIVE_INFINITY
     vectors.raycaster.setFromCamera(vectors.pointer, camera)
     const hit = vectors.raycaster
       .intersectObjects(scene.children, true)
@@ -245,7 +344,8 @@ export default function CameraDirector({
       return
     }
 
-    const humanScale = camera.position.y < 4.2
+    const localHeight = camera.position.y - center[1]
+    const humanScale = localHeight >= 0.5 && localHeight < HUMAN_SCALE_MAX_HEIGHT_M
     vectors.hitDirection.subVectors(hit.point, camera.position)
     const hitDistance = vectors.hitDirection.length()
     if (hitDistance < 0.001) return
@@ -311,8 +411,7 @@ export default function CameraDirector({
       navigateAtClientPoint(event.clientX, event.clientY, event.shiftKey)
     }
     const onPointerDown = () => {
-      manualTween.current = null
-      if (useExperienceStore.getState().transition) cancelTransition()
+      interruptProgrammaticMotion()
     }
     const onPointerUp = (event: PointerEvent) => {
       if (event.pointerType !== 'touch' || editing) return
@@ -331,8 +430,7 @@ export default function CameraDirector({
     const onKeyDown = (event: KeyboardEvent) => {
       if (!movementKeys.has(event.code) || isFormControl(event.target)) return
       event.preventDefault()
-      manualTween.current = null
-      if (useExperienceStore.getState().transition) cancelTransition()
+      interruptProgrammaticMotion()
       pressedKeys.current.add(event.code)
     }
     const onKeyUp = (event: KeyboardEvent) => {
@@ -341,14 +439,14 @@ export default function CameraDirector({
     const clearKeys = () => pressedKeys.current.clear()
 
     canvas.addEventListener('dblclick', onDoubleClick)
-    canvas.addEventListener('pointerdown', onPointerDown)
+    canvas.addEventListener('pointerdown', onPointerDown, true)
     canvas.addEventListener('pointerup', onPointerUp)
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('keyup', onKeyUp)
     window.addEventListener('blur', clearKeys)
     return () => {
       canvas.removeEventListener('dblclick', onDoubleClick)
-      canvas.removeEventListener('pointerdown', onPointerDown)
+      canvas.removeEventListener('pointerdown', onPointerDown, true)
       canvas.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('keyup', onKeyUp)
@@ -363,24 +461,47 @@ export default function CameraDirector({
     const controls = controlsRef.current
     if (!controls) return
 
-    const stopProgrammaticMotion = () => {
-      manualTween.current = null
+    const onControlsStart = () => {
+      controlsInteracting.current = true
+      stopManualTween()
+      idleElapsedMs.current = 0
     }
-    controls.addEventListener('start', stopProgrammaticMotion)
-    return () => controls.removeEventListener('start', stopProgrammaticMotion)
+    const onControlsEnd = () => {
+      controlsInteracting.current = false
+      idleElapsedMs.current = 0
+    }
+    controls.addEventListener('start', onControlsStart)
+    controls.addEventListener('end', onControlsEnd)
+    return () => {
+      controls.removeEventListener('start', onControlsStart)
+      controls.removeEventListener('end', onControlsEnd)
+      controlsInteracting.current = false
+    }
+    // Camera motion refs intentionally avoid React state during high-frequency input.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [controlsRef])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const controls = controlsRef.current
     if (!controls) return
 
     const transition = useExperienceStore.getState().transition
     if (!transition || transition.id !== transitionId) {
-      const preserveLivePose = active.current !== null
+      const pendingTween = manualTween.current
+      const preserveLivePose = active.current !== null || pendingTween !== null
       active.current = null
-      controls.enabled = true
-      if (preserveLivePose) controls.update()
-      else applyPose(camera, controls, stablePose(stage, center))
+      unlockControls('guided-transition')
+      idleElapsedMs.current = 0
+      if (pendingTween && reducedMotion) {
+        camera.position.copy(pendingTween.toPosition)
+        controls.target.copy(pendingTween.toTarget)
+        stopManualTween()
+        controls.update()
+      } else if (preserveLivePose) {
+        controls.update()
+      } else {
+        applyPose(camera, controls, stablePose(stage, center))
+      }
       publishDiagnostics('idle', 1, null)
       return
     }
@@ -388,16 +509,17 @@ export default function CameraDirector({
     const route = getCinematicRoute(transition.from, transition.to)
     if (!route || route.id !== transition.routeId) {
       cancelTransition()
-      controls.enabled = true
+      unlockControls('guided-transition')
       return
     }
 
-    manualTween.current = null
+    stopManualTween()
+    idleElapsedMs.current = 0
 
     if (reducedMotion) {
       const destination = finalPose(route, center)
       if (destination) applyPose(camera, controls, destination)
-      controls.enabled = true
+      unlockControls('guided-transition')
       completeTransition(transition.id)
       publishDiagnostics('idle', 1, route)
       return
@@ -416,11 +538,11 @@ export default function CameraDirector({
       publishElapsedMs: PROGRESS_PUBLISH_INTERVAL_MS,
       handedOff: transition.handedOff,
     }
-    controls.enabled = false
+    lockControls('guided-transition')
     publishDiagnostics(transition.phase, transition.progress, route)
 
     return () => {
-      controls.enabled = true
+      unlockControls('guided-transition')
     }
     // publishDiagnostics intentionally stays outside dependencies: it writes
     // opt-in diagnostics only and reads current refs/store state.
@@ -443,14 +565,14 @@ export default function CameraDirector({
     const target = () => controls.target
     camApiRef.current = {
       zoom: (factor) => {
-        manualTween.current = null
+        interruptProgrammaticMotion()
         const direction = new THREE.Vector3().subVectors(camera.position, target())
         direction.setLength(THREE.MathUtils.clamp(direction.length() * factor, 0.8, 1400))
         camera.position.copy(target()).add(direction)
         controls.update()
       },
       orbit: (degrees) => {
-        manualTween.current = null
+        interruptProgrammaticMotion()
         const angle = THREE.MathUtils.degToRad(degrees)
         const offset = new THREE.Vector3().subVectors(camera.position, target())
         offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), angle)
@@ -458,7 +580,7 @@ export default function CameraDirector({
         controls.update()
       },
       tilt: (degrees) => {
-        manualTween.current = null
+        interruptProgrammaticMotion()
         const offset = new THREE.Vector3().subVectors(camera.position, target())
         const spherical = new THREE.Spherical().setFromVector3(offset)
         spherical.phi = THREE.MathUtils.clamp(
@@ -473,29 +595,53 @@ export default function CameraDirector({
       stepForward: () => moveAlongView(4),
       stepBackward: () => moveAlongView(-4),
       strafe: (direction) => moveAlongView(0, direction * 3),
+      focus: (preset) => {
+        if (useExperienceStore.getState().stage !== 'interior') return
+        interruptProgrammaticMotion()
+        const focusPose = INTERIOR_FOCUS_POSES[preset]
+        applyPose(camera, controls, {
+          position: new THREE.Vector3(
+            center[0] + focusPose.positionOffset[0],
+            center[1] + focusPose.positionOffset[1],
+            center[2] + focusPose.positionOffset[2],
+          ),
+          lookAt: new THREE.Vector3(
+            center[0] + focusPose.targetOffset[0],
+            center[1] + focusPose.targetOffset[1],
+            center[2] + focusPose.targetOffset[2],
+          ),
+          fovDeg: focusPose.fovDeg,
+        })
+        publishDiagnostics('idle', 1, null)
+      },
       reset: () => {
-        manualTween.current = null
+        interruptProgrammaticMotion()
         applyPose(camera, controls, stablePose(stage, center))
         publishDiagnostics('idle', 1, null)
       },
       top: () => {
-        manualTween.current = null
-        controls.target.set(center[0], 0, center[2])
-        const topHeight = useExperienceStore.getState().stage === 'exterior' ? 105 : 36
-        camera.position.set(center[0], topHeight, center[2] + 0.01)
-        controls.update()
+        interruptProgrammaticMotion()
+        const currentStage = useExperienceStore.getState().stage
+        const topHeight = currentStage === 'exterior' ? 105 : 36
+        applyPose(camera, controls, {
+          position: new THREE.Vector3(center[0], center[1] + topHeight, center[2] + 0.01),
+          lookAt: new THREE.Vector3(center[0], center[1], center[2]),
+          fovDeg:
+            currentStage === 'exterior' ? EXTERIOR_PRESENTATION_FOV_DEG : FLOOR_SPECIMEN_FOV_DEG,
+        })
         publishDiagnostics('idle', 1, null)
       },
-      enter: enterInterior,
+      enter: () => {
+        stopManualTween()
+        idleElapsedMs.current = 0
+        enterInterior()
+      },
       capture: () => {
+        const exportCanvas = renderSceneToCanvas(gl, scene, camera)
         const source = gl.domElement
-        const exportCanvas = document.createElement('canvas')
-        exportCanvas.width = source.width
-        exportCanvas.height = source.height
         const context = exportCanvas.getContext('2d')
         if (!context) return
 
-        context.drawImage(source, 0, 0)
         const scale = Math.max(1, exportCanvas.width / Math.max(1, source.clientWidth))
         const padding = 16 * scale
         const fontSize = 12 * scale
@@ -516,12 +662,16 @@ export default function CameraDirector({
     }
     // moveAlongView intentionally reads live refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [camApiRef, camera, center, controlsRef, enterInterior, gl, stage])
+  }, [camApiRef, camera, center, controlsRef, enterInterior, gl, scene, stage])
 
   useEffect(
     () => () => {
       const controls = controlsRef.current
-      if (controls) controls.enabled = true
+      const lock = controlsLock.current
+      if (controls && lock) controls.enabled = lock.restoreEnabled
+      controlsLock.current = null
+      controlsInteracting.current = false
+      idleElapsedMs.current = 0
       active.current = null
       manualTween.current = null
       pressedKeys.current.clear()
@@ -536,21 +686,44 @@ export default function CameraDirector({
     const controls = controlsRef.current
     if (!controls) return
 
+    const liveState = useExperienceStore.getState()
     const transition = active.current
-    if (transition) {
-      const liveState = useExperienceStore.getState()
+    const tween = manualTween.current
+    const keys = pressedKeys.current
+    const keyboardActive = keys.size > 0 && controls.enabled
+    const canAutoOrbit = canAutoOrbitCamera({
+      stage: liveState.stage,
+      reducedMotion: liveState.reducedMotion,
+      transition: liveState.transition !== null,
+      manualTween: tween !== null,
+      controlsInteracting: controlsInteracting.current,
+      keyboard: keyboardActive,
+      editing,
+      controlsEnabled: controls.enabled,
+    })
+
+    idleElapsedMs.current = canAutoOrbit
+      ? idleElapsedMs.current + clampCameraFrameDeltaMs(delta)
+      : 0
+
+    const owner = resolveCameraFrameOwner({
+      guidedTransition: liveState.transition !== null,
+      manualTween: tween !== null,
+      controlsInteracting: controlsInteracting.current,
+      keyboard: keyboardActive,
+      autoOrbit: canAutoOrbit && idleElapsedMs.current >= AUTO_ORBIT_INACTIVITY_MS,
+    })
+
+    if (owner === 'guided-transition') {
       const liveTransition = liveState.transition
-      if (!liveTransition || liveTransition.id !== transition.id) {
-        active.current = null
-        controls.enabled = true
-        return
-      }
+      if (!transition || !liveTransition || liveTransition.id !== transition.id) return
+      controls.enabled = false
 
       if (liveState.reducedMotion) {
         const destination = finalPose(transition.route, center)
         if (destination) applyPose(camera, controls, destination)
-        controls.enabled = true
         active.current = null
+        unlockControls('guided-transition')
         completeTransition(transition.id)
         publishDiagnostics('idle', 1, transition.route)
         return
@@ -572,7 +745,7 @@ export default function CameraDirector({
         didHandoff = handoffTransition(transition.id)
         if (!didHandoff) {
           active.current = null
-          controls.enabled = true
+          unlockControls('guided-transition')
           return
         }
         transition.handedOff = true
@@ -592,15 +765,24 @@ export default function CameraDirector({
       }
 
       if (progress < 1) return
-      controls.enabled = true
       active.current = null
+      unlockControls('guided-transition')
       completeTransition(transition.id)
       publishDiagnostics('idle', 1, transition.route)
       return
     }
 
-    const tween = manualTween.current
-    if (tween) {
+    if (owner === 'manual-tween' && tween) {
+      controls.enabled = false
+      if (liveState.reducedMotion) {
+        camera.position.copy(tween.toPosition)
+        controls.target.copy(tween.toTarget)
+        controls.update()
+        publishDiagnostics('idle', 1, null)
+        stopManualTween()
+        return
+      }
+
       tween.elapsedMs += Math.min(delta, 0.05) * 1000
       const linear = THREE.MathUtils.clamp(tween.elapsedMs / tween.durationMs, 0, 1)
       const eased = linear * linear * (3 - 2 * linear)
@@ -608,16 +790,27 @@ export default function CameraDirector({
       controls.target.lerpVectors(tween.fromTarget, tween.toTarget, eased)
       controls.update()
       publishDiagnostics('idle', linear, null)
-      if (linear >= 1) manualTween.current = null
+      if (linear >= 1) stopManualTween()
       return
     }
 
-    const keys = pressedKeys.current
-    if (keys.size === 0 || !controls.enabled || useExperienceStore.getState().transition) return
+    if (owner === 'controls' || owner === 'idle') return
 
     const vectors = scratch.current
+    if (owner === 'auto-orbit') {
+      vectors.offset
+        .copy(camera.position)
+        .sub(controls.target)
+        .applyAxisAngle(WORLD_UP, AUTO_ORBIT_SPEED_RAD_PER_SECOND * Math.min(delta, 0.05))
+      camera.position.copy(controls.target).add(vectors.offset)
+      controls.update()
+      publishDiagnostics('idle', 1, null)
+      return
+    }
+
     camera.getWorldDirection(vectors.forward)
-    const humanScale = camera.position.y < 4.2
+    const localHeight = camera.position.y - center[1]
+    const humanScale = localHeight >= 0.5 && localHeight < HUMAN_SCALE_MAX_HEIGHT_M
     if (humanScale) vectors.forward.y = 0
     if (vectors.forward.lengthSq() < 0.0001) vectors.forward.set(0, 0, -1)
     vectors.forward.normalize()
@@ -636,8 +829,28 @@ export default function CameraDirector({
     const speed = humanScale ? (fast ? 8 : 4.2) : fast ? 70 : 34
     vectors.movement.normalize().multiplyScalar(speed * Math.min(delta, 0.05))
     if (humanScale) {
-      const desiredY = THREE.MathUtils.clamp(camera.position.y + vectors.movement.y, 1.5, 2.3)
+      const desiredY = THREE.MathUtils.clamp(
+        camera.position.y + vectors.movement.y,
+        center[1] + HUMAN_CAMERA_MIN_HEIGHT_M,
+        center[1] + HUMAN_CAMERA_MAX_HEIGHT_M,
+      )
       vectors.movement.y = desiredY - camera.position.y
+      const requestedDistance = vectors.movement.length()
+      if (requestedDistance > 0.0001) {
+        vectors.hitDirection.copy(vectors.movement).normalize()
+        vectors.raycaster.set(camera.position, vectors.hitDirection)
+        vectors.raycaster.near = 0.05
+        vectors.raycaster.far = requestedDistance + HUMAN_COLLISION_CLEARANCE_M
+        const nearestHit = vectors.raycaster
+          .intersectObjects(scene.children, true)
+          .find((intersection) => isHumanWalkBlocker(intersection.object))
+        const allowedDistance = resolveWalkTravelDistance(
+          requestedDistance,
+          nearestHit?.distance ?? null,
+        )
+        if (allowedDistance <= 0.001) return
+        vectors.movement.setLength(allowedDistance)
+      }
     }
     camera.position.add(vectors.movement)
     controls.target.add(vectors.movement)

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VMC Plant Room LOD Golden</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #9ba6ad;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      canvas {
+        display: block;
+      }
+      #status {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        z-index: 2;
+        padding: 10px 13px;
+        border: 1px solid rgba(93, 225, 211, 0.45);
+        border-radius: 8px;
+        color: #eaf9fa;
+        background: rgba(5, 18, 28, 0.86);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="status">Cargando golden…</div>
+    <script type="module">
+      import * as THREE from 'three'
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+      import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+
+      const params = new URLSearchParams(location.search)
+      const lod = params.get('lod') === '2' ? 2 : 3
+      const modelUrl =
+        lod === 2
+          ? '/blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD2.optimized.glb'
+          : '/blender/exports/VMC_PLANT_MODERN_POT_CC0_01_LOD3.room-candidate.glb'
+      const expectedTrianglesPerInstance = lod === 2 ? 4463 : 2976
+      const status = document.querySelector('#status')
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25))
+      renderer.setSize(innerWidth, innerHeight)
+      renderer.outputColorSpace = THREE.SRGBColorSpace
+      renderer.toneMapping = THREE.ACESFilmicToneMapping
+      renderer.toneMappingExposure = 1.05
+      renderer.shadowMap.enabled = false
+      document.body.append(renderer.domElement)
+
+      const scene = new THREE.Scene()
+      scene.background = new THREE.Color('#a7b1b7')
+      scene.fog = new THREE.Fog('#a7b1b7', 11, 26)
+
+      const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.05, 60)
+      camera.position.set(0, 1.65, 8.0)
+      camera.lookAt(0, 1.23, 0)
+
+      scene.add(new THREE.HemisphereLight('#e7f0f4', '#52606a', 1.7))
+      const key = new THREE.DirectionalLight('#fff0d9', 3.0)
+      key.position.set(-4, 7, 5)
+      scene.add(key)
+      const rim = new THREE.DirectionalLight('#9fd7ff', 1.35)
+      rim.position.set(4, 4, -2)
+      scene.add(rim)
+
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 18),
+        new THREE.MeshStandardMaterial({ color: '#9b9690', roughness: 0.92, metalness: 0 }),
+      )
+      floor.rotation.x = -Math.PI / 2
+      floor.position.y = -0.006
+      scene.add(floor)
+
+      const wall = new THREE.Mesh(
+        new THREE.BoxGeometry(7.0, 3.55, 0.22),
+        new THREE.MeshStandardMaterial({ color: '#111921', roughness: 0.74, metalness: 0.04 }),
+      )
+      wall.position.set(0, 1.78, -0.82)
+      scene.add(wall)
+
+      const dashboardCanvas = document.createElement('canvas')
+      dashboardCanvas.width = 1024
+      dashboardCanvas.height = 512
+      const ctx = dashboardCanvas.getContext('2d')
+      ctx.fillStyle = '#061c42'
+      ctx.fillRect(0, 0, dashboardCanvas.width, dashboardCanvas.height)
+      ctx.strokeStyle = '#18c5d2'
+      ctx.lineWidth = 4
+      for (let row = 0; row < 3; row += 1) {
+        for (let column = 0; column < 5; column += 1) {
+          const x = 30 + column * 198
+          const y = 30 + row * 154
+          ctx.strokeRect(x, y, 170, 126)
+          ctx.beginPath()
+          for (let point = 0; point < 7; point += 1) {
+            const px = x + 12 + point * 24
+            const py = y + 88 - Math.sin(point * 1.15 + row + column) * 24
+            if (point === 0) ctx.moveTo(px, py)
+            else ctx.lineTo(px, py)
+          }
+          ctx.stroke()
+        }
+      }
+      const dashboard = new THREE.CanvasTexture(dashboardCanvas)
+      dashboard.colorSpace = THREE.SRGBColorSpace
+      dashboard.anisotropy = renderer.capabilities.getMaxAnisotropy()
+      const screen = new THREE.Mesh(
+        new THREE.PlaneGeometry(5.65, 2.42),
+        new THREE.MeshStandardMaterial({
+          map: dashboard,
+          emissiveMap: dashboard,
+          emissive: '#3e83b8',
+          emissiveIntensity: 0.28,
+          roughness: 0.3,
+          metalness: 0,
+        }),
+      )
+      screen.position.set(0, 1.96, -0.69)
+      scene.add(screen)
+
+      const shadowCanvas = document.createElement('canvas')
+      shadowCanvas.width = 128
+      shadowCanvas.height = 128
+      const shadowContext = shadowCanvas.getContext('2d')
+      const gradient = shadowContext.createRadialGradient(64, 64, 3, 64, 64, 60)
+      gradient.addColorStop(0, 'rgba(0,0,0,0.52)')
+      gradient.addColorStop(1, 'rgba(0,0,0,0)')
+      shadowContext.fillStyle = gradient
+      shadowContext.fillRect(0, 0, 128, 128)
+      const shadowTexture = new THREE.CanvasTexture(shadowCanvas)
+      const shadowGeometry = new THREE.PlaneGeometry(1.25, 1.05)
+      const shadowMaterial = new THREE.MeshBasicMaterial({
+        alphaMap: shadowTexture,
+        transparent: true,
+        opacity: 0.55,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+      const shadows = new THREE.InstancedMesh(shadowGeometry, shadowMaterial, 2)
+      const shadowMatrix = new THREE.Matrix4()
+      for (const [index, x] of [-2.62, 2.62].entries()) {
+        shadowMatrix.compose(
+          new THREE.Vector3(x, 0.008, 0.05),
+          new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)),
+          new THREE.Vector3(1, 1, 1),
+        )
+        shadows.setMatrixAt(index, shadowMatrix)
+      }
+      shadows.instanceMatrix.needsUpdate = true
+      scene.add(shadows)
+
+      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+      const gltf = await loader.loadAsync(modelUrl)
+      gltf.scene.updateMatrixWorld(true)
+      const sourceMeshes = []
+      gltf.scene.traverse((object) => {
+        if (object.isMesh) sourceMeshes.push(object)
+      })
+      if (sourceMeshes.length !== 3) throw new Error('Expected three semantic plant meshes')
+
+      const matrices = [-2.62, 2.62].map((x, index) =>
+        new THREE.Matrix4().compose(
+          new THREE.Vector3(x, 0.018, index === 0 ? 0.04 : 0.11),
+          new THREE.Quaternion().setFromEuler(new THREE.Euler(0, index === 0 ? -0.12 : 0.18, 0)),
+          new THREE.Vector3(1.12, 1.12, 1.12),
+        ),
+      )
+      sourceMeshes.forEach((source) => {
+        const geometry = source.geometry.clone()
+        geometry.applyMatrix4(source.matrixWorld)
+        const batch = new THREE.InstancedMesh(geometry, source.material, 2)
+        matrices.forEach((matrix, index) => batch.setMatrixAt(index, matrix))
+        batch.instanceMatrix.needsUpdate = true
+        batch.frustumCulled = true
+        scene.add(batch)
+      })
+
+      let frames = 0
+      let start = performance.now()
+      function animate(now) {
+        renderer.render(scene, camera)
+        frames += 1
+        if (frames === 45) {
+          const elapsed = now - start
+          window.__PLANT_GOLDEN_METRICS__ = {
+            lod,
+            instances: 2,
+            assetTriangles: expectedTrianglesPerInstance * 2,
+            assetCalls: 3,
+            rendererCalls: renderer.info.render.calls,
+            rendererTriangles: renderer.info.render.triangles,
+            textures: renderer.info.memory.textures,
+            fpsSample: (frames * 1000) / elapsed,
+            viewport: [innerWidth, innerHeight],
+            dpr: renderer.getPixelRatio(),
+          }
+          document.body.dataset.goldenReady = 'true'
+          status.textContent = `PLANT LOD${lod} · 2 instancias · ${(
+            expectedTrianglesPerInstance * 2
+          ).toLocaleString('es-AR')} tris de asset`
+        }
+        requestAnimationFrame(animate)
+      }
+      requestAnimationFrame(animate)
+
+      addEventListener('resize', () => {
+        camera.aspect = innerWidth / innerHeight
+        camera.updateProjectionMatrix()
+        renderer.setSize(innerWidth, innerHeight)
+      })
+    </script>
+  </body>
+</html>

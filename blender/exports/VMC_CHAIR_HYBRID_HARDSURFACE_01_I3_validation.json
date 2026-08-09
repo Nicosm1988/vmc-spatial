@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": 1,
+  "packageId": "VMC_CHAIR_HYBRID_HARDSURFACE_01",
+  "iteration": 3,
+  "maxIterations": 3,
+  "status": "DEMO / NO VERIFICADO",
+  "stage": "OFFLINE CLEAN CLAY",
+  "provenance": {
+    "author": "VMC Spatial",
+    "license": "LicenseRef-VMC-Project-Original",
+    "sourceBlend": "blender/source/VMC_CHAIR_SURFACE_SHELL_01.blend",
+    "sourceBlendSha256": "52c6a33c2cca1835164aa2dbc480057c70c4cb48333707e62aa5d35b25c435ba",
+    "sourceObjects": {
+      "frame": "VMC_CHAIR_SURFACE_SHELL_01_FRAME",
+      "metal": "VMC_CHAIR_SURFACE_SHELL_01_METAL",
+      "rubber": "VMC_CHAIR_SURFACE_SHELL_01_RUBBER",
+      "suspension": "VMC_CHAIR_SURFACE_SHELL_01_SUSPENSION"
+    },
+    "restrictedDirectoriesRead": false,
+    "privateReferenceReadOrEmbedded": false,
+    "externalModelOrTextureRead": false,
+    "brandOrLogoIncluded": false
+  },
+  "reuse": {
+    "kept": [
+      "single watertight seat/back shell",
+      "single tension membrane",
+      "integrated Y-spine",
+      "gas column and original world-frame/origin contract"
+    ],
+    "replacedSourceIslands": {
+      "removedIslandCount": 29,
+      "removed": [
+        {
+          "sourceRole": "frame",
+          "reason": "legacy arm blade or pad",
+          "vertices": 128,
+          "min": [
+            -0.313224,
+            -0.01625,
+            0.495763
+          ],
+          "max": [
+            -0.265929,
+            0.123967,
+            0.611043
+          ],
+          "center": [
+            -0.289576,
+            0.053858,
+            0.553403
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy arm blade or pad",
+          "vertices": 96,
+          "min": [
+            -0.346,
+            -0.18,
+            0.709
+          ],
+          "max": [
+            -0.278,
+            0.004,
+            0.739
+          ],
+          "center": [
+            -0.312,
+            -0.088,
+            0.724
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy arm blade or pad",
+          "vertices": 128,
+          "min": [
+            0.265929,
+            -0.01625,
+            0.495763
+          ],
+          "max": [
+            0.313224,
+            0.123967,
+            0.611043
+          ],
+          "center": [
+            0.289576,
+            0.053858,
+            0.553403
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy arm blade or pad",
+          "vertices": 96,
+          "min": [
+            0.278,
+            -0.18,
+            0.709
+          ],
+          "max": [
+            0.346,
+            0.004,
+            0.739
+          ],
+          "center": [
+            0.312,
+            -0.088,
+            0.724
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 182,
+          "min": [
+            -0.111,
+            -0.064,
+            0.388
+          ],
+          "max": [
+            0.111,
+            0.114,
+            0.46
+          ],
+          "center": [
+            -0.0,
+            0.025,
+            0.424
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 28,
+          "min": [
+            -0.030223,
+            -0.031,
+            0.3475
+          ],
+          "max": [
+            0.030223,
+            0.031,
+            0.4525
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 28,
+          "min": [
+            -0.050696,
+            -0.052,
+            0.0825
+          ],
+          "max": [
+            0.050696,
+            0.052,
+            0.1535
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.118
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 128,
+          "min": [
+            -0.039544,
+            -0.32,
+            0.052873
+          ],
+          "max": [
+            0.039544,
+            -0.045,
+            0.145251
+          ],
+          "center": [
+            0.0,
+            -0.1825,
+            0.099062
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 128,
+          "min": [
+            0.032247,
+            -0.112842,
+            0.052873
+          ],
+          "max": [
+            0.307525,
+            0.022127,
+            0.145251
+          ],
+          "center": [
+            0.169886,
+            -0.045358,
+            0.099062
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 128,
+          "min": [
+            -0.003212,
+            0.015448,
+            0.052873
+          ],
+          "max": [
+            0.19888,
+            0.265831,
+            0.145251
+          ],
+          "center": [
+            0.097834,
+            0.140639,
+            0.099062
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 128,
+          "min": [
+            -0.198782,
+            0.015448,
+            0.052873
+          ],
+          "max": [
+            0.003212,
+            0.265926,
+            0.145251
+          ],
+          "center": [
+            -0.097785,
+            0.140687,
+            0.099062
+          ]
+        },
+        {
+          "sourceRole": "frame",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 128,
+          "min": [
+            -0.307617,
+            -0.112842,
+            0.052873
+          ],
+          "max": [
+            -0.032247,
+            0.022127,
+            0.145251
+          ],
+          "center": [
+            -0.169932,
+            -0.045358,
+            0.099062
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "reason": "legacy arm post",
+          "vertices": 24,
+          "min": [
+            -0.3235,
+            -0.036833,
+            0.604412
+          ],
+          "max": [
+            -0.3005,
+            -0.007167,
+            0.717588
+          ],
+          "center": [
+            -0.312,
+            -0.022,
+            0.661
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "reason": "legacy arm post",
+          "vertices": 24,
+          "min": [
+            0.3005,
+            -0.036833,
+            0.604412
+          ],
+          "max": [
+            0.3235,
+            -0.007167,
+            0.717588
+          ],
+          "center": [
+            0.312,
+            -0.022,
+            0.661
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 56,
+          "min": [
+            -0.009,
+            -0.337,
+            0.026
+          ],
+          "max": [
+            0.009,
+            -0.303,
+            0.066
+          ],
+          "center": [
+            0.0,
+            -0.32,
+            0.046
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 56,
+          "min": [
+            0.286625,
+            -0.111462,
+            0.026
+          ],
+          "max": [
+            0.322051,
+            -0.086309,
+            0.066
+          ],
+          "center": [
+            0.304338,
+            -0.098885,
+            0.046
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 56,
+          "min": [
+            0.172454,
+            0.241479,
+            0.026
+          ],
+          "max": [
+            0.203728,
+            0.276292,
+            0.066
+          ],
+          "center": [
+            0.188091,
+            0.258885,
+            0.046
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 56,
+          "min": [
+            -0.203728,
+            0.241479,
+            0.026
+          ],
+          "max": [
+            -0.172454,
+            0.276292,
+            0.066
+          ],
+          "center": [
+            -0.188091,
+            0.258885,
+            0.046
+          ]
+        },
+        {
+          "sourceRole": "metal",
+          "reason": "legacy base, hub, spoke or caster bridge",
+          "vertices": 56,
+          "min": [
+            -0.322051,
+            -0.111462,
+            0.026
+          ],
+          "max": [
+            -0.286625,
+            -0.086309,
+            0.066
+          ],
+          "center": [
+            -0.304338,
+            -0.098885,
+            0.046
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            -0.016,
+            -0.3585,
+            0.0
+          ],
+          "max": [
+            -0.004,
+            -0.3055,
+            0.053
+          ],
+          "center": [
+            -0.01,
+            -0.332,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            0.004,
+            -0.3585,
+            0.0
+          ],
+          "max": [
+            0.016,
+            -0.3055,
+            0.053
+          ],
+          "center": [
+            0.01,
+            -0.332,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            0.286154,
+            -0.125821,
+            0.000579
+          ],
+          "max": [
+            0.339167,
+            -0.098388,
+            0.052421
+          ],
+          "center": [
+            0.312661,
+            -0.112104,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            0.292335,
+            -0.106799,
+            0.000579
+          ],
+          "max": [
+            0.345347,
+            -0.079367,
+            0.052421
+          ],
+          "center": [
+            0.318841,
+            -0.093083,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            0.18289,
+            0.237868,
+            0.000145
+          ],
+          "max": [
+            0.22358,
+            0.287564,
+            0.052855
+          ],
+          "center": [
+            0.203235,
+            0.262716,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            0.166709,
+            0.249623,
+            0.000145
+          ],
+          "max": [
+            0.2074,
+            0.29932,
+            0.052855
+          ],
+          "center": [
+            0.187055,
+            0.274471,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            -0.2074,
+            0.249623,
+            0.000145
+          ],
+          "max": [
+            -0.166709,
+            0.29932,
+            0.052855
+          ],
+          "center": [
+            -0.187055,
+            0.274471,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            -0.22358,
+            0.237868,
+            0.000145
+          ],
+          "max": [
+            -0.18289,
+            0.287564,
+            0.052855
+          ],
+          "center": [
+            -0.203235,
+            0.262716,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            -0.345347,
+            -0.106799,
+            0.000579
+          ],
+          "max": [
+            -0.292335,
+            -0.079367,
+            0.052421
+          ],
+          "center": [
+            -0.318841,
+            -0.093083,
+            0.0265
+          ]
+        },
+        {
+          "sourceRole": "rubber",
+          "reason": "legacy caster wheel",
+          "vertices": 24,
+          "min": [
+            -0.339167,
+            -0.125821,
+            0.000579
+          ],
+          "max": [
+            -0.286154,
+            -0.098388,
+            0.052421
+          ],
+          "center": [
+            -0.312661,
+            -0.112104,
+            0.0265
+          ]
+        }
+      ],
+      "classification": "disconnected legacy arm and base/caster islands only",
+      "expectedBreakdown": {
+        "legacyArms": 6,
+        "legacyBaseAndCaster": 23
+      }
+    },
+    "seatShellRefinement": {
+      "method": "localized vertex-envelope refinement; no remesh or topology change",
+      "before": {
+        "vertices": 2376,
+        "min": [
+          -0.308682,
+          -0.356106,
+          0.470483
+        ],
+        "max": [
+          0.308682,
+          0.268399,
+          1.245963
+        ],
+        "center": [
+          0.0,
+          -0.043853,
+          0.858223
+        ]
+      },
+      "after": {
+        "vertices": 2376,
+        "min": [
+          -0.287841,
+          -0.332651,
+          0.492087
+        ],
+        "max": [
+          0.287841,
+          0.268399,
+          1.245963
+        ],
+        "center": [
+          0.0,
+          -0.032126,
+          0.869025
+        ]
+      },
+      "membraneBefore": {
+        "vertices": 918,
+        "min": [
+          -0.26734,
+          -0.311178,
+          0.487539
+        ],
+        "max": [
+          0.26734,
+          0.263438,
+          1.221079
+        ],
+        "center": [
+          -0.0,
+          -0.02387,
+          0.854309
+        ]
+      },
+      "membraneAfter": {
+        "vertices": 918,
+        "min": [
+          -0.26734,
+          -0.311178,
+          0.495955
+        ],
+        "max": [
+          0.26734,
+          0.263438,
+          1.221079
+        ],
+        "center": [
+          -0.0,
+          -0.02387,
+          0.858517
+        ]
+      },
+      "sideVerticesAdjusted": 378,
+      "frontVerticesAdjusted": 508,
+      "lowerLipVerticesAdjusted": 203,
+      "noseVerticesRounded": 214,
+      "frontProfileVerticesNeutralized": 682,
+      "membraneFrontVerticesPaired": 136,
+      "upperCornerVerticesSoftened": 164,
+      "neutralFrontEnvelopeM": -0.3332,
+      "targetSeatRevealM": 0.022
+    }
+  },
+  "armHardSurfaceIntent": {
+    "carrierDimensionsM": [
+      0.46,
+      0.075,
+      0.022
+    ],
+    "mountDimensionsM": [
+      0.04,
+      0.05,
+      0.022
+    ],
+    "outerPostDimensionsM": [
+      0.04,
+      0.047,
+      0.15
+    ],
+    "innerPostDimensionsM": [
+      0.034,
+      0.04,
+      0.125
+    ],
+    "telescopicOverlapM": 0.0275,
+    "postTiltDegrees": 2.0,
+    "pivotRadiusM": 0.0085,
+    "padDimensionsM": [
+      0.058,
+      0.185,
+      0.022
+    ],
+    "construction": [
+      "compact rectangular under-seat mount",
+      "nested telescopic rectangular posts",
+      "contained clevis and discreet transverse pivot",
+      "narrow rounded rectangular pad"
+    ],
+    "audit": {
+      "components": [
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_UNDERSEAT_LOAD_CARRIER",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_UNDERSEAT_MOUNT_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_OUTER_POST_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_INNER_POST_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_PIVOT_CLEVIS_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_DISCREET_PIVOT_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_NARROW_PAD_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_UNDERSEAT_MOUNT_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_OUTER_POST_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_INNER_POST_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_PIVOT_CLEVIS_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_DISCREET_PIVOT_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_NARROW_PAD_R"
+      ],
+      "carrier": "VMC_CHAIR_HYBRID_HARDSURFACE_01_UNDERSEAT_LOAD_CARRIER",
+      "pairs": [
+        {
+          "side": "L",
+          "components": {
+            "mount": "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_UNDERSEAT_MOUNT_L",
+            "outer": "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_OUTER_POST_L",
+            "inner": "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_INNER_POST_L",
+            "clevis": "VMC_CHAIR_HYBRID_HARDSURFACE_01_PIVOT_CLEVIS_L",
+            "pivot": "VMC_CHAIR_HYBRID_HARDSURFACE_01_DISCREET_PIVOT_L",
+            "pad": "VMC_CHAIR_HYBRID_HARDSURFACE_01_NARROW_PAD_L"
+          },
+          "outerPostTopM": 0.64,
+          "innerPostBottomM": 0.6125,
+          "measuredOverlapM": 0.0275
+        },
+        {
+          "side": "R",
+          "components": {
+            "mount": "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_UNDERSEAT_MOUNT_R",
+            "outer": "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_OUTER_POST_R",
+            "inner": "VMC_CHAIR_HYBRID_HARDSURFACE_01_TELESCOPIC_INNER_POST_R",
+            "clevis": "VMC_CHAIR_HYBRID_HARDSURFACE_01_PIVOT_CLEVIS_R",
+            "pivot": "VMC_CHAIR_HYBRID_HARDSURFACE_01_DISCREET_PIVOT_R",
+            "pad": "VMC_CHAIR_HYBRID_HARDSURFACE_01_NARROW_PAD_R"
+          },
+          "outerPostTopM": 0.64,
+          "innerPostBottomM": 0.6125,
+          "measuredOverlapM": 0.0275
+        }
+      ],
+      "carrierLocationM": [
+        0.0,
+        0.05,
+        0.478
+      ],
+      "mountCentreXM": 0.258,
+      "loadPath": "pad -> pivot/clevis -> nested posts -> buried socket -> transverse carrier -> central tilt housing/gas column"
+    },
+    "triangularSupportUsed": false,
+    "surfacePatchSupportUsed": false,
+    "railOrTubeSupportUsed": false,
+    "forbiddenNamedComponents": []
+  },
+  "industrialBaseIntent": {
+    "hubRadiusM": 0.07,
+    "hubHeightM": 0.062,
+    "spokeInnerRadiusM": 0.035,
+    "spokeOuterRadiusM": 0.285,
+    "casterWheelRadiusM": 0.026,
+    "casterWheelWidthM": 0.011,
+    "twinWheelGapM": 0.008,
+    "casterCount": 5,
+    "audit": {
+      "components": [
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_TILT_HOUSING",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CONTAINED_TILT_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_COLUMN_COLLAR",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_ROUNDED_INDUSTRIAL_HUB",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_ROUNDED_SPOKE_1",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_ROUNDED_SPOKE_2",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_ROUNDED_SPOKE_3",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_ROUNDED_SPOKE_4",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_ROUNDED_SPOKE_5",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_TWIN_WHEEL_R"
+      ],
+      "casterComponents": [
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_1_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_2_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_3_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_4_TWIN_WHEEL_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_ROUNDED_END_BOSS",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_INTERNAL_SWIVEL",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_FORK_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_FORK_R",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_AXLE",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_TWIN_WHEEL_L",
+        "VMC_CHAIR_HYBRID_HARDSURFACE_01_CASTER_5_TWIN_WHEEL_R"
+      ],
+      "casterCount": 5,
+      "twinWheelPairs": 5,
+      "twinWheelGapM": 0.008,
+      "endBossDimensionsM": [
+        0.044,
+        0.056,
+        0.026
+      ],
+      "endBossCentreZM": 0.067,
+      "internalSwivelDepthM": 0.018,
+      "internalSwivelCentreZM": 0.067,
+      "tiltHousingDimensionsM": [
+        0.175,
+        0.125,
+        0.048
+      ],
+      "tiltHousingCentreM": [
+        0.0,
+        0.04,
+        0.445
+      ],
+      "functionalTiltAxes": 1,
+      "loadPathTarget": "VMC_CHAIR_HYBRID_HARDSURFACE_01_COMPACT_TILT_HOUSING"
+    },
+    "roundedHub": true,
+    "roundedNonPointedSpokes": true,
+    "casterConstruction": "rounded spoke-end housing with fully internal swivel, two restrained fork legs, contained axle and separated twin wheels"
+  },
+  "ySpineTransferIntent": {
+    "components": [
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_Y_LOWER_TRANSFER_LINK",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_Y_CARRIER_SADDLE"
+    ],
+    "flushReceptacles": [
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_Y_BRANCH_INTEGRATED_RECEPTACLE_L",
+      "VMC_CHAIR_HYBRID_HARDSURFACE_01_Y_BRANCH_INTEGRATED_RECEPTACLE_R"
+    ],
+    "branchVerticesExtended": 112,
+    "branchEndpointExtensionM": 0.046,
+    "branchEndpointRearwardSeatM": 0.006,
+    "transfer": "Y branches continue into flush shell-frame receptacles; lower stem resolves through a buried link and saddle into carrier/tilt housing"
+  },
+  "source": {
+    "blend": "blender/source/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3.blend",
+    "sha256": "30f0053f2215c4409390a7ac9828fe34c09c7c87514e4010eb88e3fe958c849c",
+    "script": "blender/scripts/generate_chair_hybrid_hardsurface_01.py",
+    "scriptSha256": "6e71d6bf45826c972b7308c22694c72d4f501a19a776cd23a4a747898b169754"
+  },
+  "units": {
+    "blenderUnitMetres": 1.0,
+    "upAxis": "+Z",
+    "forwardAxis": "-Y",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "originMeaning": "floor projection of gas-column centre"
+  },
+  "geometry": {
+    "boundsM": {
+      "min": [
+        -0.335682,
+        -0.349,
+        2.6e-05
+      ],
+      "max": [
+        0.335682,
+        0.289356,
+        1.245963
+      ],
+      "size": [
+        0.671364,
+        0.638356,
+        1.245937
+      ]
+    },
+    "aggregateTopology": {
+      "meshObjects": 4,
+      "vertices": 6482,
+      "triangles": 12716,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "looseVertices": 0,
+      "degenerateFaces": 0,
+      "passed": true
+    },
+    "drawCallEstimate": 4,
+    "chairTriangleBudget": 15000,
+    "triangleBudgetPassed": true,
+    "originAuditPassed": true
+  },
+  "previews": {
+    "FRONT": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_CLEAN_FRONT.png",
+      "sha256": "06a672a35a044b410419625b63018014bd29ae18263d24ec196dcc521e213388",
+      "bytes": 1239057,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          0.0,
+          -2.72,
+          0.7
+        ],
+        "target": [
+          0.0,
+          0.005,
+          0.64
+        ],
+        "lensMm": 66.0
+      }
+    },
+    "SIDE": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_CLEAN_SIDE.png",
+      "sha256": "3771d13ec3bcbc736395d76cae7025d9702f916fe6dbac76ad2bebaee2adccb8",
+      "bytes": 1066748,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          2.72,
+          -0.01,
+          0.705
+        ],
+        "target": [
+          0.0,
+          0.01,
+          0.645
+        ],
+        "lensMm": 68.0
+      }
+    },
+    "FRONT_3Q": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_CLEAN_FRONT_3Q.png",
+      "sha256": "4197fb8f5abbfe2c71716d9f44e144b8c453deae47895d133ba33a5c3237c8f8",
+      "bytes": 1237793,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          1.88,
+          -2.22,
+          0.83
+        ],
+        "target": [
+          0.0,
+          0.005,
+          0.64
+        ],
+        "lensMm": 68.0
+      }
+    },
+    "REAR": {
+      "file": "blender/previews/VMC_CHAIR_HYBRID_HARDSURFACE_01_I3_CLEAN_REAR.png",
+      "sha256": "691b0ecac44670c52ee39f51a2fd42a1842ac98c57c9f5a553b5605cb2741240",
+      "bytes": 1326510,
+      "clean": true,
+      "privateReferenceEmbedded": false,
+      "camera": {
+        "position": [
+          0.0,
+          2.72,
+          0.72
+        ],
+        "target": [
+          0.0,
+          0.018,
+          0.645
+        ],
+        "lensMm": 66.0
+      }
+    }
+  },
+  "visualGate": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "requiredMinimumEach": 4.0,
+    "requiredAverage": 4.2,
+    "requiredArmScore": 4.0,
+    "requiredArtifactFreeScore": 4.0,
+    "scores": null,
+    "iterationsConsumed": 3,
+    "iterationsRemaining": 0
+  },
+  "autoQa": {
+    "status": "SELF_REVIEW_CANDIDATE_PASS_REQUIRES_INDEPENDENT_REVIEW",
+    "method": "four fixed CLEAN views plus isolated detail crops; subjective internal preflight only",
+    "scores": {
+      "silhouette": 4.2,
+      "scaleAndProportion": 4.3,
+      "shellAndMembrane": 4.2,
+      "yTransfer": 4.2,
+      "armConstruction": 4.3,
+      "hubAndSpokes": 4.2,
+      "casters": 4.2,
+      "artifactFree": 4.2,
+      "premiumRealism": 4.1
+    },
+    "average": 4.211,
+    "minimumScore": 4.1,
+    "thresholdsMetBySelfReview": true,
+    "independentReviewer": false,
+    "assetApprovalGranted": false
+  },
+  "runtime": {
+    "integrated": false,
+    "publicAssetWritten": false,
+    "layoutOrTransformsChanged": false,
+    "placementsChanged": false,
+    "workingGlbWritten": false,
+    "lodWritten": false,
+    "manifestWritten": false
+  },
+  "packageChecks": {
+    "sourceBlendReused": true,
+    "replacedSourceIslandsExactly29": true,
+    "fourCleanViews": true,
+    "outerPostWidth35To45mm": true,
+    "postVerticalOrSlightlyInclined": true,
+    "telescopicOverlapAtLeast25mm": true,
+    "mountBuriedInsideRefinedShellWidth": true,
+    "narrowPad": true,
+    "carrierToTiltHousingOverlap": true,
+    "seatRevealRefinedWithoutRemesh": true,
+    "neutralRoundedSeatNose": true,
+    "frontMembranePairedToNeutralShell": true,
+    "upperShellCornersSoftened": true,
+    "fiveSeparatedTwinWheelCasters": true,
+    "fiveSwivelsFullyBuriedInEndBosses": true,
+    "singleFunctionalTiltAxisMaximum": true,
+    "yTransferAuthored": true,
+    "flushYFrameReceptaclesAuthored": true,
+    "noForbiddenSupportConstruction": true,
+    "topologyPassed": true,
+    "triangleBudgetPassed": true,
+    "drawCallsAtMostFour": true,
+    "originAuditPassed": true,
+    "noPbrGlbLodManifestRuntimePublicOrPlacementChange": true,
+    "privateReferenceNotRead": true
+  },
+  "limitations": [
+    "Generic unbranded geometric hypothesis; dimensions and shape are not field verified.",
+    "Clean clay stage only; no PBR, LOD, GLB, manifest or runtime integration is authorized.",
+    "Visual gate remains pending until an independent four-view critique is recorded."
+  ],
+  "technicalGatePassed": true,
+  "assetGatePassed": false
+}

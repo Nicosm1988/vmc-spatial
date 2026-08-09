@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VMC Desk Room LOD Golden</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #aeb5b9; font-family: Inter, system-ui, sans-serif; }
+      canvas { display: block; }
+      #status { position: fixed; top: 18px; left: 18px; z-index: 2; padding: 10px 13px; border: 1px solid rgba(95,226,213,.45); border-radius: 8px; color: #eefcfc; background: rgba(5,18,28,.86); font-size: 12px; letter-spacing: .04em; }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+    </script>
+  </head>
+  <body>
+    <div id="status">Cargando golden…</div>
+    <script type="module">
+      import * as THREE from 'three'
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+      import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+
+      const params = new URLSearchParams(location.search)
+      const lod = params.get('lod') === '0' ? 0 : 2
+      const modelUrl = `/blender/exports/VMC_DESK_1600_MODULAR_02_LOD${lod}.working.glb`
+      const trianglesPerDesk = lod === 0 ? 4408 : 204
+      const expectedMeshes = lod === 0 ? 7 : 4
+      const status = document.querySelector('#status')
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25))
+      renderer.setSize(innerWidth, innerHeight)
+      renderer.outputColorSpace = THREE.SRGBColorSpace
+      renderer.toneMapping = THREE.ACESFilmicToneMapping
+      renderer.toneMappingExposure = 1.02
+      document.body.append(renderer.domElement)
+
+      const scene = new THREE.Scene()
+      scene.background = new THREE.Color('#aeb5b9')
+      scene.fog = new THREE.Fog('#aeb5b9', 12, 28)
+      const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.05, 60)
+      camera.position.set(6.7, 4.25, 8.5)
+      camera.lookAt(0, 0.74, 0.1)
+
+      scene.add(new THREE.HemisphereLight('#edf5f7', '#59636b', 1.8))
+      const key = new THREE.DirectionalLight('#fff0d9', 3.1)
+      key.position.set(-4, 7, 5)
+      scene.add(key)
+      const fill = new THREE.DirectionalLight('#b7ddff', 1.1)
+      fill.position.set(5, 3, -4)
+      scene.add(fill)
+
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 18),
+        new THREE.MeshStandardMaterial({ color: '#898b89', roughness: .94, metalness: 0 }),
+      )
+      floor.rotation.x = -Math.PI / 2
+      floor.position.y = -.005
+      scene.add(floor)
+
+      const windowMaterial = new THREE.MeshPhysicalMaterial({ color: '#b7d5df', roughness: .18, metalness: 0, transparent: true, opacity: .38, depthWrite: false })
+      for (let index = 0; index < 7; index += 1) {
+        const windowPanel = new THREE.Mesh(new THREE.BoxGeometry(1.55, 3.0, .04), windowMaterial)
+        windowPanel.position.set(-4.65 + index * 1.55, 1.5, -3.15)
+        scene.add(windowPanel)
+      }
+
+      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+      const gltf = await loader.loadAsync(modelUrl)
+      gltf.scene.updateMatrixWorld(true)
+      const sourceMeshes = []
+      gltf.scene.traverse((object) => { if (object.isMesh) sourceMeshes.push(object) })
+      if (sourceMeshes.length !== expectedMeshes) throw new Error(`Expected ${expectedMeshes} semantic desk meshes`)
+
+      const deskTransforms = [
+        [-1.75, -1.05, 0], [0, -1.05, 0], [1.75, -1.05, 0],
+        [-1.75, 1.05, Math.PI], [0, 1.05, Math.PI], [1.75, 1.05, Math.PI],
+      ].map(([x, z, yaw]) => new THREE.Matrix4().compose(
+        new THREE.Vector3(x, 0, z),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)),
+        new THREE.Vector3(1, 1, 1),
+      ))
+
+      sourceMeshes.forEach((source) => {
+        const geometry = source.geometry.clone()
+        geometry.applyMatrix4(source.matrixWorld)
+        const batch = new THREE.InstancedMesh(geometry, source.material, deskTransforms.length)
+        deskTransforms.forEach((matrix, index) => batch.setMatrixAt(index, matrix))
+        batch.instanceMatrix.needsUpdate = true
+        scene.add(batch)
+      })
+
+      const monitorGeometry = new THREE.BoxGeometry(.81, .36, .035)
+      const monitorMaterial = new THREE.MeshStandardMaterial({ color: '#07111c', roughness: .24, metalness: .08 })
+      const monitors = new THREE.InstancedMesh(monitorGeometry, monitorMaterial, deskTransforms.length)
+      deskTransforms.forEach((_, index) => {
+        const [x, z, yaw] = [
+          [-1.75, -1.05, 0], [0, -1.05, 0], [1.75, -1.05, 0],
+          [-1.75, 1.05, Math.PI], [0, 1.05, Math.PI], [1.75, 1.05, Math.PI],
+        ][index]
+        monitors.setMatrixAt(index, new THREE.Matrix4().compose(
+          new THREE.Vector3(x, .97, z + (yaw === 0 ? .17 : -.17)),
+          new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)),
+          new THREE.Vector3(1, 1, 1),
+        ))
+      })
+      monitors.instanceMatrix.needsUpdate = true
+      scene.add(monitors)
+
+      let frames = 0
+      const started = performance.now()
+      function animate(now) {
+        renderer.render(scene, camera)
+        frames += 1
+        if (frames === 45) {
+          window.__DESK_GOLDEN_METRICS__ = {
+            lod,
+            instances: deskTransforms.length,
+            assetTriangles: trianglesPerDesk * deskTransforms.length,
+            assetCalls: sourceMeshes.length,
+            rendererCalls: renderer.info.render.calls,
+            rendererTriangles: renderer.info.render.triangles,
+            textures: renderer.info.memory.textures,
+            fpsSample: (frames * 1000) / (now - started),
+            viewport: [innerWidth, innerHeight],
+            dpr: renderer.getPixelRatio(),
+          }
+          document.body.dataset.goldenReady = 'true'
+          status.textContent = `DESK LOD${lod} · 6 instancias · ${(trianglesPerDesk * 6).toLocaleString('es-AR')} tris de asset`
+        }
+        requestAnimationFrame(animate)
+      }
+      requestAnimationFrame(animate)
+    </script>
+  </body>
+</html>

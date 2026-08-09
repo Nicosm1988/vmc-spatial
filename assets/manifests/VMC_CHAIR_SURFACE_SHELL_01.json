@@ -1,0 +1,46 @@
+{
+  "$schema": "./asset-manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "VMC_CHAIR_SURFACE_SHELL_01",
+  "source": {
+    "author": "VMC Spatial",
+    "url": null,
+    "acquiredAt": null,
+    "files": [
+      "blender/source/VMC_CHAIR_SURFACE_SHELL_01.blend",
+      "blender/scripts/generate_chair_surface_shell_01.py",
+      "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_FRONT.png",
+      "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_REAR.png",
+      "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_SIDE.png",
+      "blender/previews/VMC_CHAIR_SURFACE_SHELL_01_CLAY_THREE_QUARTER.png",
+      "blender/exports/VMC_CHAIR_SURFACE_SHELL_01_validation.json"
+    ],
+    "modifications": [
+      "Authored from scratch in Blender at 1 unit = 1 metre using explicit surface patches and closed polygon solids.",
+      "Seat and high-back frame form one connected watertight annular shell; no rail, tube or capped-end geometry is present.",
+      "One separate continuous S membrane is tensioned inside the shell; no layered seat construction is used.",
+      "Original generic unbranded high-back task-chair source; no imported model, texture, logo or prior chair mesh.",
+      "Three bounded clay iterations were inspected in four fixed 1200 px cameras.",
+      "The final hypothesis resolved the shell, membrane, former cap artifacts and written envelope but scored 3.7 for arm supports and 4.15 average, so it is frozen as FAIL without GLB, LOD or runtime integration.",
+      "No perspective silhouette overlay was created because reference camera intrinsics and scale are unknown."
+    ]
+  },
+  "license": {
+    "status": "verified",
+    "spdx": "LicenseRef-VMC-Project-Original",
+    "url": null,
+    "attribution": "VMC Spatial; project-original redistributable source asset."
+  },
+  "sensitivity": "public",
+  "distribution": {
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "technical": {
+    "sha256": "52c6a33c2cca1835164aa2dbc480057c70c4cb48333707e62aa5d35b25c435ba",
+    "triangles": 10768,
+    "drawCalls": 4,
+    "maxTextureEdgePx": 0
+  }
+}
